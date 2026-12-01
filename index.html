@@ -188,20 +188,21 @@ fbq('track', 'PageView');
   </div>
 </section>
 
-<!-- ============ A APP ============ -->
+<!-- ============ A APP (tour com scroll) ============ -->
 <section class="section" id="app" style="padding-top:40px">
   <div class="wrap">
     <div class="section-head center">
       <span class="tag reveal">A app StayPerfit</span>
-      <h2 class="h2 reveal">O teu coach no bolso,<br>todos os dias</h2>
-      <p class="lead reveal">Treinos, plano alimentar, corrida e check-ins numa só app. Tu registas, nós acompanhamos e ajustamos o plano com base nos teus números.</p>
+      <h2 class="h2 reveal">Faz o tour pela app</h2>
+      <p class="lead reveal">Desce a página e vê, ecrã a ecrã, como acompanhas o teu treino, a alimentação e o progresso. Tu registas, nós ajustamos o plano com base nos teus números.</p>
     </div>
 
-    <div class="app-hero">
-      <!-- Ecrã 1: Início -->
-      <div class="reveal">
-        <div class="phone" aria-label="Ecrã inicial da app">
-          <div class="phone-screen">
+    <div class="tour" id="appTour">
+      <div class="tour-stage">
+        <div class="tour-phone-box">
+          <div class="phone tour-phone" aria-label="Pré-visualização da app">
+            <div class="tour-screens">
+<div class="phone-screen tour-screen active" data-screen="0">
             <div class="phone-notch"></div>
             <div class="ps-status"><span>9:41</span><span>●●●</span></div>
             <div class="ps-body">
@@ -213,40 +214,33 @@ fbq('track', 'PageView');
               <div class="ps-card">
                 <div class="ps-label" style="margin-bottom:4px">Macros de hoje</div>
                 <div class="ps-rings">
-                  <div class="ps-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#26262c" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="#ff0000" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="22"/></svg>160g<div class="ps-muted">Proteína</div></div>
-                  <div class="ps-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#26262c" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="#f5f5f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="40"/></svg>210g<div class="ps-muted">Hidratos</div></div>
-                  <div class="ps-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#26262c" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="#6e6e78" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="56"/></svg>60g<div class="ps-muted">Gordura</div></div>
+                  <div class="ps-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#26262c" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="#ff0000" class="ring-anim" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="22"/></svg>160g<div class="ps-muted">Proteína</div></div>
+                  <div class="ps-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#26262c" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="#f5f5f7" class="ring-anim" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="40"/></svg>210g<div class="ps-muted">Hidratos</div></div>
+                  <div class="ps-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#26262c" stroke-width="4"/><circle cx="18" cy="18" r="14" fill="none" stroke="#6e6e78" class="ring-anim" stroke-width="4" stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="56"/></svg>60g<div class="ps-muted">Gordura</div></div>
                 </div>
               </div>
               <div class="ps-card">
                 <div class="ps-row"><div><div class="ps-label">Hoje</div><div style="font-size:12px;font-weight:700;margin-top:2px">Peito e Tríceps</div><div class="ps-muted" style="font-size:8.5px">6 exercícios · 55 min</div></div><span class="ps-pill red">Iniciar</span></div>
               </div>
-              <div class="ps-card"><div class="ps-row"><div class="ps-label">Passos</div><div style="font-size:9px;font-weight:700">8 420 / 10 000</div></div><div class="ps-bar" style="margin-top:6px"><i style="width:84%"></i></div></div>
+              <div class="ps-card"><div class="ps-row"><div class="ps-label">Passos</div><div style="font-size:9px;font-weight:700">8 420 / 10 000</div></div><div class="ps-bar" style="margin-top:6px"><i class="grow" style="width:84%"></i></div></div>
             </div>
             <div class="ps-tabbar">
               <div class="ps-tab on"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab"><svg><use href="#i-dots"/></svg>Mais</div>
             </div>
           </div>
-        </div>
-        <div class="phone-caption"><b>Tudo num só ecrã</b><span>Peso, macros, treino do dia e passos.</span></div>
-      </div>
-
-      <!-- Ecrã 2: Treino em curso -->
-      <div class="reveal reveal-d1">
-        <div class="phone" aria-label="Treino em curso na app">
-          <div class="phone-screen">
+<div class="phone-screen tour-screen" data-screen="1" aria-hidden="true">
             <div class="phone-notch"></div>
             <div class="ps-status"><span>9:41</span><span>●●●</span></div>
             <div class="ps-body">
               <div class="ps-row" style="padding:2px 2px 4px;border-bottom:1px solid #222">
-                <div><div style="font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums">32:14</div><div class="ps-red" style="font-size:8.5px;font-weight:700;letter-spacing:.06em">PEITO E TRÍCEPS</div></div>
+                <div><div style="font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums" class="js-tour-timer">32:14</div><div class="ps-red" style="font-size:8.5px;font-weight:700;letter-spacing:.06em">PEITO E TRÍCEPS</div></div>
                 <span class="ps-pill green">Terminar</span>
               </div>
               <div class="ps-card">
                 <div style="font-size:12px;font-weight:700">Supino inclinado</div>
                 <div class="ps-muted" style="font-size:8.5px;margin-bottom:6px">Última vez: 60 kg</div>
-                <div class="ps-set done"><span>W</span><span class="ps-muted">40×10</span><span>40</span><span>10</span><span class="chk">✓</span></div>
-                <div class="ps-set done"><span class="ps-red">TS</span><span class="ps-muted">60×8</span><span>62,5</span><span>8</span><span class="chk">✓</span></div>
+                <div class="ps-set anim-done" style="--d:.5s"><span>W</span><span class="ps-muted">40×10</span><span>40</span><span>10</span><span class="chk">✓</span></div>
+                <div class="ps-set anim-done" style="--d:1.6s"><span class="ps-red">TS</span><span class="ps-muted">60×8</span><span>62,5</span><span>8</span><span class="chk">✓</span></div>
                 <div class="ps-set"><span>BO</span><span class="ps-muted">52×10</span><span class="ps-muted">kg</span><span class="ps-muted">reps</span><span class="chk">✓</span></div>
               </div>
               <div class="ps-card">
@@ -257,90 +251,39 @@ fbq('track', 'PageView');
               </div>
               <div class="ps-card" style="margin-top:auto;margin-bottom:6px">
                 <div class="ps-row"><div><div class="ps-label">Descanso</div><div style="font-size:20px;font-weight:600;letter-spacing:-.02em">1:12</div></div><span class="ps-pill ghost">Saltar</span></div>
-                <div class="ps-bar" style="margin-top:6px"><i style="width:80%"></i></div>
+                <div class="ps-bar" style="margin-top:6px"><i class="shrink" style="width:80%"></i></div>
               </div>
             </div>
             <div class="ps-tabbar">
               <div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab on"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab"><svg><use href="#i-dots"/></svg>Mais</div>
             </div>
           </div>
-        </div>
-        <div class="phone-caption"><b>Treino em tempo real</b><span>Séries, cargas anteriores e descanso.</span></div>
-      </div>
-
-      <!-- Ecrã 3: Corrida -->
-      <div class="reveal reveal-d2">
-        <div class="phone" aria-label="Plano de corrida na app">
-          <div class="phone-screen">
-            <div class="phone-notch"></div>
-            <div class="ps-status"><span>9:41</span><span>●●●</span></div>
-            <div class="ps-body">
-              <div class="ps-title">Plano de Corrida</div>
-              <div class="ps-card" style="background:linear-gradient(135deg,rgba(255,0,0,.2),#151518);border-color:rgba(255,0,0,.3)"><div class="ps-label ps-red">Objetivo</div><div style="font-size:12.5px;font-weight:700">10 km abaixo de 50 min</div></div>
-              <div class="ps-days"><span class="done">SEG<i></i></span><span>TER<i></i></span><span class="has today">QUA<i></i></span><span>QUI<i></i></span><span class="has">SEX<i></i></span><span>SÁB<i></i></span><span class="has">DOM<i></i></span></div>
-              <div class="ps-card">
-                <div class="ps-row"><div><div class="ps-label">Feito</div><div style="font-size:17px;font-weight:600">8 <span class="ps-muted" style="font-size:9px">km</span></div></div><div><div class="ps-label">Planeado</div><div style="font-size:17px;font-weight:600" class="ps-muted">28 <span style="font-size:9px">km</span></div></div><div><div class="ps-label">Sessões</div><div style="font-size:17px;font-weight:600">1<span class="ps-muted" style="font-size:9px">/4</span></div></div></div>
-                <div class="ps-bar" style="margin-top:6px"><i style="width:29%"></i></div>
-              </div>
-              <div class="ps-label" style="margin:2px 2px 0">Quarta · hoje</div>
-              <div class="ps-card ps-run" style="--rt:#ff453a"><div class="ps-row"><div><div style="font-size:12px;font-weight:700">Intervalado</div><div style="font-size:9px;font-weight:600">8 km · 4:30 /km</div></div><span class="ps-pill red">Registar</span></div><div class="ps-muted" style="font-size:8.5px;margin-top:5px">10' aquecimento + 6×800 m (rec. 2') + 10' calma</div></div>
-              <div class="ps-label" style="margin:2px 2px 0">Sexta</div>
-              <div class="ps-card ps-run" style="--rt:#30d158"><div style="font-size:12px;font-weight:700">Rodagem leve</div><div style="font-size:9px;font-weight:600">6 km · 5:45 /km</div></div>
-            </div>
-            <div class="ps-tabbar">
-              <div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab on"><svg><use href="#i-dots"/></svg>Mais</div>
-            </div>
-          </div>
-        </div>
-        <div class="phone-caption"><b>Plano de corrida</b><span>Sessões por dia, ritmo alvo e registo.</span></div>
-      </div>
-    </div>
-
-    <!-- Funcionalidades em detalhe -->
-    <div class="feature-rows">
-      <div class="feature-row">
-        <div class="feature-copy reveal">
-          <span class="tag">Treino</span>
-          <h3 class="h3">Sabes sempre o que fazer — e quanto levantaste da última vez</h3>
-          <p class="p">O teu plano semanal está na app, dia a dia. Durante o treino vês as cargas anteriores, marcas cada série e o cronómetro de descanso arranca sozinho. Se mudares de ecrã, o treino continua onde o deixaste.</p>
-          <ul class="feature-list">
-            <li><svg width="16" height="16"><use href="#i-check"/></svg>Séries de aquecimento, top set, back-off e dropsets</li>
-            <li><svg width="16" height="16"><use href="#i-check"/></svg>Gráfico de progressão de carga por exercício</li>
-            <li><svg width="16" height="16"><use href="#i-check"/></svg>Vídeo de execução em cada exercício</li>
-          </ul>
-        </div>
-        <div class="feature-stage reveal reveal-d1">
-          <div class="card" style="width:100%;max-width:420px;padding:22px;background:#111">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
-              <div><div class="ps-label" style="font-size:11px">Progressão · Supino inclinado</div><div style="font-size:30px;font-weight:600;letter-spacing:-.04em;margin-top:4px">62,5 kg</div></div>
-              <span class="tag" style="color:#30d158;background:rgba(48,209,88,.12);border-color:rgba(48,209,88,.3)">+12,5 kg</span>
-            </div>
-            <svg viewBox="0 0 400 150" width="100%" height="150" aria-hidden="true">
-              <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff0000" stop-opacity=".28"/><stop offset="1" stop-color="#ff0000" stop-opacity="0"/></linearGradient></defs>
-              <g stroke="rgba(255,255,255,.06)"><line x1="0" y1="30" x2="400" y2="30"/><line x1="0" y1="75" x2="400" y2="75"/><line x1="0" y1="120" x2="400" y2="120"/></g>
-              <polygon points="10,150 10,122 75,112 140,104 205,96 270,74 335,62 390,38 390,150" fill="url(#g1)"/>
-              <polyline points="10,122 75,112 140,104 205,96 270,74 335,62 390,38" fill="none" stroke="#ff0000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-              <g fill="#ff0000"><circle cx="10" cy="122" r="4"/><circle cx="140" cy="104" r="4"/><circle cx="270" cy="74" r="4"/><circle cx="390" cy="38" r="5"/></g>
-            </svg>
-            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span><span>S7</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-row flip">
-        <div class="feature-copy reveal">
-          <span class="tag">Nutrição</span>
-          <h3 class="h3">Um plano alimentar com comida de que gostas</h3>
-          <p class="p">Macros calculados ao grama para dias de treino e de descanso, refeições organizadas e uma conversora para trocares alimentos sem estragar as contas. A lista de compras da semana é gerada automaticamente.</p>
-          <ul class="feature-list">
-            <li><svg width="16" height="16"><use href="#i-check"/></svg>Planos diferentes para dias de treino e de descanso</li>
-            <li><svg width="16" height="16"><use href="#i-check"/></svg>Receitas com macros por porção</li>
-            <li><svg width="16" height="16"><use href="#i-check"/></svg>Lista de compras semanal com custo estimado</li>
-          </ul>
-        </div>
-        <div class="feature-stage reveal reveal-d1">
-          <div class="phone">
-            <div class="phone-screen">
+<div class="phone-screen tour-screen" data-screen="2" aria-hidden="true"><div class="phone-notch"></div>
+<div class="ps-status"><span>9:41</span><span>●●●</span></div>
+<div class="ps-body">
+  <div class="ps-title">Progresso</div>
+  <div class="ps-card">
+    <div class="ps-label">Supino inclinado · carga máxima</div>
+    <div class="ps-row"><div class="ps-big">62,5<span class="ps-muted" style="font-size:10px"> kg</span></div><span style="font-size:9px;font-weight:700;color:#30d158">+12,5 kg</span></div>
+    <svg viewBox="0 0 260 110" width="100%" height="92" style="margin-top:6px" aria-hidden="true">
+      <defs><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff0000" stop-opacity=".3"/><stop offset="1" stop-color="#ff0000" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="rgba(255,255,255,.07)"><line x1="0" y1="25" x2="260" y2="25"/><line x1="0" y1="60" x2="260" y2="60"/><line x1="0" y1="95" x2="260" y2="95"/></g>
+      <polygon class="fade-in" points="6,110 6,92 48,84 90,78 132,70 174,52 216,44 254,22 254,110" fill="url(#tg1)"/>
+      <polyline class="draw" points="6,92 48,84 90,78 132,70 174,52 216,44 254,22" fill="none" stroke="#ff0000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle class="fade-in" cx="254" cy="22" r="4.5" fill="#ff0000"/>
+    </svg>
+    <div class="ps-row ps-muted" style="font-size:8px;font-family:var(--mono)"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span><span>S7</span></div>
+  </div>
+  <div class="ps-card">
+    <div class="ps-label" style="margin-bottom:4px">Recordes pessoais</div>
+    <div class="ps-row" style="padding:5px 0;border-top:1px solid #222;font-size:10px"><span style="font-weight:600">Agachamento</span><span>100 kg <b style="color:#30d158">+15</b></span></div>
+    <div class="ps-row" style="padding:5px 0;border-top:1px solid #222;font-size:10px"><span style="font-weight:600">Peso morto</span><span>130 kg <b style="color:#30d158">+20</b></span></div>
+    <div class="ps-row" style="padding:5px 0;border-top:1px solid #222;font-size:10px"><span style="font-weight:600">Remada curvada</span><span>70 kg <b style="color:#30d158">+10</b></span></div>
+  </div>
+</div>
+<div class="ps-tabbar"><div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab on"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab"><svg><use href="#i-dots"/></svg>Mais</div></div>
+</div>
+<div class="phone-screen tour-screen" data-screen="3" aria-hidden="true">
               <div class="phone-notch"></div>
               <div class="ps-status"><span>9:41</span><span>●●●</span></div>
               <div class="ps-body">
@@ -364,39 +307,107 @@ fbq('track', 'PageView');
                 <div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab on"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab"><svg><use href="#i-dots"/></svg>Mais</div>
               </div>
             </div>
+<div class="phone-screen tour-screen" data-screen="4" aria-hidden="true">
+            <div class="phone-notch"></div>
+            <div class="ps-status"><span>9:41</span><span>●●●</span></div>
+            <div class="ps-body">
+              <div class="ps-title">Plano de Corrida</div>
+              <div class="ps-card" style="background:linear-gradient(135deg,rgba(255,0,0,.2),#151518);border-color:rgba(255,0,0,.3)"><div class="ps-label ps-red">Objetivo</div><div style="font-size:12.5px;font-weight:700">10 km abaixo de 50 min</div></div>
+              <div class="ps-days"><span class="done">SEG<i></i></span><span>TER<i></i></span><span class="has today">QUA<i></i></span><span>QUI<i></i></span><span class="has">SEX<i></i></span><span>SÁB<i></i></span><span class="has">DOM<i></i></span></div>
+              <div class="ps-card">
+                <div class="ps-row"><div><div class="ps-label">Feito</div><div style="font-size:17px;font-weight:600">8 <span class="ps-muted" style="font-size:9px">km</span></div></div><div><div class="ps-label">Planeado</div><div style="font-size:17px;font-weight:600" class="ps-muted">28 <span style="font-size:9px">km</span></div></div><div><div class="ps-label">Sessões</div><div style="font-size:17px;font-weight:600">1<span class="ps-muted" style="font-size:9px">/4</span></div></div></div>
+                <div class="ps-bar" style="margin-top:6px"><i class="grow" style="width:29%"></i></div>
+              </div>
+              <div class="ps-label" style="margin:2px 2px 0">Quarta · hoje</div>
+              <div class="ps-card ps-run" style="--rt:#ff453a"><div class="ps-row"><div><div style="font-size:12px;font-weight:700">Intervalado</div><div style="font-size:9px;font-weight:600">8 km · 4:30 /km</div></div><span class="ps-pill red">Registar</span></div><div class="ps-muted" style="font-size:8.5px;margin-top:5px">10' aquecimento + 6×800 m (rec. 2') + 10' calma</div></div>
+              <div class="ps-label" style="margin:2px 2px 0">Sexta</div>
+              <div class="ps-card ps-run" style="--rt:#30d158"><div style="font-size:12px;font-weight:700">Rodagem leve</div><div style="font-size:9px;font-weight:600">6 km · 5:45 /km</div></div>
+            </div>
+            <div class="ps-tabbar">
+              <div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab on"><svg><use href="#i-dots"/></svg>Mais</div>
+            </div>
           </div>
+<div class="phone-screen tour-screen" data-screen="5" aria-hidden="true"><div class="phone-notch"></div>
+<div class="ps-status"><span>9:41</span><span>●●●</span></div>
+<div class="ps-body">
+  <div class="ps-title">Check-in</div>
+  <div class="ps-card">
+    <div class="ps-row"><div class="ps-label">Semana 6</div><span class="ps-muted" style="font-size:8.5px">Domingo</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:7px">
+      <div class="ps-row" style="font-size:9.5px"><span>Energia</span><span class="ps-scale"><i></i><i></i><i></i><i class="on"></i><i></i></span></div>
+      <div class="ps-row" style="font-size:9.5px"><span>Sono</span><span class="ps-scale"><i></i><i></i><i></i><i></i><i class="on"></i></span></div>
+      <div class="ps-row" style="font-size:9.5px"><span>Fome</span><span class="ps-scale"><i></i><i></i><i class="on"></i><i></i><i></i></span></div>
+    </div>
+  </div>
+  <div class="ps-card">
+    <div class="ps-label" style="margin-bottom:6px">Fotos da semana</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+      <span class="ps-photo"><svg><use href="#i-camera"/></svg>Frente</span><span class="ps-photo"><svg><use href="#i-camera"/></svg>Lado</span><span class="ps-photo"><svg><use href="#i-camera"/></svg>Costas</span>
+    </div>
+  </div>
+  <div class="ps-card">
+    <div class="ps-row"><div class="ps-label">Peso · 8 semanas</div><span style="font-size:9px;font-weight:700;color:#30d158">−3,8 kg</span></div>
+    <div class="ps-bars"><i style="height:100%"></i><i style="height:92%"></i><i style="height:86%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:70%"></i><i style="height:64%"></i><i class="last" style="height:58%"></i></div>
+  </div>
+  <div class="ps-pill red" style="height:28px;font-size:10.5px;margin:2px 0 6px">Submeter check-in</div>
+</div>
+<div class="ps-tabbar"><div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab on"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab"><svg><use href="#i-dots"/></svg>Mais</div></div>
+</div>
+            </div>
+          </div>
+        </div>
+        <div class="tour-nav">
+          <span class="tour-label" id="tourLabel">01 · Início</span>
+          <div class="tour-dots"><button type="button" class="tour-dot active" data-go="0" aria-label="Ver Início"></button><button type="button" class="tour-dot" data-go="1" aria-label="Ver Treino"></button><button type="button" class="tour-dot" data-go="2" aria-label="Ver Progresso"></button><button type="button" class="tour-dot" data-go="3" aria-label="Ver Nutrição"></button><button type="button" class="tour-dot" data-go="4" aria-label="Ver Corrida"></button><button type="button" class="tour-dot" data-go="5" aria-label="Ver Check-in"></button></div>
         </div>
       </div>
-
-      <div class="feature-row">
-        <div class="feature-copy reveal">
-          <span class="tag">Check-ins e progresso</span>
-          <h3 class="h3">Cada semana, um passo mais perto — e com números</h3>
-          <p class="p">Registas peso, sono, passos e fotos. No check-in semanal revemos tudo contigo e ajustamos o treino e a alimentação. Vês a tua evolução em gráficos, semana após semana.</p>
-          <ul class="feature-list">
-            <li><svg width="16" height="16"><use href="#i-check"/></svg>Diário de peso, sono, água e passos</li>
-            <li><svg width="16" height="16"><use href="#i-check"/></svg>Questionário e fotos de progresso semanais</li>
-            <li><svg width="16" height="16"><use href="#i-check"/></svg>Ajustes ao plano em menos de 2 dias úteis</li>
-          </ul>
-          <a href="https://stayperfit.pt/app" class="btn btn-outline" style="margin-top:28px">Já és cliente? Entrar na app <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="feature-stage reveal reveal-d1">
-          <div style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px">
-            <div class="card" style="padding:20px;background:#111">
-              <div style="display:flex;justify-content:space-between;align-items:flex-end">
-                <div><div class="ps-label" style="font-size:11px">Peso · últimas 8 semanas</div><div style="font-size:30px;font-weight:600;letter-spacing:-.04em;margin-top:4px">74,2 kg</div></div>
-                <span class="tag" style="color:#30d158;background:rgba(48,209,88,.12);border-color:rgba(48,209,88,.3)">−3,8 kg</span>
-              </div>
-              <div style="display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:16px" aria-hidden="true">
-                <i style="flex:1;height:100%;border-radius:6px;background:#262626"></i><i style="flex:1;height:92%;border-radius:6px;background:#262626"></i><i style="flex:1;height:86%;border-radius:6px;background:#262626"></i><i style="flex:1;height:80%;border-radius:6px;background:#262626"></i><i style="flex:1;height:74%;border-radius:6px;background:#262626"></i><i style="flex:1;height:70%;border-radius:6px;background:#262626"></i><i style="flex:1;height:64%;border-radius:6px;background:#262626"></i><i style="flex:1;height:58%;border-radius:6px;background:var(--red)"></i>
-              </div>
-            </div>
-            <div class="card" style="padding:18px 20px;background:#111;display:flex;align-items:center;gap:14px">
-              <div class="icon-chip" style="margin:0"><svg width="20" height="20"><use href="#i-checkin"/></svg></div>
-              <div style="flex:1"><div style="font-weight:600;letter-spacing:-.01em">Check-in da semana 6</div><div class="card-text" style="font-size:13.5px">Plano ajustado: +150 kcal nos dias de treino</div></div>
-              <span class="tag" style="color:#30d158;background:rgba(48,209,88,.12);border-color:rgba(48,209,88,.3)">Revisto</span>
-            </div>
-          </div>
+      <div class="tour-steps">
+        <div class="tour-rail"><i id="tourRail"></i></div>
+        <article class="tour-step active" data-step="0">
+          <span class="tour-step-n">01<span> / 06</span></span>
+          <span class="tag">Início</span>
+          <h3 class="h3">Tudo o que importa, num só ecrã</h3>
+          <p class="p">Abres a app e vês logo o teu peso, os macros do dia, o treino de hoje e os passos. Sem procurar nada.</p>
+          <ul class="feature-list"><li><svg width="16" height="16"><use href="#i-check"/></svg>Macros para dias de treino e de descanso</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Treino do dia a um toque</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Objetivo de passos e água</li></ul>
+        </article>
+        <article class="tour-step" data-step="1">
+          <span class="tour-step-n">02<span> / 06</span></span>
+          <span class="tag">Treino</span>
+          <h3 class="h3">Treino guiado, série a série</h3>
+          <p class="p">Durante o treino vês o que levantaste da última vez, marcas cada série e o descanso arranca sozinho. Se saíres da app, o treino continua onde o deixaste.</p>
+          <ul class="feature-list"><li><svg width="16" height="16"><use href="#i-check"/></svg>Aquecimento, top set, back-off e dropsets</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Vídeo de execução em cada exercício</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Cronómetro de descanso automático</li></ul>
+        </article>
+        <article class="tour-step" data-step="2">
+          <span class="tour-step-n">03<span> / 06</span></span>
+          <span class="tag">Progresso</span>
+          <h3 class="h3">Vês a tua força a crescer</h3>
+          <p class="p">Cada treino fica guardado. A app mostra a progressão de carga de cada exercício, semana após semana, e os teus recordes pessoais.</p>
+          <ul class="feature-list"><li><svg width="16" height="16"><use href="#i-check"/></svg>Gráfico por exercício</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Recordes pessoais</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Histórico completo de treinos</li></ul>
+        </article>
+        <article class="tour-step" data-step="3">
+          <span class="tour-step-n">04<span> / 06</span></span>
+          <span class="tag">Nutrição</span>
+          <h3 class="h3">Um plano alimentar com comida de que gostas</h3>
+          <p class="p">Macros calculados ao grama, refeições organizadas e uma conversora para trocares alimentos sem estragar as contas.</p>
+          <ul class="feature-list"><li><svg width="16" height="16"><use href="#i-check"/></svg>Planos para treino e descanso</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Receitas com macros por porção</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Lista de compras semanal</li></ul>
+        </article>
+        <article class="tour-step" data-step="4">
+          <span class="tour-step-n">05<span> / 06</span></span>
+          <span class="tag">Corrida</span>
+          <h3 class="h3">Plano de corrida, dia a dia</h3>
+          <p class="p">Se o teu objetivo inclui correr, recebes um plano por semanas e por dias, com ritmo alvo. Registas distância e tempo e a app calcula o teu ritmo.</p>
+          <ul class="feature-list"><li><svg width="16" height="16"><use href="#i-check"/></svg>Intervalados, rodagens e longões</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Ritmo médio calculado automaticamente</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Progresso de km por semana</li></ul>
+        </article>
+        <article class="tour-step" data-step="5">
+          <span class="tour-step-n">06<span> / 06</span></span>
+          <span class="tag">Check-in</span>
+          <h3 class="h3">Check-in semanal, plano ajustado</h3>
+          <p class="p">Ao fim de cada semana registas como correu, o peso e as fotos. Revemos tudo contigo e ajustamos o treino e a alimentação.</p>
+          <ul class="feature-list"><li><svg width="16" height="16"><use href="#i-check"/></svg>Questionário rápido e fotos de progresso</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Gráfico de evolução do peso</li><li><svg width="16" height="16"><use href="#i-check"/></svg>Ajustes em menos de 2 dias úteis</li></ul>
+        </article>
+        <div class="tour-end">
+          <a href="#contacto" class="btn btn-primary btn-lg">Quero começar <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+          <a href="https://stayperfit.pt/app" class="btn btn-outline btn-lg">Já sou cliente</a>
         </div>
       </div>
     </div>
@@ -726,6 +737,76 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+<script>
+// ── Tour da app (scroll) ──
+(function () {
+  var tour = document.getElementById('appTour');
+  if (!tour) return;
+  var steps = [].slice.call(tour.querySelectorAll('.tour-step'));
+  var screens = [].slice.call(tour.querySelectorAll('.tour-screen'));
+  var dots = [].slice.call(tour.querySelectorAll('.tour-dot'));
+  var label = document.getElementById('tourLabel');
+  var rail = document.getElementById('tourRail');
+  var stage = tour.querySelector('.tour-stage');
+  var names = steps.map(function (s) { return s.querySelector('.tag').textContent; });
+  var current = -1, timerInt = null, ticking = false;
+  var mobile = window.matchMedia('(max-width: 900px)');
+
+  function fit() {
+    // No telemóvel o ecrã fica fixo no topo e é reduzido para caber
+    var s = 1;
+    if (mobile.matches) s = Math.min(1, Math.max(.4, (window.innerHeight * 0.56 - 130) / 633));
+    tour.style.setProperty('--s', s.toFixed(3));
+    tour.style.setProperty('--stage-h', Math.round(stage.offsetHeight) + 'px');
+  }
+  function startTimer(on) {
+    clearInterval(timerInt);
+    var el = tour.querySelector('.js-tour-timer');
+    if (!on || !el) return;
+    var t = 32 * 60 + 14;
+    timerInt = setInterval(function () { t++; el.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }, 1000);
+  }
+  function setActive(i) {
+    if (i === current) return;
+    current = i;
+    steps.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    screens.forEach(function (s, k) { s.classList.toggle('active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    dots.forEach(function (d, k) { d.classList.toggle('active', k === i); });
+    label.textContent = String(i + 1).padStart(2, '0') + ' · ' + names[i];
+    startTimer(i === 1);
+  }
+  function refY() {
+    if (!mobile.matches) return window.innerHeight * 0.5;
+    var r = stage.getBoundingClientRect();
+    return r.bottom + (window.innerHeight - r.bottom) * 0.45;
+  }
+  function update() {
+    ticking = false;
+    var y = refY(), best = 0, bestD = Infinity;
+    steps.forEach(function (s, k) {
+      var r = s.getBoundingClientRect();
+      var c = r.top + r.height / 2, d = Math.abs(c - y);
+      if (r.top <= y && r.bottom >= y) d = 0;
+      if (d < bestD) { bestD = d; best = k; }
+    });
+    setActive(best);
+    var first = steps[0].getBoundingClientRect(), last = steps[steps.length - 1].getBoundingClientRect();
+    var p = (y - first.top) / Math.max(1, (last.top + last.height / 2) - first.top);
+    rail.style.height = (Math.min(1, Math.max(0, p)) * 100) + '%';
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  dots.forEach(function (d) {
+    d.addEventListener('click', function () {
+      var st = steps[+d.dataset.go], r = st.getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - refY(), behavior: 'smooth' });
+    });
+  });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { fit(); onScroll(); });
+  fit(); update();
 })();
 </script>
 
