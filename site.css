@@ -542,7 +542,7 @@ section { position: relative; }
 /* ==========================================================================
    Tour da app: telemóvel fixo + "dedo" a usar a app enquanto se desce
    ========================================================================== */
-.tour { --s: 1; position: relative; height: calc(var(--n, 6) * 85vh + 100vh); }
+.tour { --s: 1; position: relative; height: calc(var(--n, 15) * 32vh + 100vh); }
 .tour-pin {
   position: sticky; top: 0; height: 100vh; height: 100svh;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
@@ -566,7 +566,7 @@ section { position: relative; }
 /* O "dedo" */
 .tour-finger {
   position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; z-index: 20; pointer-events: none;
-  opacity: 0; transition: transform .8s cubic-bezier(.45,.05,.2,1), opacity .25s;
+  opacity: 0; transition: transform .42s cubic-bezier(.45,.05,.2,1), opacity .2s;
 }
 .tour-finger.show { opacity: 1; }
 .tour-finger i {
@@ -636,6 +636,6 @@ section { position: relative; }
 @keyframes growH { from { height: 0; } }
 
 @media (max-width: 900px) {
-  .tour { height: calc(var(--n, 6) * 80vh + 100vh); }
+  .tour { height: calc(var(--n, 15) * 28vh + 100vh); }
   .tour-pin { padding-top: 80px; gap: 12px; }
 }

@@ -197,7 +197,7 @@ fbq('track', 'PageView');
       <p class="lead reveal">Desce a página e vê como é usar a app, ecrã a ecrã.</p>
     </div>
   </div>
-  <div class="tour" id="appTour" style="--n:6">
+  <div class="tour" id="appTour" style="--n:15">
     <div class="tour-pin">
       <div class="tour-phone-box">
         <div class="phone tour-phone" role="img" aria-label="Demonstração da app StayPerfit: início, treino, progresso, nutrição, corrida e check-in">
@@ -654,11 +654,10 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
 </script>
 
 <script>
-// ── Tour da app: o telemóvel fica fixo e um "dedo" usa a app enquanto se desce ──
+// ── Tour da app: cada scroll é um toque do cliente na app (e ao subir, desfaz) ──
 (function () {
   var tour = document.getElementById('appTour');
   if (!tour) return;
-  var N = 6;
   var pin = tour.querySelector('.tour-pin');
   var box = tour.querySelector('.tour-screens');
   var screens = [].slice.call(box.querySelectorAll('.tour-screen'));
@@ -667,170 +666,180 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
   var sheet = box.querySelector('.ps-sheet');
   var dots = [].slice.call(tour.querySelectorAll('.tour-dot'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CANCEL = {};
-  var run = 0, shown = 0, target = -1, active = false, timers = [];
-  // Como se chega a cada ecrã: separador da barra inferior (e item do menu "Mais")
-  var NAV = [{ tab: 0 }, { tab: 1 }, { tab: 4, item: 'progresso' }, { tab: 2 }, { tab: 4, item: 'corrida' }, { tab: 3 }];
-  var START = 'translate(250px,670px)';
 
-  function wait(ms, tk) {
-    return new Promise(function (res, rej) {
-      setTimeout(function () { if (tk !== run) rej(CANCEL); else res(); }, reduce ? Math.min(ms, 60) : ms);
-    });
-  }
-  function q(sel) { return screens[shown].querySelector(sel); }
+  // Sequência de toques. sel = onde toca no ecrã; tab = separador da barra inferior;
+  // item = opção do menu "Mais"; go = ecrã que abre; sheet = abre o menu "Mais"; fx = efeito no ecrã.
+  var STEPS = [
+    {},                                              // Início
+    { sel: '.js-start', go: 1 },                     // toca em "Iniciar" → treino
+    { sel: '.js-set1 .js-chk', fx: 'set1' },         // marca série
+    { sel: '.js-set2 .js-chk', fx: 'set2' },         // marca série
+    { tab: 4, sheet: true },                         // abre "Mais"
+    { item: 'progresso', go: 2 },                    // → Progresso
+    { sel: '.js-point', fx: 'tip' },                 // toca no gráfico
+    { tab: 2, go: 3 },                               // → Nutrição
+    { sel: '.js-seg-d', fx: 'rest' },                // plano do dia de descanso
+    { tab: 4, sheet: true },                         // abre "Mais"
+    { item: 'corrida', go: 4 },                      // → Corrida
+    { sel: '.js-reg', fx: 'reg' },                   // regista a corrida
+    { tab: 3, go: 5 },                               // → Check-in
+    { sel: '.js-fome i:nth-child(4)', fx: 'fome' },  // responde
+    { sel: '.js-submit', fx: 'submit' }              // submete
+  ];
+  var N = STEPS.length;
+  tour.style.setProperty('--n', N);
+
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function clearTimers() { timers.forEach(clearInterval); timers = []; }
+  function q(i, sel) { return screens[i].querySelector(sel); }
 
-  // posição de um elemento dentro do ecrã (em px "sem escala")
-  function pos(el) {
-    var r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
-    var k = (b.width / box.offsetWidth) || 1;
-    return { x: (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height / 2 - b.top) / k };
-  }
-  function hideFinger() {
-    finger.classList.remove('show', 'press', 'tap');
-    setTimeout(function () { if (!finger.classList.contains('show')) finger.style.transform = START; }, 320);
-  }
-  function moveTo(el, tk) {
-    var p = pos(el);
-    finger.classList.add('show');
-    finger.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
-    return wait(820, tk);
-  }
-  function tap(el, tk, fn) {
-    return moveTo(el, tk).then(function () {
-      finger.classList.add('press');
-      return wait(120, tk);
-    }).then(function () {
-      finger.classList.remove('press');
-      finger.classList.remove('tap'); void finger.offsetWidth; finger.classList.add('tap');
-      if (fn) fn();
-      return wait(460, tk);
-    });
-  }
-
-  function setActive(i) {
-    screens[i].innerHTML = orig[i];
-    screens.forEach(function (s, k) { s.classList.toggle('active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
-    shown = i;
-  }
-
-  // Toca no separador (ou no menu "Mais") do ecrã atual para chegar ao seguinte
-  function navigate(i, tk) {
-    if (i === shown) { setActive(i); return Promise.resolve(); }
-    var cur = screens[shown], via = (i === 1 && shown === 0) ? cur.querySelector('.js-start') : cur.querySelectorAll('.ps-tab')[NAV[i].tab];
-    var p = tap(via, tk);
-    if (NAV[i].item) {
-      p = p.then(function () { sheet.classList.add('open'); return wait(560, tk); })
-           .then(function () { return tap(sheet.querySelector('[data-item="' + NAV[i].item + '"]'), tk); })
-           .then(function () { sheet.classList.remove('open'); return wait(260, tk); });
-    }
-    return p.then(function () { hideFinger(); setActive(i); return wait(700, tk); });
-  }
-
-  // ── Cenas: o que o "cliente" faz em cada ecrã ──
+  // ── Efeitos ──
+  var timers = [], restTimer = null;
+  function clearTimers() { timers.forEach(clearInterval); timers = []; clearInterval(restTimer); restTimer = null; }
   function fillSet(set) {
+    if (!set) return;
     set.classList.add('done');
     var sp = set.children;
     sp[2].textContent = set.dataset.kg; sp[3].textContent = set.dataset.reps;
     sp[2].classList.remove('ps-muted'); sp[3].classList.remove('ps-muted');
   }
-  function startRest() {
-    var sec = 90, t;
-    function draw() {
-      var e = q('.js-rest'), b = q('.js-restbar');
-      if (!e || !b) return;
-      e.textContent = Math.floor(sec / 60) + ':' + pad(sec % 60);
-      b.style.width = (sec / 90 * 100) + '%';
-    }
+  function startRest(i) {
+    clearInterval(restTimer);
+    var sec = 90, e = q(i, '.js-rest'), b = q(i, '.js-restbar');
+    function draw() { if (e) e.textContent = Math.floor(sec / 60) + ':' + pad(sec % 60); if (b) b.style.width = (sec / 90 * 100) + '%'; }
     draw();
-    t = setInterval(function () { sec = sec > 0 ? sec - 1 : 90; draw(); }, 1000);
-    timers.push(t);
+    restTimer = setInterval(function () { sec = sec > 0 ? sec - 1 : 90; draw(); }, 1000);
   }
-  var scenes = [
-    function (tk) { // Início: o dedo aponta para "Iniciar"
-      return wait(1300, tk).then(function () { return moveTo(q('.js-start'), tk); });
+  var FX = {
+    set1: function (i) { fillSet(q(i, '.js-set1')); startRest(i); },
+    set2: function (i) { fillSet(q(i, '.js-set2')); startRest(i); },
+    tip: function (i) { q(i, '.js-tip').classList.add('show'); },
+    rest: function (i) { q(i, '.nut-wrap').classList.add('rest'); q(i, '.js-seg-d').classList.add('on'); q(i, '.js-seg-t').classList.remove('on'); },
+    reg: function (i) {
+      var p = q(i, '.js-reg'); p.textContent = 'Feito'; p.classList.remove('red'); p.classList.add('green');
+      q(i, '.js-result').style.display = 'block'; q(i, '.js-km').textContent = '16'; q(i, '.js-ses').textContent = '2'; q(i, '.js-cbar').style.width = '57%';
     },
-    function (tk) { // Treino: regista séries
-      var clock = q('.js-tour-timer'), t0 = 32 * 60 + 14;
-      timers.push(setInterval(function () { t0++; if (clock) clock.textContent = Math.floor(t0 / 60) + ':' + pad(t0 % 60); }, 1000));
-      return wait(2400, tk)
-        .then(function () { return tap(q('.js-set1 .js-chk'), tk, function () { fillSet(q('.js-set1')); startRest(); }); })
-        .then(function () { return wait(1300, tk); })
-        .then(function () { return tap(q('.js-set2 .js-chk'), tk, function () { fillSet(q('.js-set2')); startRest(); }); })
-        .then(function () { return wait(900, tk); }).then(hideFinger);
-    },
-    function (tk) { // Progresso: toca no gráfico
-      return wait(2200, tk)
-        .then(function () { return tap(q('.js-point'), tk, function () { q('.js-tip').classList.add('show'); }); })
-        .then(function () { return wait(1800, tk); }).then(hideFinger);
-    },
-    function (tk) { // Nutrição: vê o plano do dia de descanso
-      return wait(1300, tk)
-        .then(function () { return tap(q('.js-seg-d'), tk, function () { q('.nut-wrap').classList.add('rest'); q('.js-seg-d').classList.add('on'); q('.js-seg-t').classList.remove('on'); }); })
-        .then(function () { return wait(2000, tk); })
-        .then(function () { return tap(q('.js-seg-t'), tk, function () { q('.nut-wrap').classList.remove('rest'); q('.js-seg-t').classList.add('on'); q('.js-seg-d').classList.remove('on'); }); })
-        .then(function () { return wait(900, tk); }).then(hideFinger);
-    },
-    function (tk) { // Corrida: regista a corrida de hoje
-      return wait(1700, tk)
-        .then(function () {
-          return tap(q('.js-reg'), tk, function () {
-            var p = q('.js-reg'); p.textContent = 'Feito'; p.classList.remove('red'); p.classList.add('green');
-            q('.js-result').style.display = 'block'; q('.js-km').textContent = '16'; q('.js-ses').textContent = '2'; q('.js-cbar').style.width = '57%';
-          });
-        })
-        .then(function () { return wait(1800, tk); }).then(hideFinger);
-    },
-    function (tk) { // Check-in: responde e submete
-      return wait(1100, tk)
-        .then(function () { return tap(q('.js-fome i:nth-child(4)'), tk, function () { var is = q('.js-fome').children; is[2].classList.remove('on'); is[3].classList.add('on'); }); })
-        .then(function () { return wait(600, tk); })
-        .then(function () { return tap(q('.js-submit'), tk, function () { var b = q('.js-submit'); b.classList.remove('red'); b.classList.add('green'); b.textContent = 'Check-in enviado'; }); })
-        .then(function () { return wait(1700, tk); }).then(hideFinger);
+    fome: function (i) { var is = q(i, '.js-fome').children; is[2].classList.remove('on'); is[3].classList.add('on'); },
+    submit: function (i) { var b = q(i, '.js-submit'); b.classList.remove('red'); b.classList.add('green'); b.textContent = 'Check-in enviado'; }
+  };
+
+  // ── Estado do ecrã para um passo k (determinístico, funciona nos dois sentidos) ──
+  function stateAt(k) {
+    var scr = 0, fx = [], open = false;
+    for (var j = 1; j <= k; j++) {
+      var st = STEPS[j];
+      if (st.go != null) { scr = st.go; fx = []; open = false; }
+      else if (st.sheet) open = true;
+      else if (st.fx) fx.push(st.fx);
     }
-  ];
-
-  function goTo(i) {
-    var tk = ++run;
-    target = i;
-    clearTimers(); sheet.classList.remove('open'); hideFinger();
-    dots.forEach(function (d, k) { d.classList.toggle('active', k === i); });
-    navigate(i, tk).then(function () { return scenes[i](tk); }).catch(function (e) { if (e !== CANCEL) console.error(e); });
+    return { scr: scr, fx: fx, open: open };
+  }
+  var shownScr = -1, appliedFx = [];
+  function render(k) {
+    var s = stateAt(k);
+    var extends_ = shownScr === s.scr && appliedFx.every(function (f, n) { return s.fx[n] === f; }) && s.fx.length >= appliedFx.length;
+    if (!extends_) {
+      clearTimers();
+      screens[s.scr].innerHTML = orig[s.scr];
+      appliedFx = [];
+      if (s.scr === 1) startClock();
+    }
+    for (var n = appliedFx.length; n < s.fx.length; n++) FX[s.fx[n]](s.scr);
+    appliedFx = s.fx.slice();
+    if (shownScr !== s.scr) {
+      screens.forEach(function (el, i) { el.classList.toggle('active', i === s.scr); el.setAttribute('aria-hidden', i === s.scr ? 'false' : 'true'); });
+      shownScr = s.scr;
+      dots.forEach(function (d, i) { d.classList.toggle('active', i === s.scr); });
+    }
+    sheet.classList.toggle('open', s.open);
+  }
+  function startClock() {
+    var t0 = 32 * 60 + 14;
+    timers.push(setInterval(function () { var c = q(1, '.js-tour-timer'); t0++; if (c) c.textContent = Math.floor(t0 / 60) + ':' + pad(t0 % 60); }, 1000));
   }
 
+  // ── O "dedo" ──
+  function pos(el) {
+    var r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    var k = (b.width / box.offsetWidth) || 1;
+    return { x: (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height / 2 - b.top) / k };
+  }
+  function targetOf(st) {
+    if (st.item) return sheet.querySelector('[data-item="' + st.item + '"]');
+    if (st.tab != null) return screens[shownScr].querySelectorAll('.ps-tab')[st.tab];
+    if (st.sel) return screens[shownScr].querySelector(st.sel);
+    return null;
+  }
+  function placeFinger(el, animate) {
+    if (!el) { finger.classList.remove('show'); return; }
+    var p = pos(el);
+    finger.style.transition = animate ? '' : 'none';
+    finger.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+    if (!animate) { void finger.offsetWidth; finger.style.transition = ''; }
+    finger.classList.add('show');
+  }
+  function ripple() {
+    finger.classList.remove('tap'); void finger.offsetWidth; finger.classList.add('tap');
+  }
+
+  // ── Passo atual ──
+  var cur = -1, token = 0;
+  function goStep(k) {
+    if (k === cur) return;
+    var tk = ++token, prev = cur;
+    cur = k;
+    if (prev >= 0 && k === prev + 1 && !reduce) {
+      // um scroll para a frente: o dedo vai ao sítio, toca, e o ecrã reage
+      render(prev);
+      var el = targetOf(STEPS[k]);
+      placeFinger(el, true);
+      setTimeout(function () {
+        if (tk !== token) return;
+        finger.classList.add('press');
+        setTimeout(function () {
+          if (tk !== token) return;
+          finger.classList.remove('press'); ripple();
+          render(k);
+        }, 110);
+      }, el ? 420 : 0);
+    } else {
+      // saltos ou a subir: mostra logo o estado certo
+      render(k);
+      var st = STEPS[k];
+      var rest = st.go != null && st.tab == null ? null : targetOf(st);
+      placeFinger(k === 0 ? null : rest, false);
+    }
+  }
+
+  // ── Scroll → passo ──
   function fit() {
     var s = Math.min(1, Math.max(.4, (pin.clientHeight - 84 - 18 - 36) / 633));
     tour.style.setProperty('--s', s.toFixed(3));
   }
-  function update() {
-    var r = tour.getBoundingClientRect(), vh = pin.clientHeight;
-    var inView = r.top < vh * 0.4 && r.bottom > vh * 0.5;
-    if (!inView) {
-      if (active) { active = false; target = -1; run++; clearTimers(); sheet.classList.remove('open'); hideFinger(); }
-      return;
-    }
-    active = true;
-    var total = Math.max(1, tour.offsetHeight - vh);
-    var p = Math.min(Math.max(-r.top / total, 0), 0.9999);
-    var i = Math.floor(p * N);
-    if (i !== target) goTo(i);
+  function stepFromScroll() {
+    var total = Math.max(1, tour.offsetHeight - pin.clientHeight);
+    var p = Math.min(Math.max(-tour.getBoundingClientRect().top / total, 0), 0.9999);
+    return Math.floor(p * N);
   }
   var ticking = false;
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }
-
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; goStep(stepFromScroll()); });
+  }
   dots.forEach(function (d) {
     d.addEventListener('click', function () {
-      var vh = pin.clientHeight, total = Math.max(1, tour.offsetHeight - vh);
+      var scr = +d.dataset.go, k = 0;
+      for (var j = 0; j < N; j++) { if (stateAt(j).scr === scr) { k = j; break; } }
+      var total = Math.max(1, tour.offsetHeight - pin.clientHeight);
       var top = tour.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top + ((+d.dataset.go + .5) / N) * total, behavior: 'smooth' });
+      window.scrollTo({ top: top + ((k + .5) / N) * total, behavior: 'smooth' });
     });
   });
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { fit(); onScroll(); });
-  finger.style.transform = START;
-  fit(); update();
+  window.addEventListener('resize', function () { fit(); var k = cur; cur = -1; goStep(k < 0 ? stepFromScroll() : k); });
+  finger.style.transform = 'translate(250px,670px)';
+  fit();
+  goStep(stepFromScroll());
 })();
 </script>
 
