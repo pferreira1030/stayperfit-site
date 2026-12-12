@@ -1,5 +1,5 @@
 // Chamado pelo trigger da BD quando entra um lead novo:
-//  1) avisa o treinador; 2) envia ao lead um email com o botão para marcar a chamada de 30 min (Google Meet).
+//  1) avisa o treinador; 2) envia ao lead um email com o botão para marcar a chamada de 30 min .
 import { esc, layout, rows, sendEmail } from './email.ts';
 
 const SB = Deno.env.get('SUPABASE_URL')!;
@@ -12,7 +12,7 @@ Deno.serve(async (req) => {
   if (!lead) return new Response('bad request', { status: 400 });
 
   const coach = Deno.env.get('NOTIFY_TO') ?? 'pferreira1030@gmail.com';
-  const booking = Deno.env.get('BOOKING_URL') || 'https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Quero%20marcar%20a%20minha%20chamada%20de%2030%20minutos.';
+  const booking = Deno.env.get('BOOKING_URL') || `https://api.whatsapp.com/send/?phone=351915123589&text=${encodeURIComponent('Olá! Deixei o meu email no site da StayPerfit e quero marcar a minha chamada gratuita de 30 minutos. Que dias e horas tens disponíveis?')}`;
   const name = String(lead.name ?? '').slice(0, 80);
   const first = name.split(' ')[0] || name;
   const out: Record<string, unknown> = {};
@@ -44,13 +44,13 @@ Deno.serve(async (req) => {
     if (Array.isArray(same) && same.length <= 1 && Array.isArray(hour) && hour.length <= 30) {
       out.lead = await sendEmail({
         to: String(lead.email),
-        subject: 'Marca a tua chamada gratuita de 30 minutos',
+        subject: 'Marca a tua chamada gratuita por WhatsApp',
         html: layout({
           preheader: 'Escolhe o dia e a hora que te der mais jeito.',
           title: `Olá ${first}, vamos falar?`,
-          bodyHtml: `<p style="margin:0 0 12px">Recebemos o teu pedido. O próximo passo é uma <b style="color:#fff">chamada de 30 minutos no Google Meet</b> para perceber os teus objetivos e ver como te podemos ajudar.</p>
-<p style="margin:0">Escolhe o dia e a hora que te der mais jeito. Recebes o convite com a ligação da chamada no teu email.</p>`,
-          cta: { label: 'Marcar a minha chamada', url: booking },
+          bodyHtml: `<p style="margin:0 0 12px">Recebemos o teu pedido. O próximo passo é uma <b style="color:#fff">chamada gratuita de 30 minutos</b> para perceber os teus objetivos e ver como te podemos ajudar.</p>
+<p style="margin:0">Carrega no botão para abrir o WhatsApp, com a mensagem já escrita, e diz-nos o dia e a hora que te dão mais jeito. Respondemos o mais depressa possível.</p>`,
+          cta: { label: 'Marcar por WhatsApp', url: booking },
         }),
       });
     } else out.lead = 'skipped (limite)';
