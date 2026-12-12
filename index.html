@@ -34,7 +34,24 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
+<style>
+#spf-mail{display:none;margin:22px 0 0;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#0c0c0c;text-align:center}
+#spf-mail .spf-mail-ico{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(255,0,0,.12);color:#ff3b3b}
+#spf-mail label{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px}
+#spf-mail .spf-mail-sub{font-size:13.5px;color:#9a9a9a;margin:0 0 16px}
+#spf-mail input{display:block;width:100%;height:52px;box-sizing:border-box;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#141414;color:#fff;padding:0 16px;font:inherit;font-size:16px;margin:0 0 12px;outline:none;text-align:left}
+#spf-mail input::placeholder{color:#6f6f6f}
+#spf-mail input:focus{border-color:#ff0000;box-shadow:0 0 0 3px rgba(255,0,0,.18)}
+#spf-mail button{width:100%;height:52px;font-size:16px}
+#spf-mail button:disabled{opacity:.6;cursor:default}
+#spf-mail .spf-mail-note{font-size:12.5px;color:#7a7a7a;margin:12px 0 0}
+#spf-mail .spf-mail-err{font-size:13.5px;color:#ff6b6b;margin:10px 0 0}
+#spf-mail .spf-mail-err:empty{display:none}
+#spf-mail-ok{margin:22px 0 0;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#0c0c0c;text-align:center}
+#spf-mail-ok .spf-mail-ok-t{font-size:18px;font-weight:700;margin:0 0 6px}
+#spf-mail-ok p{font-size:14px;color:#9a9a9a;margin:0;line-height:1.55}
+</style>
 </head>
 <body id="topo">
 <div class="bg-grid" aria-hidden="true"></div>
@@ -592,11 +609,13 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
         <div class="spf-result-title" id="res-title">O teu plano ideal</div>
         <div class="spf-result-sub" id="res-sub">Com base nas tuas respostas, preparámos os PDFs mais adequados para ti.</div>
       </div>
-      <form class="spf-mail" id="spf-mail" novalidate>
+      <form id="spf-mail" novalidate>
+        <div class="spf-mail-ico"><svg width="22" height="22"><use href="#i-download"/></svg></div>
         <label for="spf-email">Onde queres receber o teu plano?</label>
-        <input type="email" id="spf-email" placeholder="O teu email" autocomplete="email" required>
+        <p class="spf-mail-sub">Enviamos os PDFs diretamente para o teu email.</p>
+        <input type="email" id="spf-email" placeholder="o.teu@email.com" autocomplete="email" inputmode="email" required>
         <button type="submit" class="btn btn-primary" id="spf-send">Receber no meu email</button>
-        <p class="spf-mail-note">Enviamos os PDFs para este email. Sem spam.</p>
+        <p class="spf-mail-note">Sem spam. Só enviamos o teu plano.</p>
         <p class="spf-mail-err" id="spf-mail-err" role="alert"></p>
       </form>
       <div class="spf-mail-ok" id="spf-mail-ok" style="display:none"></div>
