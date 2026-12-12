@@ -35,6 +35,7 @@ async function validSig(body: string, header: string) {
   return d === 0;
 }
 
+const logErr = (msg: string) => fetch(`${SB}/rest/v1/wa_log`, { method: 'POST', headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ msg: msg.slice(0, 900) }) }).catch(() => {});
 const rest = (path: string, init: RequestInit = {}) =>
   fetch(`${SB}/rest/v1/${path}`, { ...init, headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation', ...(init.headers ?? {}) } });
 
@@ -82,7 +83,7 @@ async function freeSlots(max = 10): Promise<string[]> {
 async function offerSlots(to: string, body: string) {
   if (!calendarConfigured()) return false;
   let slots: string[] = [];
-  try { slots = await freeSlots(); } catch (e) { console.error('calendario', String(e)); return false; }
+  try { slots = await freeSlots(); } catch (e) { console.error('calendario', String(e)); await logErr('calendario: ' + String(e)); return false; }
   if (!slots.length) return false;
   return await wa({ to, type: 'interactive', interactive: { type: 'list', body: { text: body }, action: { button: 'Ver horários', sections: [{ title: 'Chamada de 30 minutos', rows: slots.map((s) => ({ id: 'slot:' + s, title: label(s), description: 'Chamada gratuita' })) }] } } });
 }
@@ -94,7 +95,7 @@ async function bookSlot(to: string, iso: string, name: string) {
   try { b = await busy(new Date(start - 1).toISOString(), new Date(start + 30 * 60e3 + 1).toISOString()); } catch (e) { console.error('calendario', String(e)); }
   if (b.some((x) => start < x.end && start + 30 * 60e3 > x.start)) { await offerSlots(to, 'Esse horário acabou de ser ocupado. Escolhe outro:'); return; }
   try { await createEvent(iso, 30, `Chamada StayPerfit: ${name || to}`, `Chamada gratuita de 30 minutos marcada por WhatsApp.\nContacto: +${to}\nWhatsApp: https://wa.me/${to}`); }
-  catch (e) { console.error('evento', String(e)); await sendText(to, 'Não conseguimos confirmar o horário automaticamente. Diz-nos aqui o dia e a hora que preferes e marcamos já a seguir.'); return; }
+  catch (e) { console.error('evento', String(e)); await logErr('evento: ' + String(e)); await sendText(to, 'Não conseguimos confirmar o horário automaticamente. Diz-nos aqui o dia e a hora que preferes e marcamos já a seguir.'); return; }
   await sendText(to, `Marcado! A tua chamada gratuita de 30 minutos é *${longLabel(iso)}*. Ligamos-te para este número. Se precisares de alterar, escreve-nos aqui.`);
 }
 
