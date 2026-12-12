@@ -894,8 +894,8 @@ if (!sessionStorage.getItem('spf_lead_shown')) { setTimeout(openLeadPopup, 15000
 
 <script>
 // ── Supabase (leads) ──
-const SPF_URL  = 'https://yntrbpntgjgzrxolyhwn.supabase.co';
-const SPF_ANON = 'sb_publishable_l_YdoQhNxNU0CIgQfy18Zg_xuj7quqS';
+const SPF_URL  = 'https://vtiyxktfhbojpsqkhddy.supabase.co';
+const SPF_ANON = 'sb_publishable_bsawW7R32LH-DGPkoZukyQ_HMX3cbQb';
 
 async function saveLead(name, phone, source) {
   const now = new Date();
@@ -1083,8 +1083,8 @@ const SPFQuiz = (() => {
 <script>
 // ── Visit Tracker + Live Presence ──
 (function(){
-  var URL  = 'https://yntrbpntgjgzrxolyhwn.supabase.co';
-  var ANON = 'sb_publishable_l_YdoQhNxNU0CIgQfy18Zg_xuj7quqS';
+  var SB_URL = 'https://vtiyxktfhbojpsqkhddy.supabase.co';
+  var ANON = 'sb_publishable_bsawW7R32LH-DGPkoZukyQ_HMX3cbQb';
   var sid  = sessionStorage.getItem('spf_sid') || (Date.now().toString(36) + Math.random().toString(36).slice(2));
   sessionStorage.setItem('spf_sid', sid);
 
@@ -1095,24 +1095,23 @@ const SPFQuiz = (() => {
 
   if (!sessionStorage.getItem('spf_visit_logged')) {
     var now = new Date();
-    fetch(URL + '/rest/v1/spf_visits', {
+    fetch(SB_URL + '/rest/v1/spf_visits', {
       method:'POST', headers: hdr(),
       body: JSON.stringify({ id: Date.now(), date: now.toISOString().slice(0,10), page: location.pathname || '/', ref: getRef(), device: getDevice(), os: getOS(), ua: navigator.userAgent ? navigator.userAgent.slice(0,200) : null, created_at: now.toISOString() })
     }).then(function(r){ if(r.ok) sessionStorage.setItem('spf_visit_logged','1'); }).catch(function(){});
   }
 
   function heartbeat() {
-    fetch(URL + '/rest/v1/spf_live', {
-      method:'POST',
-      headers: Object.assign({}, hdr(), {'Prefer':'resolution=merge-duplicates,return=minimal'}),
-      body: JSON.stringify({ id: sid, ts: new Date().toISOString(), page: location.pathname || '/', device: getDevice() })
+    fetch(SB_URL + '/rest/v1/rpc/spf_heartbeat', {
+      method:'POST', headers: hdr(),
+      body: JSON.stringify({ sid: sid, p_page: location.pathname || '/', p_device: getDevice() })
     }).catch(function(){});
   }
   heartbeat();
   setInterval(heartbeat, 25000);
 
   window.addEventListener('beforeunload', function(){
-    fetch(URL + '/rest/v1/spf_live?id=eq.'+sid, { method:'DELETE', headers: hdr(), keepalive:true }).catch(function(){});
+    fetch(SB_URL + '/rest/v1/rpc/spf_leave', { method:'POST', headers: hdr(), body: JSON.stringify({ sid: sid }), keepalive:true }).catch(function(){});
   });
 })();
 </script>

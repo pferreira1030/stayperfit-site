@@ -383,13 +383,15 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
   <div class="lbox">
     <div class="llogo">StayPerfit <em>ADMIN</em></div>
     <div class="lsub">Painel de Administração</div>
-    <input class="linput" type="password" id="loginPass" placeholder="Password"
+    <input class="linput" type="email" id="loginEmail" placeholder="Email" autocomplete="username"
+           style="margin-bottom:10px" onkeydown="if(event.key==='Enter')document.getElementById('loginPass').focus()">
+    <input class="linput" type="password" id="loginPass" placeholder="Password" autocomplete="current-password"
            onkeydown="if(event.key==='Enter')doLogin()">
     <label class="lremember">
       <input type="checkbox" id="rememberMe"> Manter sessão iniciada
     </label>
     <button class="lbtn" onclick="doLogin()">Entrar no Painel →</button>
-    <div class="lerr" id="loginErr">❌ Password incorreta.</div>
+    <div class="lerr" id="loginErr">Email ou password incorretos.</div>
   </div>
 </div>
 
@@ -456,10 +458,6 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
         <span id="syncDot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#333;margin-right:5px;vertical-align:middle;transition:background .3s;"></span>
         <span id="syncTime" style="color:#444;font-size:10px;">A sincronizar…</span>
       </div>
-      <button class="sout" onclick="showSqlSetup()" style="color:#555;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        Setup Supabase SQL
-      </button>
       <button class="sout" onclick="doLogout()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         Terminar Sessão
@@ -1239,9 +1237,8 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
 
 <script>
 // ══ CONFIG ══
-const PASS    = 'spf2024';
-const SPF_URL = 'https://yntrbpntgjgzrxolyhwn.supabase.co';
-const SPF_ANON= 'sb_publishable_l_YdoQhNxNU0CIgQfy18Zg_xuj7quqS';
+const SPF_URL = 'https://vtiyxktfhbojpsqkhddy.supabase.co';
+const SPF_ANON= 'sb_publishable_bsawW7R32LH-DGPkoZukyQ_HMX3cbQb';
 
 // ══ STATE ══
 let leads=[], sortKey='created_at', sortDir=-1, editIdx=null, lastCount=0;
@@ -1251,18 +1248,57 @@ let campBudgetType='CBO';
 let calYear=new Date().getFullYear(), calMonth=new Date().getMonth();
 let coverDataURL=null;
 
-// ══ REMEMBER SESSION ══
-function doLogin() {
-  if (document.getElementById('loginPass').value === PASS) {
-    if (document.getElementById('rememberMe').checked) {
-      localStorage.setItem('spf_session','1');
-    }
-    startApp();
-  } else {
-    const e = document.getElementById('loginErr');
-    e.style.display='block';
+// ══ LOGIN (Supabase Auth) ══
+// A segurança real está nas regras (RLS) do Supabase: só o utilizador com role "admin" lê/escreve.
+const AUTH_KEY = 'spf_auth';
+let session = null;
+function loadSession() {
+  try { session = JSON.parse(localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY) || 'null'); } catch(e) { session = null; }
+}
+function saveSession(sess, remember) {
+  session = sess;
+  localStorage.removeItem(AUTH_KEY); sessionStorage.removeItem(AUTH_KEY);
+  if (sess) (remember ? localStorage : sessionStorage).setItem(AUTH_KEY, JSON.stringify(sess));
+}
+function jwtRole(token) {
+  try { return JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).app_metadata?.role || ''; } catch(e) { return ''; }
+}
+async function authCall(path, body) {
+  const res = await fetch(SPF_URL + '/auth/v1/' + path, { method:'POST', headers:{ 'Content-Type':'application/json', 'apikey':SPF_ANON }, body: JSON.stringify(body) });
+  const j = await res.json().catch(()=>({}));
+  if (!res.ok) throw new Error(j.error_description || j.msg || 'Erro de autenticação');
+  return j;
+}
+function toSession(j) { return { access_token:j.access_token, refresh_token:j.refresh_token, expires_at: Math.floor(Date.now()/1000) + (j.expires_in||3600) }; }
+async function getToken() {
+  if (!session) throw new Error('Sem sessão');
+  if (session.expires_at - 60 < Date.now()/1000) {
+    try {
+      const remember = !!localStorage.getItem(AUTH_KEY);
+      saveSession(toSession(await authCall('token?grant_type=refresh_token', { refresh_token: session.refresh_token })), remember);
+    } catch(e) { saveSession(null); showLogin(); throw e; }
+  }
+  return session.access_token;
+}
+function showLogin(msg) {
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('app').style.display='none';
+  clearInterval(window._sync);
+  if (msg) { const e=document.getElementById('loginErr'); e.textContent=msg; e.style.display='block'; setTimeout(()=>e.style.display='none',4000); }
+}
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPass').value;
+  if (!email || !password) { showLogin('Preenche o email e a password.'); return; }
+  try {
+    const j = await authCall('token?grant_type=password', { email, password });
+    if (jwtRole(j.access_token) !== 'admin') { showLogin('Esta conta não tem acesso ao painel.'); return; }
+    saveSession(toSession(j), document.getElementById('rememberMe').checked);
     document.getElementById('loginPass').value='';
-    setTimeout(()=>e.style.display='none',3000);
+    startApp();
+  } catch(e) {
+    document.getElementById('loginPass').value='';
+    showLogin('Email ou password incorretos.');
   }
 }
 
@@ -1281,16 +1317,17 @@ function startApp() {
 }
 
 function doLogout() {
-  localStorage.removeItem('spf_session');
-  document.getElementById('loginScreen').style.display='flex';
-  document.getElementById('app').style.display='none';
+  if (session) fetch(SPF_URL + '/auth/v1/logout', { method:'POST', headers:{ 'apikey':SPF_ANON, 'Authorization':'Bearer '+session.access_token } }).catch(()=>{});
+  saveSession(null);
+  ['spf_clients','spf_videos','spf_campaigns','spf_finances','spf_tasks','spf_fixed_expenses'].forEach(k=>localStorage.removeItem(k));
   document.getElementById('loginPass').value='';
-  clearInterval(window._sync);
+  showLogin();
 }
 
-// Check session on load
+// Retoma a sessão ao abrir a página
 window.addEventListener('load', () => {
-  if (localStorage.getItem('spf_session') === '1') startApp();
+  loadSession();
+  if (session && jwtRole(session.access_token) === 'admin') startApp();
 });
 
 // ══ LOCAL STORAGE (session only — fallback/cache) ══
@@ -1315,9 +1352,10 @@ function loadLocalCache() {
 
 // ══ SUPABASE ══
 async function sb(path, opts={}) {
+  const token = await getToken();
   const res = await fetch(SPF_URL+path, {
     ...opts,
-    headers: { 'Content-Type':'application/json','apikey':SPF_ANON,'Authorization':'Bearer '+SPF_ANON,...(opts.headers||{}) }
+    headers: { 'Content-Type':'application/json','apikey':SPF_ANON,'Authorization':'Bearer '+token,...(opts.headers||{}) }
   });
   if (!res.ok) { const err=await res.text(); console.error('Supabase error:',res.status,err); throw new Error(err); }
   const txt = await res.text();
@@ -2811,103 +2849,6 @@ function toggleSidebar(){document.getElementById('sidebar').classList.toggle('op
 // Close modals on overlay click
 ['videoModal','campaignModal'].forEach(id=>{
   document.getElementById(id).addEventListener('click',e=>{if(e.target===e.currentTarget){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}});
-});
-</script>
-<!-- SQL SETUP MODAL -->
-<div class="mov" id="sqlModal">
-  <div class="mbox" style="width:640px;">
-    <button class="mclose" onclick="document.getElementById('sqlModal').classList.remove('open');document.body.style.overflow='';">✕</button>
-    <div class="mtitle">⚙️ Setup Supabase</div>
-    <div style="font-size:13px;color:var(--sub);margin-bottom:14px;">Copia este SQL e executa-o no <strong style="color:var(--text);">Supabase → SQL Editor</strong> do teu projeto. Só precisas de fazer isto <strong style="color:var(--text);">uma vez</strong>.</div>
-    <div style="position:relative;">
-      <textarea id="sqlCode" readonly style="width:100%;height:340px;background:#0a0a0a;border:1px solid rgba(255,0,0,.2);border-radius:8px;padding:14px;color:#4ade80;font-family:monospace;font-size:11px;resize:none;outline:none;line-height:1.6;"></textarea>
-      <button onclick="copySql()" style="position:absolute;top:8px;right:8px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.3);border-radius:6px;padding:5px 12px;color:var(--red);font-size:11px;font-weight:700;cursor:pointer;" id="copySqlBtn">📋 Copiar</button>
-    </div>
-    <div style="margin-top:12px;font-size:11px;color:#555;">Após executar, os dados ficam sincronizados entre todos os dispositivos automaticamente.</div>
-  </div>
-</div>
-
-<script>
-const SQL_SETUP = `-- StayPerfit Admin — Supabase Tables Setup
--- Cola no SQL Editor do Supabase e clica RUN (só uma vez)
-
-create table if not exists spf_clients (
-  id bigint primary key,
-  name text, contact text, email text,
-  billing text, price text, "start" text, renew text,
-  pay text, notes text, created_at text
-);
-
-create table if not exists spf_videos (
-  id bigint primary key,
-  title text, status text, date text, "time" text,
-  "desc" text, cover text, created_at text
-);
-
-create table if not exists spf_campaigns (
-  id bigint primary key,
-  name text, platform text, status text, date text,
-  objective text, budget text, "budgetType" text,
-  notes text, adsets jsonb, created_at text
-);
-
-create table if not exists spf_finances (
-  id bigint primary key,
-  date text, type text, "desc" text, cat text,
-  value text, created_at text
-);
-
-create table if not exists spf_tasks (
-  id bigint primary key,
-  name text, assign text, due text, col text,
-  prio text, "completedAt" bigint, created_at text
-);
-
-create table if not exists spf_fixed_expenses (
-  id bigint primary key,
-  name text, value text, "start" text, cat text,
-  recur text, "end" text, notes text, created_at text
-);
-
-create table if not exists spf_visits (
-  id bigint primary key,
-  date text, page text, ref text, device text, os text, ua text, created_at text
-);
-
-create table if not exists spf_live (
-  id text primary key,
-  ts timestamptz, page text, device text
-);
-
--- Se as tabelas já existirem, adicionar colunas novas:
-alter table spf_visits add column if not exists device text;
-alter table spf_visits add column if not exists os text;
-alter table spf_live add column if not exists device text;
-
--- Desativar RLS (painel protegido por password)
-alter table spf_clients disable row level security;
-alter table spf_videos disable row level security;
-alter table spf_campaigns disable row level security;
-alter table spf_finances disable row level security;
-alter table spf_tasks disable row level security;
-alter table spf_fixed_expenses disable row level security;
-alter table spf_visits disable row level security;
-alter table spf_live disable row level security;`;
-
-function showSqlSetup() {
-  document.getElementById('sqlCode').value = SQL_SETUP;
-  document.getElementById('sqlModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function copySql() {
-  navigator.clipboard.writeText(SQL_SETUP).then(() => {
-    const b = document.getElementById('copySqlBtn');
-    b.textContent = '✅ Copiado!';
-    setTimeout(() => b.textContent = '📋 Copiar', 2000);
-  });
-}
-document.getElementById('sqlModal').addEventListener('click', e => {
-  if (e.target === e.currentTarget) { e.currentTarget.classList.remove('open'); document.body.style.overflow = ''; }
 });
 </script>
 </body>
