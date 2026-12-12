@@ -471,6 +471,16 @@ section { position: relative; }
 .spf-video-wrap { margin-top: 18px; }
 .spf-video-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
 .spf-video-container { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; }
+.spf-mail { display: none; margin-top: 20px; }
+.spf-mail label { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 10px; }
+.spf-mail input { width: 100%; height: 50px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg-2, #111); color: inherit; padding: 0 16px; font-size: 16px; margin-bottom: 12px; box-sizing: border-box; }
+.spf-mail button { width: 100%; height: 50px; border-radius: 999px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.spf-mail button:disabled { opacity: .6; cursor: default; }
+.spf-mail-note { color: var(--sub); font-size: 12.5px; margin-top: 10px; text-align: center; }
+.spf-mail-err { color: #ff6b6b; font-size: 13.5px; margin-top: 8px; text-align: center; min-height: 0; }
+.spf-mail-ok { margin-top: 20px; padding: 18px; border-radius: 14px; border: 1px solid var(--line-2); text-align: center; }
+.spf-mail-ok-t { font-weight: 700; font-size: 17px; margin-bottom: 6px; }
+.spf-mail-ok p { color: var(--sub); font-size: 14px; }
 .spf-restart { margin-top: 16px; width: 100%; height: 44px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--sub); cursor: pointer; font-size: 14px; }
 
 /* ---------- Animações ---------- */
