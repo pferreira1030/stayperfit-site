@@ -1,17 +1,20 @@
 // Webhook do WhatsApp Cloud API: responde automaticamente a quem escreve.
 //  - Saudação a contactos novos (ou que não escrevem há mais de 14 dias)
 //  - Mensagem de ausência fora do horário (no máximo 1 vez a cada 12 horas por contacto)
+import { busy, calendarConfigured, createEvent } from './gcal.ts';
+
 const SB = Deno.env.get('SUPABASE_URL')!;
 const SRK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const GRAPH = 'https://graph.facebook.com/v25.0';
 
 const GREETING = Deno.env.get('WA_GREETING') ??
   'Olá! Obrigado por falares com a StayPerfit. Para marcarmos a tua chamada gratuita de 30 minutos, diz-nos que dias e horas te dão mais jeito esta semana. Respondemos o mais depressa possível.';
-const AWAY = Deno.env.get('WA_AWAY') ??
-  'Olá! De momento estamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb, 9h às 13h). Respondemos-te assim que possível. Entretanto, diz-nos o teu objetivo (perder peso, ganhar massa, melhorar a forma) para já prepararmos a conversa.';
-
-const NEW_AWAY = Deno.env.get('WA_NEW_AWAY') ??
-  'Olá! Obrigado por falares com a StayPerfit. De momento estamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb, 9h às 13h), mas respondemos-te assim que possível. Entretanto, diz-nos o teu objetivo (perder peso, ganhar massa, melhorar a forma) e que dias e horas te dão mais jeito para a chamada gratuita de 30 minutos.';
+const SLOTS_BODY = 'Olá! Obrigado por falares com a StayPerfit. Escolhe abaixo a hora que te der mais jeito para a tua chamada gratuita de 30 minutos.';
+const AWAY = 'Olá! Obrigado por falares com a StayPerfit. De momento estamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb, 9h às 13h), mas respondemos-te assim que possível. ';
+const CLOSED_NOTE = '\n\nEstamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb, 9h às 13h), por isso respondemos-te assim que possível.';
+const PLAN_MENSAL = 'Olá! Obrigado pelo interesse no *Coaching Mensal* da StayPerfit.\n\n*35 €/mês* (em vez de 45 €), sem compromisso de permanência.\n\nInclui:\n- Plano de treino e alimentar personalizados\n- Acesso à app StayPerfit\n- Check-in semanal com ajustes\n- Suporte por mensagem\n\nPara começarmos, diz-nos o teu *nome completo* e o teu *email*, e preparamos tudo para ti.';
+const PLAN_TRIMESTRAL = 'Olá! Obrigado pelo interesse no *Coaching Trimestral* da StayPerfit.\n\n*33 €/mês*, faturado 99 € de 3 em 3 meses, com o *1.º mês grátis*.\n\nInclui tudo o que tem o plano mensal e ainda:\n- Avaliação completa e relatório trimestral\n- Prioridade de resposta no suporte\n\nPara começarmos, diz-nos o teu *nome completo* e o teu *email*, e preparamos tudo para ti.';
+const INFO = 'Olá! Obrigado por falares com a StayPerfit. O nosso acompanhamento inclui plano de treino e alimentar personalizados, acesso à app, check-in semanal com ajustes e suporte por mensagem.\n\nPlanos:\n- *Mensal*: 35 €/mês, sem compromisso de permanência\n- *Trimestral*: 33 €/mês (99 € de 3 em 3 meses), com o 1.º mês grátis\n\nQueres marcar uma chamada gratuita de 30 minutos? Escreve *chamada*.';
 
 function openNow(d = new Date()) {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(d);
@@ -35,15 +38,64 @@ async function validSig(body: string, header: string) {
 const rest = (path: string, init: RequestInit = {}) =>
   fetch(`${SB}/rest/v1/${path}`, { ...init, headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation', ...(init.headers ?? {}) } });
 
-async function sendText(to: string, text: string) {
+async function wa(body: unknown) {
   const r = await fetch(`${GRAPH}/${Deno.env.get('WA_PHONE_ID')}/messages`, {
     method: 'POST', headers: { Authorization: `Bearer ${Deno.env.get('WA_TOKEN')}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messaging_product: 'whatsapp', to, type: 'text', text: { body: text, preview_url: false } }),
+    body: JSON.stringify({ messaging_product: 'whatsapp', ...(body as object) }),
   });
   if (!r.ok) console.error('envio falhou', r.status, (await r.text()).slice(0, 300));
+  return r.ok;
+}
+const sendText = (to: string, text: string) => wa({ to, type: 'text', text: { body: text, preview_url: false } });
+
+// ── Horários para a chamada (30 min) ──
+const lisbonParts = (d: Date) => {
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', weekday: 'short', hour: 'numeric', hour12: false, day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d);
+  const g = (t: string) => p.find((x) => x.type === t)!.value;
+  return { wd: g('weekday'), h: Number(g('hour')) % 24, key: `${g('year')}-${g('month')}-${g('day')}` };
+};
+const label = (iso: string) => {
+  const t = new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+  return t.replace(/\./g, '').replace(',', '').slice(0, 24);
+};
+const longLabel = (iso: string) => new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+
+async function freeSlots(max = 10): Promise<string[]> {
+  const from = new Date(Date.now() + 2 * 3600e3); from.setUTCMinutes(0, 0, 0);
+  const to = new Date(from.getTime() + 8 * 864e5);
+  const busyList = await busy(from.toISOString(), to.toISOString());
+  const perDay: Record<string, string[]> = {}; const order: string[] = [];
+  for (let t = from.getTime(); t < to.getTime(); t += 3600e3) {
+    const d = new Date(t); const { wd, h, key } = lisbonParts(d);
+    const okHour = wd === 'Sat' ? [10, 12].includes(h) : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(wd) ? [10, 15, 18].includes(h) : false;
+    if (!okHour) continue;
+    const end = t + 30 * 60e3;
+    if (busyList.some((b) => t < b.end && end > b.start)) continue;
+    (perDay[key] ??= []).push(d.toISOString().replace('.000Z', 'Z'));
+    if (!order.includes(key)) order.push(key);
+  }
+  const out: string[] = [];
+  for (let i = 0; out.length < max && i < 3; i++) for (const k of order) { const v = perDay[k][i]; if (v && out.length < max) out.push(v); }
+  return out.sort();
 }
 
-async function onMessage(m: any) {
+async function offerSlots(to: string, body: string) {
+  if (!calendarConfigured()) return false;
+  const slots = await freeSlots();
+  if (!slots.length) return false;
+  return await wa({ to, type: 'interactive', interactive: { type: 'list', body: { text: body }, action: { button: 'Ver horários', sections: [{ title: 'Chamada de 30 minutos', rows: slots.map((s) => ({ id: 'slot:' + s, title: label(s), description: 'Chamada gratuita' })) }] } } });
+}
+
+async function bookSlot(to: string, iso: string, name: string) {
+  const start = new Date(iso).getTime();
+  if (!isFinite(start) || start < Date.now()) { await offerSlots(to, 'Esse horário já não está disponível. Escolhe outro:'); return; }
+  const b = await busy(new Date(start - 1).toISOString(), new Date(start + 30 * 60e3 + 1).toISOString());
+  if (b.some((x) => start < x.end && start + 30 * 60e3 > x.start)) { await offerSlots(to, 'Esse horário acabou de ser ocupado. Escolhe outro:'); return; }
+  await createEvent(iso, 30, `Chamada StayPerfit: ${name || to}`, `Chamada gratuita de 30 minutos marcada por WhatsApp.\nContacto: +${to}\nWhatsApp: https://wa.me/${to}`);
+  await sendText(to, `Marcado! A tua chamada gratuita de 30 minutos é *${longLabel(iso)}*. Ligamos-te para este número. Se precisares de alterar, escreve-nos aqui.`);
+}
+
+async function onMessage(m: any, contactName: string) {
   const from = String(m.from ?? ''); const id = String(m.id ?? '');
   if (!/^\d{6,20}$/.test(from)) return;
   const cur = await rest(`wa_contacts?wa_id=eq.${from}&select=*`).then((r) => r.json());
@@ -52,9 +104,18 @@ async function onMessage(m: any) {
   const now = Date.now();
   const isNew = !row || now - new Date(row.last_seen).getTime() > 14 * 864e5;
   const open = openNow();
+  const text = String(m.text?.body ?? '').toLowerCase();
+  const pick = m.type === 'interactive' ? String(m.interactive?.list_reply?.id ?? m.interactive?.button_reply?.id ?? '') : '';
   let sentAway = false;
-  if (isNew && open) await sendText(from, GREETING);
-  else if (!open && (!row?.last_away || now - new Date(row.last_away).getTime() > 12 * 3600e3)) { await sendText(from, isNew ? NEW_AWAY : AWAY); sentAway = true; }
+
+  if (pick.startsWith('slot:')) await bookSlot(from, pick.slice(5), contactName);
+  else if (/trimestral/.test(text)) await sendText(from, PLAN_TRIMESTRAL + (open ? '' : CLOSED_NOTE));
+  else if (/\bmensal\b/.test(text)) await sendText(from, PLAN_MENSAL + (open ? '' : CLOSED_NOTE));
+  else if (/chamada|agendar|marcar/.test(text)) { if (!(await offerSlots(from, SLOTS_BODY))) await sendText(from, GREETING); }
+  else if (/acompanhamento|como funciona/.test(text)) await sendText(from, INFO + (open ? '' : CLOSED_NOTE));
+  else if (isNew && open) { if (!(await offerSlots(from, SLOTS_BODY))) await sendText(from, GREETING); }
+  else if (!open && (!row?.last_away || now - new Date(row.last_away).getTime() > 12 * 3600e3)) { await sendText(from, AWAY); sentAway = true; }
+
   await rest('wa_contacts?on_conflict=wa_id', { method: 'POST', body: JSON.stringify({ wa_id: from, last_seen: new Date().toISOString(), last_msg_id: id, last_away: sentAway ? new Date().toISOString() : (row?.last_away ?? null) }) });
 }
 
@@ -67,7 +128,7 @@ Deno.serve(async (req) => {
   const body = await req.text();
   if (!(await validSig(body, req.headers.get('x-hub-signature-256') ?? ''))) return new Response('invalid signature', { status: 401 });
   try {
-    for (const e of JSON.parse(body)?.entry ?? []) for (const c of e.changes ?? []) for (const m of c.value?.messages ?? []) await onMessage(m);
+    for (const e of JSON.parse(body)?.entry ?? []) for (const c of e.changes ?? []) for (const m of c.value?.messages ?? []) await onMessage(m, String(c.value?.contacts?.[0]?.profile?.name ?? ''));
   } catch (err) { console.error('webhook', String(err)); }
   return new Response('ok');
 });
