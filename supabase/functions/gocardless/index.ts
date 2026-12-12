@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
 
   const br = await fetch(`${GC}/billing_requests`, {
     method: 'POST', headers: gcHeaders(),
-    body: JSON.stringify({ billing_requests: { mandate_request: { scheme: 'sepa_core', currency: 'EUR' }, metadata: { plan: String(b.plan), email, renew: b?.renew ? '1' : '0' } } }),
+    body: JSON.stringify({ billing_requests: { mandate_request: { scheme: 'sepa_core', currency: 'EUR', description: plan.name }, metadata: { plan: String(b.plan), email, renew: b?.renew ? '1' : '0' } } }),
   }).then((r) => r.json());
   const brId = br?.billing_requests?.id;
   if (!brId) { console.error('billing_request', JSON.stringify(br)); return json(req, { error: 'Não foi possível iniciar o pagamento.' }, 502); }
