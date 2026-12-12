@@ -15,6 +15,7 @@ window.sentryOnLoad=function(){Sentry.init({environment:/(^|\.)stayperfit\.pt$|g
 <meta property="og:description" content="Treino e nutrição feitos para ti, com acompanhamento semanal e app própria.">
 <meta property="og:image" content="banner.png">
 <script>
+window.spfLoadPixel=function(){if(window.fbq)return;
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -23,10 +24,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+
 fbq('init', '957028410577630');
-fbq('track', 'PageView');
+fbq('track', 'PageView');};
+try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}catch(e){}
 </script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=957028410577630&ev=PageView&noscript=1"/></noscript>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAB+OA==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,16 +137,16 @@ fbq('track', 'PageView');
         <div class="hero-form">
           <div id="heroFormWrap">
             <div class="hero-form-title">Chamada de avaliação gratuita</div>
-            <div class="hero-form-sub"><span class="live-dot"></span>15 minutos, sem compromisso</div>
+            <div class="hero-form-sub"><span class="live-dot"></span>30 minutos no Google Meet, sem compromisso</div>
             <input class="input" type="text" id="heroName" placeholder="O teu nome" autocomplete="name">
-            <input class="input" type="tel" id="heroPhone" placeholder="Número de telemóvel" autocomplete="tel" inputmode="tel">
+            <input class="input" type="email" id="heroEmail" placeholder="O teu email" autocomplete="email" inputmode="email">
             <button class="btn btn-primary btn-block" type="button" onclick="submitHeroForm()">Agendar agora <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
             <p class="form-note"><svg width="13" height="13"><use href="#i-lock"/></svg>Sem spam. Os teus dados ficam connosco.</p>
           </div>
           <div id="heroFormSuccess" class="form-success" style="display:none">
             <div class="ok"><svg width="22" height="22"><use href="#i-check"/></svg></div>
             <b>Recebido!</b>
-            <p>Entramos em contacto nas próximas 24h.</p>
+            <p>Enviámos-te um email para marcares a chamada. Vê também o spam.</p>
           </div>
         </div>
       </div>
@@ -404,8 +406,8 @@ fbq('track', 'PageView');
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Check-in semanal com ajustes</li>
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Suporte por mensagem</li>
         </ul>
-        <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Mensal%20%28%E2%82%AC35%2Fm%C3%AAs%2C%20sem%20compromisso%20de%20perman%C3%AAncia%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" class="btn btn-primary btn-block" target="_blank" rel="noopener" onclick="trackPlan('mensal')">Começar no plano mensal <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-        <p class="form-note"><svg width="13" height="13"><use href="#i-whatsapp"/></svg>Abre o WhatsApp com a mensagem já escrita</p>
+        <button type="button" class="btn btn-primary btn-block" onclick="openCheckout('mensal')">Começar no plano mensal <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
+        <p class="form-note"><svg width="13" height="13"><use href="#i-lock"/></svg>Pagamento por débito direto SEPA. <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Mensal%20%28%E2%82%AC35%2Fm%C3%AAs%2C%20sem%20compromisso%20de%20perman%C3%AAncia%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" target="_blank" rel="noopener" onclick="trackPlan('mensal')" style="text-decoration:underline">Prefiro falar primeiro no WhatsApp</a></p>
         <div class="promo"><svg width="15" height="15"><use href="#i-calendar"/></svg>Promoção válida até <strong id="promo-end-date" style="color:var(--text)"></strong></div>
       </div>
       <div class="price-card reveal reveal-d1">
@@ -420,8 +422,8 @@ fbq('track', 'PageView');
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Avaliação completa e relatório trimestral</li>
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Prioridade de resposta no suporte</li>
         </ul>
-        <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Trimestral%20%28%E2%82%AC33%2Fm%C3%AAs%2C%20com%20o%201.%C2%BA%20m%C3%AAs%20gr%C3%A1tis%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" class="btn btn-outline btn-block" target="_blank" rel="noopener" onclick="trackPlan('trimestral')">Começar no plano trimestral <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-        <p class="form-note"><svg width="13" height="13"><use href="#i-whatsapp"/></svg>Abre o WhatsApp com a mensagem já escrita</p>
+        <button type="button" class="btn btn-outline btn-block" onclick="openCheckout('trimestral')">Começar no plano trimestral <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
+        <p class="form-note"><svg width="13" height="13"><use href="#i-lock"/></svg>Pagamento por débito direto SEPA. <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Trimestral%20%28%E2%82%AC33%2Fm%C3%AAs%2C%20com%20o%201.%C2%BA%20m%C3%AAs%20gr%C3%A1tis%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" target="_blank" rel="noopener" onclick="trackPlan('trimestral')" style="text-decoration:underline">Prefiro falar primeiro no WhatsApp</a></p>
       </div>
     </div>
 
@@ -512,16 +514,16 @@ fbq('track', 'PageView');
         <div class="icon-chip"><svg width="20" height="20"><use href="#i-phone"/></svg></div>
         <span class="ps-label" style="font-size:11px">Chamada gratuita</span>
         <div class="h3" style="margin:6px 0 8px">Agenda a tua chamada</div>
-        <p class="card-text">Deixa os teus dados e entramos em contacto nas próximas 24 horas.</p>
+        <p class="card-text">Deixa o teu email e recebes um link para marcares uma chamada de 30 minutos no Google Meet.</p>
         <div id="contactoForm">
           <input class="input" type="text" id="ctaName" placeholder="O teu nome" autocomplete="name">
-          <input class="input" type="tel" id="ctaPhone" placeholder="Número de telemóvel" autocomplete="tel" inputmode="tel">
+          <input class="input" type="email" id="ctaEmail" placeholder="O teu email" autocomplete="email" inputmode="email">
           <button class="btn btn-primary btn-block" type="button" onclick="submitContacto()">Agendar chamada gratuita <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
         </div>
         <div id="contactoSuccess" class="form-success" style="display:none">
           <div class="ok"><svg width="22" height="22"><use href="#i-check"/></svg></div>
           <b>Recebido!</b>
-          <p>Entramos em contacto nas próximas 24h.</p>
+          <p>Enviámos-te um email para marcares a chamada. Vê também o spam.</p>
         </div>
       </div>
     </div>
@@ -567,7 +569,7 @@ fbq('track', 'PageView');
     </div>
     <div class="footer-bottom">
       <span>© <span class="js-year">2026</span> StayPerfit. Todos os direitos reservados.</span>
-      <span>Coaching online · Portugal</span>
+      <span><a href="/privacidade">Política de Privacidade</a> · Coaching online · Portugal</span>
     </div>
   </div>
 </footer>
@@ -608,10 +610,24 @@ fbq('track', 'PageView');
 
 <!-- ============ COOKIES ============ -->
 <div id="cookieBanner">
-  <p>Utilizamos cookies para melhorar a tua experiência e analisar o tráfego do site. Ao continuar, aceitas a nossa <a href="#">Política de Privacidade</a>.</p>
+  <p>Utilizamos cookies para melhorar a tua experiência e analisar o tráfego do site. Ao continuar, aceitas a nossa <a href="/privacidade">Política de Privacidade</a>.</p>
   <div class="row">
     <button class="btn btn-outline btn-sm" type="button" onclick="rejectCookies()">Recusar</button>
     <button class="btn btn-primary btn-sm" type="button" onclick="acceptCookies()">Aceitar cookies</button>
+  </div>
+</div>
+
+<!-- ============ CHECKOUT (GoCardless) ============ -->
+<div id="payOverlay" class="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <button class="modal-close" onclick="closeCheckout()" aria-label="Fechar"><svg width="16" height="16"><use href="#i-close"/></svg></button>
+    <span class="tag" id="payTag">Coaching</span>
+    <div class="h3" id="payTitle">Começar o coaching</div>
+    <p class="card-text" id="payDesc" style="margin-bottom:20px"></p>
+    <input class="input" type="text" id="payName" placeholder="O teu nome" autocomplete="name">
+    <input class="input" type="email" id="payEmail" placeholder="O teu email" autocomplete="email" inputmode="email">
+    <button class="btn btn-primary btn-block" type="button" id="payBtn" onclick="submitCheckout()">Continuar para o pagamento <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
+    <p class="form-note"><svg width="13" height="13"><use href="#i-lock"/></svg>Pagamento seguro por débito direto SEPA, processado pelo GoCardless. Podes cancelar quando quiseres.</p>
   </div>
 </div>
 
@@ -621,17 +637,17 @@ fbq('track', 'PageView');
     <button class="modal-close" onclick="closeLeadPopup()" aria-label="Fechar"><svg width="16" height="16"><use href="#i-close"/></svg></button>
     <span class="tag">Oferta limitada</span>
     <div class="h3" id="leadTitle">Agenda a tua chamada gratuita</div>
-    <p class="card-text" style="margin-bottom:20px">Deixa os teus dados e entramos em contacto nas próximas 24 horas para perceber como te podemos ajudar.</p>
+    <p class="card-text" style="margin-bottom:20px">Deixa o teu email e recebes um link para marcares uma chamada de 30 minutos no Google Meet.</p>
     <div id="leadFormWrap">
       <input class="input" type="text" id="leadName" placeholder="O teu nome" autocomplete="name">
-      <input class="input" type="tel" id="leadPhone" placeholder="Número de telemóvel" autocomplete="tel" inputmode="tel">
+      <input class="input" type="email" id="leadEmail" placeholder="O teu email" autocomplete="email" inputmode="email">
       <button class="btn btn-primary btn-block" type="button" onclick="submitLead()">Quero a minha chamada gratuita</button>
       <p class="form-note"><svg width="13" height="13"><use href="#i-lock"/></svg>Os teus dados são confidenciais. Sem spam.</p>
     </div>
     <div id="leadSuccess" class="form-success" style="display:none">
       <div class="ok"><svg width="22" height="22"><use href="#i-check"/></svg></div>
       <b>Recebido!</b>
-      <p>Entramos em contacto nas próximas 24 horas. Fica atento ao telemóvel.</p>
+      <p>Enviámos-te um email para marcares a chamada de 30 minutos. Vê também o spam.</p>
       <button class="btn btn-outline btn-sm" type="button" onclick="closeLeadPopup()" style="margin-top:16px">Fechar</button>
     </div>
   </div>
@@ -863,6 +879,40 @@ function trackPlan(plan) {
   if (typeof fbq === 'function') { fbq('track', 'Contact', { content_name: 'Coaching ' + plan }); }
 }
 
+
+// ── Pagamento (GoCardless) ──
+var PAY_PLAN = 'mensal';
+var PAY_INFO = {
+  mensal: ['Plano mensal', 'Coaching Mensal: 35 € por mês, sem fidelização.'],
+  trimestral: ['Plano trimestral', 'Coaching Trimestral: 99 € de 3 em 3 meses (33 €/mês), com o 1.º mês grátis.']
+};
+function openCheckout(plan) {
+  PAY_PLAN = plan;
+  try { sessionStorage.setItem('spf_lead_shown', '1'); closeLeadPopup(); } catch (e) {}
+  document.getElementById('payTag').textContent = PAY_INFO[plan][0];
+  document.getElementById('payDesc').textContent = PAY_INFO[plan][1];
+  document.getElementById('payOverlay').classList.add('visible');
+  if (typeof fbq === 'function') { fbq('track', 'InitiateCheckout', { content_name: 'Coaching ' + plan }); }
+}
+function closeCheckout() { document.getElementById('payOverlay').classList.remove('visible'); }
+document.getElementById('payOverlay').addEventListener('click', function (e) { if (e.target === this) closeCheckout(); });
+async function submitCheckout() {
+  var name = document.getElementById('payName').value.trim();
+  var email = document.getElementById('payEmail').value.trim();
+  if (!name || !validEmail(email)) { alert('Por favor preenche o nome e um email válido.'); return; }
+  var btn = document.getElementById('payBtn'); btn.disabled = true;
+  try {
+    var res = await fetch(SPF_URL + '/functions/v1/gocardless', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SPF_ANON },
+      body: JSON.stringify({ plan: PAY_PLAN, name: name, email: email })
+    });
+    var d = await res.json();
+    if (d.url) { window.location.href = d.url; return; }
+    alert(d.error || 'Não foi possível iniciar o pagamento. Fala connosco pelo WhatsApp.');
+  } catch (e) { alert('Sem ligação. Tenta novamente.'); }
+  btn.disabled = false;
+}
+
 // ── Comparar planos ──
 function toggleCompare() {
   var c = document.getElementById('plansCompare'), b = document.getElementById('compareBtn');
@@ -878,12 +928,13 @@ function toggleFaq(btn) {
 }
 
 // ── Cookies ──
-function acceptCookies() { localStorage.setItem('spf_cookies', 'accepted'); document.getElementById('cookieBanner').classList.add('hidden'); }
+function acceptCookies() { localStorage.setItem('spf_cookies', 'accepted'); if (window.spfLoadPixel) window.spfLoadPixel(); document.getElementById('cookieBanner').classList.add('hidden'); }
 function rejectCookies() { localStorage.setItem('spf_cookies', 'rejected'); document.getElementById('cookieBanner').classList.add('hidden'); }
 (function () { if (localStorage.getItem('spf_cookies')) document.getElementById('cookieBanner').classList.add('hidden'); })();
 
 // ── Pop-up de chamada ──
 function openLeadPopup() {
+  if (document.getElementById('payOverlay') && document.getElementById('payOverlay').classList.contains('visible')) return;
   if (typeof fbq === 'function') fbq('track', 'ViewContent');
   document.getElementById('leadOverlay').classList.add('visible');
   document.body.style.overflow = 'hidden';
@@ -902,13 +953,14 @@ if (!sessionStorage.getItem('spf_lead_shown')) { setTimeout(openLeadPopup, 15000
 const SPF_URL  = 'https://vtiyxktfhbojpsqkhddy.supabase.co';
 const SPF_ANON = 'sb_publishable_bsawW7R32LH-DGPkoZukyQ_HMX3cbQb';
 
-async function saveLead(name, phone, source) {
+function validEmail(e) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && e.length <= 120; }
+async function saveLead(name, email, source) {
   const now = new Date();
   try {
     const res = await fetch(SPF_URL + '/rest/v1/leads', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'apikey': SPF_ANON, 'Authorization': 'Bearer ' + SPF_ANON, 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ name, phone, source, date: now.toLocaleDateString('pt-PT'), time: now.toLocaleTimeString('pt-PT', {hour:'2-digit',minute:'2-digit'}), created_at: now.toISOString() })
+      body: JSON.stringify({ name, email, source, date: now.toLocaleDateString('pt-PT'), time: now.toLocaleTimeString('pt-PT', {hour:'2-digit',minute:'2-digit'}), created_at: now.toISOString() })
     });
     if (!res.ok) console.error('Lead save error:', await res.text());
   } catch(e) { console.error('Lead save exception:', e); }
@@ -917,30 +969,30 @@ function trackLead() { if (typeof fbq === 'function') fbq('track', 'Lead'); }
 
 async function submitHeroForm() {
   const name  = document.getElementById('heroName').value.trim();
-  const phone = document.getElementById('heroPhone').value.trim();
-  if (!name || !phone) { alert('Por favor preenche o nome e o número de telemóvel.'); return; }
+  const email = document.getElementById('heroEmail').value.trim();
+  if (!name || !validEmail(email)) { alert('Por favor preenche o nome e um email válido.'); return; }
   trackLead();
-  await saveLead(name, phone, 'Hero Form');
+  await saveLead(name, email, 'Hero Form');
   document.getElementById('heroFormWrap').style.display = 'none';
   document.getElementById('heroFormSuccess').style.display = 'block';
 }
 
 async function submitContacto() {
   const name  = document.getElementById('ctaName').value.trim();
-  const phone = document.getElementById('ctaPhone').value.trim();
-  if (!name || !phone) { alert('Por favor preenche o nome e o número de telemóvel.'); return; }
+  const email = document.getElementById('ctaEmail').value.trim();
+  if (!name || !validEmail(email)) { alert('Por favor preenche o nome e um email válido.'); return; }
   trackLead();
-  await saveLead(name, phone, 'Formulário Agendar Chamada');
+  await saveLead(name, email, 'Formulário Agendar Chamada');
   document.getElementById('contactoForm').style.display = 'none';
   document.getElementById('contactoSuccess').style.display = 'block';
 }
 
 window.submitLead = async function() {
   const name  = document.getElementById('leadName').value.trim();
-  const phone = document.getElementById('leadPhone').value.trim();
-  if (!name || !phone) { alert('Por favor preenche o teu nome e o número de telemóvel.'); return; }
+  const email = document.getElementById('leadEmail').value.trim();
+  if (!name || !validEmail(email)) { alert('Por favor preenche o teu nome e um email válido.'); return; }
   trackLead();
-  await saveLead(name, phone, 'Pop-up Chamada Gratuita');
+  await saveLead(name, email, 'Pop-up Chamada Gratuita');
   document.getElementById('leadFormWrap').style.display = 'none';
   document.getElementById('leadSuccess').style.display  = 'block';
   sessionStorage.setItem('spf_lead_shown', '1');

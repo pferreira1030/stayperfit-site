@@ -1,24 +1,59 @@
-// Envia um email ao treinador quando entra um lead novo (chamado por trigger da BD).
-const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+// Chamado pelo trigger da BD quando entra um lead novo:
+//  1) avisa o treinador; 2) envia ao lead um email com o botão para marcar a chamada de 30 min (Google Meet).
+import { esc, layout, rows, sendEmail } from './email.ts';
+
+const SB = Deno.env.get('SUPABASE_URL')!;
+const SRK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+const db = (path: string) => fetch(`${SB}/rest/v1/${path}`, { headers: { apikey: SRK, Authorization: `Bearer ${SRK}` } }).then((r) => r.json());
 
 Deno.serve(async (req) => {
-  if (req.headers.get('x-webhook-secret') !== Deno.env.get('WEBHOOK_SECRET')) {
-    return new Response('unauthorized', { status: 401 });
-  }
+  if (req.headers.get('x-webhook-secret') !== Deno.env.get('WEBHOOK_SECRET')) return new Response('unauthorized', { status: 401 });
   const lead = await req.json().catch(() => null);
   if (!lead) return new Response('bad request', { status: 400 });
-  const to = Deno.env.get('NOTIFY_TO') ?? 'pferreira1030@gmail.com';
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${Deno.env.get('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: 'StayPerfit <avisos@stayperfit.pt>',
-      to: [to],
-      subject: `Novo lead: ${String(lead.name ?? '').slice(0, 60)}`,
-      html: `<p><b>Novo lead no site StayPerfit</b></p>
-<p>Nome: ${esc(lead.name)}<br>Telefone: ${esc(lead.phone)}<br>Origem: ${esc(lead.source)}<br>Data: ${esc(lead.date)} ${esc(lead.time)}</p>
-<p><a href="https://wa.me/${esc(String(lead.phone ?? '').replace(/\D/g, ''))}">Abrir no WhatsApp</a></p>`,
+
+  const coach = Deno.env.get('NOTIFY_TO') ?? 'pferreira1030@gmail.com';
+  const booking = Deno.env.get('BOOKING_URL') || 'https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Quero%20marcar%20a%20minha%20chamada%20de%2030%20minutos.';
+  const name = String(lead.name ?? '').slice(0, 80);
+  const first = name.split(' ')[0] || name;
+  const out: Record<string, unknown> = {};
+
+  // 1) aviso ao treinador
+  const items: [string, string][] = [['Nome', esc(name)], ['Origem', esc(lead.source)], ['Data', `${esc(lead.date)} ${esc(lead.time)}`]];
+  if (lead.email) items.splice(1, 0, ['Email', `<a href="mailto:${esc(lead.email)}" style="color:#ff5a5a">${esc(lead.email)}</a>`]);
+  if (lead.phone) items.splice(1, 0, ['Telefone', esc(lead.phone)]);
+  out.coach = await sendEmail({
+    to: coach,
+    replyTo: lead.email || undefined,
+    subject: `Novo lead: ${name}`,
+    html: layout({
+      preheader: `${name} deixou os dados no site`,
+      title: 'Novo lead no site',
+      bodyHtml: `<p style="margin:0 0 12px">Alguém pediu a chamada de avaliação gratuita.</p>${rows(items)}`,
+      cta: lead.email ? { label: 'Responder por email', url: `mailto:${lead.email}` } : undefined,
+      footer: 'Aviso automático do site StayPerfit',
     }),
   });
-  return new Response(await r.text(), { status: r.ok ? 200 : 502 });
+
+  // 2) confirmação ao lead (com limites anti-abuso: 1 por email/24h e máx. 30/hora no total)
+  if (lead.email) {
+    const e = encodeURIComponent(String(lead.email).toLowerCase());
+    const since24 = encodeURIComponent(new Date(Date.now() - 24 * 3600e3).toISOString());
+    const since1 = encodeURIComponent(new Date(Date.now() - 3600e3).toISOString());
+    const same = await db(`leads?select=id&email=ilike.${e}&created_at=gte.${since24}`);
+    const hour = await db(`leads?select=id&created_at=gte.${since1}`);
+    if (Array.isArray(same) && same.length <= 1 && Array.isArray(hour) && hour.length <= 30) {
+      out.lead = await sendEmail({
+        to: String(lead.email),
+        subject: 'Marca a tua chamada gratuita de 30 minutos',
+        html: layout({
+          preheader: 'Escolhe o dia e a hora que te der mais jeito.',
+          title: `Olá ${first}, vamos falar?`,
+          bodyHtml: `<p style="margin:0 0 12px">Recebemos o teu pedido. O próximo passo é uma <b style="color:#fff">chamada de 30 minutos no Google Meet</b> para perceber os teus objetivos e ver como te podemos ajudar.</p>
+<p style="margin:0">Escolhe o dia e a hora que te der mais jeito. Recebes o convite com a ligação da chamada no teu email.</p>`,
+          cta: { label: 'Marcar a minha chamada', url: booking },
+        }),
+      });
+    } else out.lead = 'skipped (limite)';
+  }
+  return new Response(JSON.stringify(out), { status: 200 });
 });
