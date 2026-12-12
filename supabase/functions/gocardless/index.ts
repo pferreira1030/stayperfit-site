@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
     body: JSON.stringify({ billing_requests: { mandate_request: { scheme: 'sepa_core', currency: 'EUR', description: plan.name }, metadata: { plan: String(b.plan), email, renew: b?.renew ? '1' : '0' } } }),
   }).then((r) => r.json());
   const brId = br?.billing_requests?.id;
-  if (!brId) { console.error('billing_request', JSON.stringify(br)); return json(req, { error: 'Não foi possível iniciar o pagamento.' }, 502); }
+  if (!brId) { console.error('billing_request', JSON.stringify(br)); return json(req, { error: 'Não foi possível iniciar o pagamento.', detail: String(br?.error?.message ?? '').slice(0, 200) }, 502); }
 
   const fl = await fetch(`${GC}/billing_request_flows`, {
     method: 'POST', headers: gcHeaders(),
@@ -50,6 +50,6 @@ Deno.serve(async (req) => {
     } }),
   }).then((r) => r.json());
   const url = fl?.billing_request_flows?.authorisation_url;
-  if (!url) { console.error('flow', JSON.stringify(fl)); return json(req, { error: 'Não foi possível abrir a página de pagamento.' }, 502); }
+  if (!url) { console.error('flow', JSON.stringify(fl)); return json(req, { error: 'Não foi possível abrir a página de pagamento.', detail: String(fl?.error?.message ?? '').slice(0, 200) }, 502); }
   return json(req, { url });
 });
