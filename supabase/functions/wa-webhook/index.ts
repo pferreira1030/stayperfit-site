@@ -10,6 +10,9 @@ const GREETING = Deno.env.get('WA_GREETING') ??
 const AWAY = Deno.env.get('WA_AWAY') ??
   'Olá! De momento estamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb, 9h às 13h). Respondemos-te assim que possível. Entretanto, diz-nos o teu objetivo (perder peso, ganhar massa, melhorar a forma) para já prepararmos a conversa.';
 
+const NEW_AWAY = Deno.env.get('WA_NEW_AWAY') ??
+  'Olá! Obrigado por falares com a StayPerfit. De momento estamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb, 9h às 13h), mas respondemos-te assim que possível. Entretanto, diz-nos o teu objetivo (perder peso, ganhar massa, melhorar a forma) e que dias e horas te dão mais jeito para a chamada gratuita de 30 minutos.';
+
 function openNow(d = new Date()) {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(d);
   const wd = p.find((x) => x.type === 'weekday')!.value; const h = Number(p.find((x) => x.type === 'hour')!.value) % 24;
@@ -51,7 +54,7 @@ async function onMessage(m: any) {
   const open = openNow();
   let sentAway = false;
   if (isNew && open) await sendText(from, GREETING);
-  else if (!open && (!row?.last_away || now - new Date(row.last_away).getTime() > 12 * 3600e3)) { await sendText(from, isNew ? GREETING + '\n\n' + AWAY : AWAY); sentAway = true; }
+  else if (!open && (!row?.last_away || now - new Date(row.last_away).getTime() > 12 * 3600e3)) { await sendText(from, isNew ? NEW_AWAY : AWAY); sentAway = true; }
   await rest('wa_contacts?on_conflict=wa_id', { method: 'POST', body: JSON.stringify({ wa_id: from, last_seen: new Date().toISOString(), last_msg_id: id, last_away: sentAway ? new Date().toISOString() : (row?.last_away ?? null) }) });
 }
 
