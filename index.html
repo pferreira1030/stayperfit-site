@@ -406,8 +406,8 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Check-in semanal com ajustes</li>
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Suporte por mensagem</li>
         </ul>
-        <button type="button" class="btn btn-primary btn-block" onclick="openCheckout('mensal')">Começar no plano mensal <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
-        <p class="form-note"><svg width="13" height="13"><use href="#i-lock"/></svg>Pagamento por débito direto SEPA. <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Mensal%20%28%E2%82%AC35%2Fm%C3%AAs%2C%20sem%20compromisso%20de%20perman%C3%AAncia%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" target="_blank" rel="noopener" onclick="trackPlan('mensal')" style="text-decoration:underline">Prefiro falar primeiro no WhatsApp</a></p>
+        <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Mensal%20%28%E2%82%AC35%2Fm%C3%AAs%2C%20sem%20compromisso%20de%20perman%C3%AAncia%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" class="btn btn-primary btn-block" target="_blank" rel="noopener" onclick="trackPlan('mensal')">Começar no plano mensal <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+        <p class="form-note"><svg width="13" height="13"><use href="#i-whatsapp"/></svg>Abre o WhatsApp com a mensagem já escrita</p>
         <div class="promo"><svg width="15" height="15"><use href="#i-calendar"/></svg>Promoção válida até <strong id="promo-end-date" style="color:var(--text)"></strong></div>
       </div>
       <div class="price-card reveal reveal-d1">
@@ -422,8 +422,8 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Avaliação completa e relatório trimestral</li>
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Prioridade de resposta no suporte</li>
         </ul>
-        <button type="button" class="btn btn-outline btn-block" onclick="openCheckout('trimestral')">Começar no plano trimestral <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
-        <p class="form-note"><svg width="13" height="13"><use href="#i-lock"/></svg>Pagamento por débito direto SEPA. <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Trimestral%20%28%E2%82%AC33%2Fm%C3%AAs%2C%20com%20o%201.%C2%BA%20m%C3%AAs%20gr%C3%A1tis%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" target="_blank" rel="noopener" onclick="trackPlan('trimestral')" style="text-decoration:underline">Prefiro falar primeiro no WhatsApp</a></p>
+        <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Trimestral%20%28%E2%82%AC33%2Fm%C3%AAs%2C%20com%20o%201.%C2%BA%20m%C3%AAs%20gr%C3%A1tis%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" class="btn btn-outline btn-block" target="_blank" rel="noopener" onclick="trackPlan('trimestral')">Começar no plano trimestral <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+        <p class="form-note"><svg width="13" height="13"><use href="#i-whatsapp"/></svg>Abre o WhatsApp com a mensagem já escrita</p>
       </div>
     </div>
 
@@ -614,20 +614,6 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
   <div class="row">
     <button class="btn btn-outline btn-sm" type="button" onclick="rejectCookies()">Recusar</button>
     <button class="btn btn-primary btn-sm" type="button" onclick="acceptCookies()">Aceitar cookies</button>
-  </div>
-</div>
-
-<!-- ============ CHECKOUT (GoCardless) ============ -->
-<div id="payOverlay" class="overlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
-    <button class="modal-close" onclick="closeCheckout()" aria-label="Fechar"><svg width="16" height="16"><use href="#i-close"/></svg></button>
-    <span class="tag" id="payTag">Coaching</span>
-    <div class="h3" id="payTitle">Começar o coaching</div>
-    <p class="card-text" id="payDesc" style="margin-bottom:20px"></p>
-    <input class="input" type="text" id="payName" placeholder="O teu nome" autocomplete="name">
-    <input class="input" type="email" id="payEmail" placeholder="O teu email" autocomplete="email" inputmode="email">
-    <button class="btn btn-primary btn-block" type="button" id="payBtn" onclick="submitCheckout()">Continuar para o pagamento <svg width="16" height="16"><use href="#i-arrow"/></svg></button>
-    <p class="form-note"><svg width="13" height="13"><use href="#i-lock"/></svg>Pagamento seguro por débito direto SEPA, processado pelo GoCardless. Podes cancelar quando quiseres.</p>
   </div>
 </div>
 
@@ -880,39 +866,6 @@ function trackPlan(plan) {
 }
 
 
-// ── Pagamento (GoCardless) ──
-var PAY_PLAN = 'mensal';
-var PAY_INFO = {
-  mensal: ['Plano mensal', 'Coaching Mensal: 35 € por mês, sem fidelização.'],
-  trimestral: ['Plano trimestral', 'Coaching Trimestral: 99 € de 3 em 3 meses (33 €/mês), com o 1.º mês grátis.']
-};
-function openCheckout(plan) {
-  PAY_PLAN = plan;
-  try { sessionStorage.setItem('spf_lead_shown', '1'); closeLeadPopup(); } catch (e) {}
-  document.getElementById('payTag').textContent = PAY_INFO[plan][0];
-  document.getElementById('payDesc').textContent = PAY_INFO[plan][1];
-  document.getElementById('payOverlay').classList.add('visible');
-  if (typeof fbq === 'function') { fbq('track', 'InitiateCheckout', { content_name: 'Coaching ' + plan }); }
-}
-function closeCheckout() { document.getElementById('payOverlay').classList.remove('visible'); }
-document.getElementById('payOverlay').addEventListener('click', function (e) { if (e.target === this) closeCheckout(); });
-async function submitCheckout() {
-  var name = document.getElementById('payName').value.trim();
-  var email = document.getElementById('payEmail').value.trim();
-  if (!name || !validEmail(email)) { alert('Por favor preenche o nome e um email válido.'); return; }
-  var btn = document.getElementById('payBtn'); btn.disabled = true;
-  try {
-    var res = await fetch(SPF_URL + '/functions/v1/gocardless', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SPF_ANON },
-      body: JSON.stringify({ plan: PAY_PLAN, name: name, email: email })
-    });
-    var d = await res.json();
-    if (d.url) { window.location.href = d.url; return; }
-    alert(d.error || 'Não foi possível iniciar o pagamento. Fala connosco pelo WhatsApp.');
-  } catch (e) { alert('Sem ligação. Tenta novamente.'); }
-  btn.disabled = false;
-}
-
 // ── Comparar planos ──
 function toggleCompare() {
   var c = document.getElementById('plansCompare'), b = document.getElementById('compareBtn');
@@ -934,7 +887,6 @@ function rejectCookies() { localStorage.setItem('spf_cookies', 'rejected'); docu
 
 // ── Pop-up de chamada ──
 function openLeadPopup() {
-  if (document.getElementById('payOverlay') && document.getElementById('payOverlay').classList.contains('visible')) return;
   if (typeof fbq === 'function') fbq('track', 'ViewContent');
   document.getElementById('leadOverlay').classList.add('visible');
   document.body.style.overflow = 'hidden';
