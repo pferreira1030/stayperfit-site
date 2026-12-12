@@ -81,7 +81,8 @@ async function freeSlots(max = 10): Promise<string[]> {
 
 async function offerSlots(to: string, body: string) {
   if (!calendarConfigured()) return false;
-  const slots = await freeSlots();
+  let slots: string[] = [];
+  try { slots = await freeSlots(); } catch (e) { console.error('calendario', String(e)); return false; }
   if (!slots.length) return false;
   return await wa({ to, type: 'interactive', interactive: { type: 'list', body: { text: body }, action: { button: 'Ver horários', sections: [{ title: 'Chamada de 30 minutos', rows: slots.map((s) => ({ id: 'slot:' + s, title: label(s), description: 'Chamada gratuita' })) }] } } });
 }
@@ -89,9 +90,11 @@ async function offerSlots(to: string, body: string) {
 async function bookSlot(to: string, iso: string, name: string) {
   const start = new Date(iso).getTime();
   if (!isFinite(start) || start < Date.now()) { await offerSlots(to, 'Esse horário já não está disponível. Escolhe outro:'); return; }
-  const b = await busy(new Date(start - 1).toISOString(), new Date(start + 30 * 60e3 + 1).toISOString());
+  let b: { start: number; end: number }[] = [];
+  try { b = await busy(new Date(start - 1).toISOString(), new Date(start + 30 * 60e3 + 1).toISOString()); } catch (e) { console.error('calendario', String(e)); }
   if (b.some((x) => start < x.end && start + 30 * 60e3 > x.start)) { await offerSlots(to, 'Esse horário acabou de ser ocupado. Escolhe outro:'); return; }
-  await createEvent(iso, 30, `Chamada StayPerfit: ${name || to}`, `Chamada gratuita de 30 minutos marcada por WhatsApp.\nContacto: +${to}\nWhatsApp: https://wa.me/${to}`);
+  try { await createEvent(iso, 30, `Chamada StayPerfit: ${name || to}`, `Chamada gratuita de 30 minutos marcada por WhatsApp.\nContacto: +${to}\nWhatsApp: https://wa.me/${to}`); }
+  catch (e) { console.error('evento', String(e)); await sendText(to, 'Não conseguimos confirmar o horário automaticamente. Diz-nos aqui o dia e a hora que preferes e marcamos já a seguir.'); return; }
   await sendText(to, `Marcado! A tua chamada gratuita de 30 minutos é *${longLabel(iso)}*. Ligamos-te para este número. Se precisares de alterar, escreve-nos aqui.`);
 }
 
