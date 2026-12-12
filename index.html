@@ -590,9 +590,16 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
       <div class="spf-result-header">
         <div class="spf-result-icon"><svg width="24" height="24"><use href="#i-target"/></svg></div>
         <div class="spf-result-title" id="res-title">O teu plano ideal</div>
-        <div class="spf-result-sub" id="res-sub">Com base nas tuas respostas, selecionámos os PDFs mais adequados para ti.</div>
+        <div class="spf-result-sub" id="res-sub">Com base nas tuas respostas, preparámos os PDFs mais adequados para ti.</div>
       </div>
-      <div class="spf-pdf-cards" id="res-cards"></div>
+      <form class="spf-mail" id="spf-mail" novalidate>
+        <label for="spf-email">Onde queres receber o teu plano?</label>
+        <input type="email" id="spf-email" placeholder="O teu email" autocomplete="email" required>
+        <button type="submit" class="btn btn-primary" id="spf-send">Receber no meu email</button>
+        <p class="spf-mail-note">Enviamos os PDFs para este email. Sem spam.</p>
+        <p class="spf-mail-err" id="spf-mail-err" role="alert"></p>
+      </form>
+      <div class="spf-mail-ok" id="spf-mail-ok" style="display:none"></div>
       <div class="spf-video-wrap" id="spf-video-wrap" style="display:none">
         <div class="spf-video-title"><svg width="18" height="18"><use href="#i-play"/></svg>Uma mensagem para ti</div>
         <div class="spf-video-container">
@@ -1005,7 +1012,7 @@ function resultSub(ans) {
   const loc = ans.local === "casa" ? "em casa" : "no ginásio";
   if (ans.objetivo === "ambos") return `Preparámos treino ${loc} e os dois planos alimentares para atingires os teus objetivos.`;
   const obj = ans.objetivo === "perda" ? "perda de peso" : "ganho muscular";
-  return `Treino ${loc} e plano alimentar para ${obj}. Descarrega os PDFs e começa hoje.`;
+  return `Treino ${loc} e plano alimentar para ${obj}. Diz-nos o teu email e enviamos-te os PDFs.`;
 }
 
 const SPFQuiz = (() => {
@@ -1064,13 +1071,34 @@ const SPFQuiz = (() => {
     bar.style.width = '100%'; stepCur.textContent = 'Concluído'; stepPct.textContent = '100%';
     document.getElementById('res-title').textContent = resultTitle(answers);
     document.getElementById('res-sub').textContent   = resultSub(answers);
-    document.getElementById('res-cards').innerHTML = calcResults(answers).map(p => `
-      <a class="spf-pdf-card" href="${p.url}" download target="_blank" rel="noopener">
-        <div class="spf-pdf-card-icon">${ICO(p.icon)}</div>
-        <div class="spf-pdf-card-info"><div class="spf-pdf-card-name">${p.name}</div><div class="spf-pdf-card-tag">${p.tag}</div></div>
-        <div class="spf-pdf-card-dl"><svg width="15" height="15"><use href="#i-download"/></svg>PDF</div>
-      </a>`).join('');
-    document.getElementById('spf-video-wrap').style.display = 'block';
+    document.getElementById('spf-mail').style.display = 'block';
+    document.getElementById('spf-mail-ok').style.display = 'none';
+    document.getElementById('spf-video-wrap').style.display = 'none';
+    document.getElementById('spf-mail-err').textContent = '';
+  }
+  async function sendPlan(ev) {
+    ev.preventDefault();
+    const em = document.getElementById('spf-email').value.trim();
+    const err = document.getElementById('spf-mail-err');
+    const btn = document.getElementById('spf-send');
+    if (!validEmail(em)) { err.textContent = 'Escreve um email válido.'; return; }
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'A enviar...';
+    try {
+      const r = await fetch(SPF_URL + '/functions/v1/send-plan', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SPF_ANON },
+        body: JSON.stringify({ email: em, objetivo: answers.objetivo, local: answers.local })
+      });
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById('spf-mail').style.display = 'none';
+      const ok = document.getElementById('spf-mail-ok');
+      ok.innerHTML = '<div class="spf-mail-ok-t">Plano enviado</div><p></p>';
+      ok.querySelector('p').textContent = 'Enviámos os PDFs para ' + em + '. Se não aparecer em poucos minutos, vê o spam.';
+      ok.style.display = 'block';
+      document.getElementById('spf-video-wrap').style.display = 'block';
+    } catch (e) {
+      err.textContent = 'Não foi possível enviar. Tenta outra vez dentro de instantes.';
+      btn.disabled = false; btn.textContent = 'Receber no meu email';
+    }
   }
   function reset() {
     step = 0; Object.keys(answers).forEach(k => delete answers[k]);
@@ -1084,6 +1112,7 @@ const SPFQuiz = (() => {
   btnNext.addEventListener('click', () => { if (step < QUESTIONS.length-1) { step++; renderQuestion(); updateProgress(); } else { showResults(); } });
   btnBack.addEventListener('click', () => { if (step > 0) { step--; renderQuestion(); updateProgress(); } });
   document.getElementById('spf-restart').addEventListener('click', reset);
+  document.getElementById('spf-mail').addEventListener('submit', sendPlan);
 
   return { open() { reset(); overlay.classList.add('open'); document.body.style.overflow = 'hidden'; } };
 })();

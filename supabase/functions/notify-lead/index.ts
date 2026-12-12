@@ -35,7 +35,7 @@ Deno.serve(async (req) => {
   });
 
   // 2) confirmação ao lead (com limites anti-abuso: 1 por email/24h e máx. 30/hora no total)
-  if (lead.email) {
+  if (lead.email && !String(lead.source ?? '').startsWith('Projeto 15 dias')) {
     const e = encodeURIComponent(String(lead.email).toLowerCase());
     const since24 = encodeURIComponent(new Date(Date.now() - 24 * 3600e3).toISOString());
     const since1 = encodeURIComponent(new Date(Date.now() - 3600e3).toISOString());
