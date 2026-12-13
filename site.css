@@ -953,6 +953,6 @@ section[id] { scroll-margin-top: 84px; }
 @media (prefers-reduced-motion: reduce) { .ps-msg.new { animation: none; } .ps-chat i { transition: none; } }
 
 /* ---------- Hero: foto mais ampliada ---------- */
-.hero-photo img { --hz: 1.2; transform: scale(var(--hz)); transform-origin: 55% 52%; }
+.hero-photo img { --hz: 1.38; transform: scale(var(--hz)); transform-origin: 52% 58%; }
 @keyframes heroSettle { from { transform: scale(calc(var(--hz) * 1.06)); opacity: 0; } to { transform: scale(var(--hz)); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hero-photo img { transform: scale(var(--hz)); } }
