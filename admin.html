@@ -424,6 +424,11 @@ th{font-weight:500;letter-spacing:.02em}
 .es-i .ic{width:38px;height:38px;color:#6b6b6b}
 .vid-thumb-ph .ic{width:34px;height:34px}
 .mclose .ic,.rm-btn .ic{width:16px;height:16px;vertical-align:middle}
+
+.cal-event.camp{background:rgba(59,130,246,.14);color:#60a5fa;border-left:2px solid #3b82f6;display:flex;align-items:center;gap:4px}
+.cal-event.camp .ic{width:11px;height:11px;flex-shrink:0}
+.cal-dots{display:none;gap:4px;margin-top:4px}.cal-dots i{width:6px;height:6px;border-radius:50%;display:block}.cal-dots i.c{background:#3b82f6}.cal-dots i.v{background:#22c55e}
+@media(max-width:768px){.cal-dots{display:flex}}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6M8 4h8l-1 6 3 3H6l3-3z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="13" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol><symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="m14.5 6.5 3 3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 19h19"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6.5 8-6.5s7 2.5 8 6.5"/></symbol><symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol><symbol id="i-mega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18.5 9.5a4 4 0 0 1 0 5"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></defs></svg>
@@ -759,7 +764,7 @@ th{font-weight:500;letter-spacing:.02em}
     <div class="page" id="page-calendar">
       <div class="ph">
         <div class="pt">Calendário</div>
-        <div class="ps">Planeamento de conteúdo e vídeos</div>
+        <div class="ps">Planeamento de vídeos e campanhas</div>
       </div>
       <div class="cal-wrap">
         <div class="cal-header">
@@ -773,7 +778,9 @@ th{font-weight:500;letter-spacing:.02em}
             <span style="font-size:11px;color:var(--sub);display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#555;display:inline-block;"></span>Draft</span>
             <span style="font-size:11px;color:var(--sub);display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--yellow);display:inline-block;"></span>Ready</span>
             <span style="font-size:11px;color:var(--sub);display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--green);display:inline-block;"></span>Live</span>
+            <span style="font-size:11px;color:var(--sub);display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#3b82f6;display:inline-block;"></span>Campanha</span>
             <button class="tbtn tbtn-g" style="font-size:10px;padding:6px 12px;" onclick="openVideoModal()">+ Vídeo</button>
+            <button class="tbtn" style="font-size:10px;padding:6px 12px;" onclick="openCampaignModal()">+ Campanha</button>
           </div>
         </div>
         <div class="cal-grid" id="cal-dow-row">
@@ -1197,10 +1204,10 @@ th{font-weight:500;letter-spacing:.02em}
 <div class="mov" id="calDayModal">
   <div class="mbox" style="width:500px;">
     <button class="mclose" onclick="document.getElementById('calDayModal').classList.remove('open');document.body.style.overflow='';"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <div class="mtitle" id="calDayTitle">Vídeos do dia</div>
+    <div class="mtitle" id="calDayTitle">Dia</div>
     <div id="calDayContent" style="margin-top:8px;"></div>
     <div style="margin-top:16px;">
-      <button class="tbtn tbtn-g" style="width:100%;justify-content:center;" id="calDayAddBtn">+ Novo Vídeo neste dia</button>
+      <div style="display:flex;gap:8px;"><button class="tbtn tbtn-g" style="flex:1;justify-content:center;" id="calDayAddBtn">+ Novo vídeo</button><button class="tbtn" style="flex:1;justify-content:center;" id="calDayAddCampBtn">+ Nova campanha</button></div>
     </div>
   </div>
 </div>
@@ -2395,10 +2402,13 @@ function renderCal() {
     const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const isToday=ds===today;
     const dayVids=videos.filter(v=>v.date===ds);
-    const events=dayVids.slice(0,3).map(v=>`<div class="cal-event ${(v.status||'Draft').toLowerCase()}" onclick="openVideoModal(${videos.indexOf(v)});event.stopPropagation();" title="${v.title} ${v.time||''}">${v.time?v.time.slice(0,5)+' ':''} ${v.title}</div>`).join('');
+    const dayCamps=campaigns.filter(c=>c.date===ds);
+    const campEv=dayCamps.map(c=>`<div class="cal-event camp" onclick="openCampaignModal(${campaigns.indexOf(c)});event.stopPropagation();" title="Campanha: ${x(c.name)}${c.platform?' · '+x(c.platform):''}"><svg class="ic" aria-hidden="true"><use href="#i-mega"/></svg> ${x(c.name)}</div>`).join('');
+    const dots=(dayCamps.length||dayVids.length)?`<div class="cal-dots">${dayCamps.length?'<i class="c"></i>':''}${dayVids.length?'<i class="v"></i>':''}</div>`:'';
+    const events=campEv+dayVids.slice(0,3).map(v=>`<div class="cal-event ${(v.status||'Draft').toLowerCase()}" onclick="openVideoModal(${videos.indexOf(v)});event.stopPropagation();" title="${v.title} ${v.time||''}">${v.time?v.time.slice(0,5)+' ':''} ${v.title}</div>`).join('');
     const more=dayVids.length>3?`<div style="font-size:10px;color:var(--sub);padding:2px 4px;">+${dayVids.length-3} mais</div>`:'';
     cells+=`<div class="cal-cell${isToday?' today':''}" onclick="calDayClick('${ds}')">
-      <div class="cal-day">${d}</div>${events}${more}
+      <div class="cal-day">${d}</div>${events}${more}${dots}
     </div>`;
   }
   // Fill remaining
@@ -2411,15 +2421,25 @@ function calNav(dir){calMonth+=dir;if(calMonth>11){calMonth=0;calYear++;}else if
 function calGoToday(){const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();renderCal();}
 function calDayClick(ds) {
   const dayVids = videos.filter(v => v.date === ds);
+  const dayCamps = campaigns.filter(c => c.date === ds);
   const modal = document.getElementById('calDayModal');
   const title = document.getElementById('calDayTitle');
   const content = document.getElementById('calDayContent');
   const d = new Date(ds+'T12:00:00');
   title.textContent = d.toLocaleDateString('pt-PT', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-  if (!dayVids.length) {
-    content.innerHTML = `<div style="text-align:center;padding:20px 0;color:var(--sub);font-size:13px;">Sem vídeos neste dia.</div>`;
+  const campHtml = dayCamps.map(c => {
+    const ci = campaigns.indexOf(c);
+    return `<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--s2);border:1px solid rgba(59,130,246,.35);border-radius:10px;margin-bottom:8px;cursor:pointer;" onclick="document.getElementById('calDayModal').classList.remove('open');openCampaignModal(${ci});">
+      <div style="width:56px;height:40px;background:rgba(59,130,246,.15);color:#60a5fa;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg class="ic" aria-hidden="true"><use href="#i-mega"/></svg></div>
+      <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${x(c.name)}</div>
+      <div style="font-size:11px;color:var(--sub);margin-top:2px;">Campanha${c.platform ? ' · ' + x(c.platform) : ''}${c.budget && +c.budget ? ' · ' + x(c.budget) + ' €' : ''}</div></div>
+      <span class="badge ${statusCls(c.status||'Draft')}" style="flex-shrink:0;">${x(c.status||'Draft')}</span>
+      <span style="color:var(--sub);font-size:16px;">›</span></div>`;
+  }).join('');
+  if (!dayVids.length && !dayCamps.length) {
+    content.innerHTML = `<div style="text-align:center;padding:20px 0;color:var(--sub);font-size:13px;">Sem vídeos nem campanhas neste dia.</div>`;
   } else {
-    content.innerHTML = dayVids.map(v => {
+    content.innerHTML = campHtml + dayVids.map(v => {
       const vi = videos.indexOf(v);
       return `<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--s2);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;cursor:pointer;" onclick="openVideoModal(${vi});document.getElementById('calDayModal').classList.remove('open');">
         ${v.cover?`<img src="${v.cover}" style="width:56px;height:40px;object-fit:cover;border-radius:6px;flex-shrink:0;">`:`<div style="width:56px;height:40px;background:#222;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></div>`}
@@ -2432,6 +2452,10 @@ function calDayClick(ds) {
       </div>`;
     }).join('');
   }
+  document.getElementById('calDayAddCampBtn').onclick = () => {
+    modal.classList.remove('open'); document.body.style.overflow='';
+    openCampaignModal(); setTimeout(() => { const el = document.getElementById('camp-date'); if (el) { el.value = ds; if (el._flatpickr) el._flatpickr.setDate(ds); } }, 80);
+  };
   document.getElementById('calDayAddBtn').onclick = () => {
     modal.classList.remove('open'); document.body.style.overflow='';
     openVideoModal(); document.getElementById('v-date').value=ds;
