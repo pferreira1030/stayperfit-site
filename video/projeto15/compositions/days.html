@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #days-k { position: absolute; left: 200px; top: 330px; font: 500 30px var(--mono); letter-spacing: .14em; color: var(--sub); text-transform: uppercase; }
+    #days-t { position: absolute; left: 200px; top: 380px; width: 700px; font: 700 104px/1.02 var(--font); letter-spacing: -0.04em; }
+    #days-grid { position: absolute; left: 1000px; top: 260px; width: 720px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+    .dc { position: relative; height: 160px; border-radius: 26px; border: 1.5px solid var(--line); background: var(--surface); overflow: hidden; display: grid; place-items: center; }
+    .dc-f { position: absolute; inset: 0; background: var(--accent); transform-origin: 50% 100%; }
+    .dc-n { position: relative; font: 700 52px var(--font); letter-spacing: -0.03em; }
+  </style>
+  <div id="root" data-composition-id="days" data-width="1920" data-height="1080">
+    <div id="days-k" class="clip" data-start="0" data-duration="3.4">Os próximos 15 dias</div>
+    <div id="days-t" class="clip" data-start="0" data-duration="3.4">Um dia de <span style="color:var(--accent)">cada vez</span></div>
+    <div id="days-grid" class="clip" data-start="0" data-duration="3.4"><div class="dc" id="dc1"><span class="dc-f" id="dcf1"></span><span class="dc-n">1</span></div><div class="dc" id="dc2"><span class="dc-f" id="dcf2"></span><span class="dc-n">2</span></div><div class="dc" id="dc3"><span class="dc-f" id="dcf3"></span><span class="dc-n">3</span></div><div class="dc" id="dc4"><span class="dc-f" id="dcf4"></span><span class="dc-n">4</span></div><div class="dc" id="dc5"><span class="dc-f" id="dcf5"></span><span class="dc-n">5</span></div><div class="dc" id="dc6"><span class="dc-f" id="dcf6"></span><span class="dc-n">6</span></div><div class="dc" id="dc7"><span class="dc-f" id="dcf7"></span><span class="dc-n">7</span></div><div class="dc" id="dc8"><span class="dc-f" id="dcf8"></span><span class="dc-n">8</span></div><div class="dc" id="dc9"><span class="dc-f" id="dcf9"></span><span class="dc-n">9</span></div><div class="dc" id="dc10"><span class="dc-f" id="dcf10"></span><span class="dc-n">10</span></div><div class="dc" id="dc11"><span class="dc-f" id="dcf11"></span><span class="dc-n">11</span></div><div class="dc" id="dc12"><span class="dc-f" id="dcf12"></span><span class="dc-n">12</span></div><div class="dc" id="dc13"><span class="dc-f" id="dcf13"></span><span class="dc-n">13</span></div><div class="dc" id="dc14"><span class="dc-f" id="dcf14"></span><span class="dc-n">14</span></div><div class="dc" id="dc15"><span class="dc-f" id="dcf15"></span><span class="dc-n">15</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#days-k", "#days-t"], { opacity: 0, x: 80, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, stagger: 0.05, ease: "expo.out" }, 0);
+    tl.fromTo(".dc", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.025, ease: "expo.out" }, 0.1);
+    tl.fromTo(".dc-f", { scaleY: 0 }, { scaleY: 1, duration: 0.18, stagger: 0.11, ease: "power2.out" }, 0.7);
+    tl.fromTo(".dc-n", { color: "#efefef" }, { color: "#000000", duration: 0.1, stagger: 0.11 }, 0.75);
+    tl.to(["#days-k", "#days-t", "#days-grid"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 3.18);
+    window.__timelines["days"] = tl;
+  </script>
+</template>
