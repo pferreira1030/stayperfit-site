@@ -961,18 +961,3 @@ section[id] { scroll-margin-top: 84px; }
 html, body { overflow-x: clip; max-width: 100%; }
 .tour, .tour-pin { overflow-x: clip; }
 .tour-stage { max-width: 100%; }
-
-/* Tour no telemóvel: sem scroll preso, controlado por botões e deslizar */
-.tour.manual { height: auto; }
-.tour.manual .tour-pin { position: relative; height: auto; padding: 28px 0 40px; justify-content: flex-start; }
-.tour.manual .tour-dots { display: none; }
-.tour-ctrl { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
-.tour-ctrl button { font: inherit; font-size: 14px; font-weight: 600; border-radius: 999px; padding: 11px 20px; cursor: pointer; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); color: var(--text); min-width: 112px; -webkit-tap-highlight-color: transparent; }
-.tour-ctrl .tm-next { background: var(--red); border-color: var(--red); color: #fff; }
-.tour-ctrl button:disabled { opacity: .35; }
-.tour-ctrl button:active { transform: scale(.97); }
-.tm-cnt { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 44px; text-align: center; }
-.tour-hint { font-size: 12.5px; color: var(--muted); margin-top: 2px; transition: opacity .3s; }
-.tour-hint.gone { opacity: 0; }
-.tour.manual .tour-progress { width: 180px; }
-.tour.manual .tour-progress i { transition: transform .35s var(--ease-out); }
