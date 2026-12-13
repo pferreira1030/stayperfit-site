@@ -64,9 +64,9 @@ begin
              coalesce(old_d -> 'corrida', '{}'::jsonb)
              || jsonb_build_object('registos', coalesce(new_d -> 'corrida' -> 'registos', '[]'::jsonb)), true);
   end if;
-  -- anamnese: o aluno só a pode enviar uma vez (depois fica só de leitura)
-  if jsonb_typeof(new_d -> 'anamnese') = 'object' and not (coalesce(old_d, '{}'::jsonb) ? 'anamnese') then
-    res := jsonb_set(res, '{anamnese}', new_d -> 'anamnese', true);
+  -- anamnese: fica na tabela anamneses (o aluno não a lê); aqui só a marca de que foi enviada, uma vez
+  if jsonb_typeof(new_d -> 'anamneseEnviada') = 'string' and not (coalesce(old_d, '{}'::jsonb) ? 'anamneseEnviada') then
+    res := jsonb_set(res, '{anamneseEnviada}', new_d -> 'anamneseEnviada', true);
   end if;
   return res;
 end $$;
