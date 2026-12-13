@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt" data-composition-variables='[{"id":"site","type":"string","label":"Site","default":"stayperfit.pt"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Regular.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Medium.woff2") format("woff2"); font-weight: 500; }
+      @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Bold.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Geist"; src: url("assets/fonts/Geist-Black.woff2") format("woff2"); font-weight: 900; }
+      @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
+      :root { --accent: #ff0000; --ground: #080808; --ink: #efefef; --sub: #9a9a9a; --surface: #0f0f0f; --line: rgba(255,255,255,.14); --font: "Geist", sans-serif; --mono: "Geist Mono", monospace; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; font-family: var(--font); color: var(--ink); }
+      #bg { position: absolute; inset: 0; overflow: hidden; }
+      #glow { position: absolute; left: 200px; top: -500px; width: 1500px; height: 1500px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,0,0,.2), rgba(255,0,0,0) 70%); }
+      #grid { position: absolute; inset: 0; opacity: .5; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 96px 96px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="19.5" data-width="1920" data-height="1080">
+      <div id="bg" data-layout-ignore><div id="glow"></div><div id="grid"></div></div>
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="mail" data-composition-id="mail" data-composition-src="compositions/mail.html" data-start="3.2" data-duration="4.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="days" data-composition-id="days" data-composition-src="compositions/days.html" data-start="7.6" data-duration="3.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="call" data-composition-id="call" data-composition-src="compositions/call.html" data-start="11" data-duration="4.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="15.4" data-duration="4.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="vo1" class="clip" src="assets/voice/vo1.mp3" data-start="0.3" data-duration="2.69" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/voice/vo2.mp3" data-start="3.4" data-duration="3.89" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/voice/vo3.mp3" data-start="7.8" data-duration="2.95" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/voice/vo4.mp3" data-start="11.2" data-duration="3.94" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="assets/voice/vo5.mp3" data-start="15.6" data-duration="2.95" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx-hit" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.1" data-duration="2.12" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-w1" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.0" data-duration="0.57" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="sfx-note" class="clip" src="assets/sfx/notification.mp3" data-start="3.55" data-duration="2.46" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="sfx-c1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.6" data-duration="0.57" data-track-index="5" data-volume="0.18"></audio>
+      <audio id="sfx-c2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.78" data-duration="0.57" data-track-index="6" data-volume="0.18"></audio>
+      <audio id="sfx-w2" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.4" data-duration="0.57" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="sfx-fill" class="clip" src="assets/sfx/typing.mp3" data-start="8.3" data-duration="1.5" data-track-index="5" data-volume="0.12"></audio>
+      <audio id="sfx-spark" class="clip" src="assets/sfx/sparkle.mp3" data-start="9.85" data-duration="1.8" data-track-index="6" data-volume="0.2"></audio>
+      <audio id="sfx-w3" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.8" data-duration="0.57" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="sfx-pop" class="clip" src="assets/sfx/pop.mp3" data-start="11.35" data-duration="0.72" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="sfx-click" class="clip" src="assets/sfx/click.mp3" data-start="13.4" data-duration="0.37" data-track-index="6" data-volume="0.28"></audio>
+      <audio id="sfx-w4" class="clip" src="assets/sfx/whoosh.mp3" data-start="15.2" data-duration="0.57" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="sfx-chime" class="clip" src="assets/sfx/chime.mp3" data-start="15.55" data-duration="2.5" data-track-index="5" data-volume="0.2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#glow", { x: 0, y: 0 }, { x: 420, y: 160, duration: 19.5, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

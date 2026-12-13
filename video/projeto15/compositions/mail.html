@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #mail-k { position: absolute; left: 200px; top: 330px; font: 500 30px var(--mono); letter-spacing: .14em; color: var(--sub); text-transform: uppercase; }
+    #mail-t { position: absolute; left: 200px; top: 380px; width: 700px; font: 700 104px/1.02 var(--font); letter-spacing: -0.04em; }
+    #mail-note { position: absolute; left: 1000px; top: 230px; width: 720px; border-radius: 30px; border: 1.5px solid var(--line); background: #141414; padding: 30px 34px; display: flex; gap: 24px; align-items: center; }
+    #mail-av { flex: 0 0 84px; height: 84px; border-radius: 50%; background: #000; border: 1.5px solid var(--line); display: grid; place-items: center; }
+    #mail-av img { width: 62px; height: 62px; object-fit: contain; }
+    .m-from { font: 700 36px var(--font); }
+    .m-sub { font: 500 32px var(--font); color: var(--ink); margin-top: 4px; }
+    .m-pre { font: 400 28px var(--font); color: var(--sub); margin-top: 4px; }
+    #mail-cards { position: absolute; left: 1000px; top: 470px; width: 720px; display: flex; flex-direction: column; gap: 20px; }
+    .pdf { height: 150px; border-radius: 28px; background: var(--surface); border: 1.5px solid var(--line); display: flex; align-items: center; gap: 28px; padding: 0 34px; }
+    .pdf-ic { width: 88px; height: 88px; border-radius: 24px; background: rgba(255,0,0,.12); display: grid; place-items: center; }
+    .pdf-ic svg { width: 46px; height: 46px; }
+    .pdf-n { font: 700 40px var(--font); letter-spacing: -0.02em; }
+    .pdf-tag { margin-left: auto; font: 500 28px var(--mono); color: var(--accent); border: 1.5px solid rgba(255,0,0,.5); border-radius: 999px; padding: 8px 18px; }
+  </style>
+  <div id="root" data-composition-id="mail" data-width="1920" data-height="1080">
+    <div id="mail-k" class="clip" data-start="0" data-duration="4.4">O teu email</div>
+    <div id="mail-t" class="clip" data-start="0" data-duration="4.4">O teu plano já <span style="color:var(--accent)">chegou</span></div>
+    <div id="mail-note" class="clip" data-start="0" data-duration="4.4"><span id="mail-av"><img src="assets/logo.png" alt="" /></span><div><div class="m-from">StayPerfit</div><div class="m-sub">O teu plano do Projeto 15 dias</div><div class="m-pre">Os teus PDFs estão aqui.</div></div></div>
+    <div id="mail-cards" class="clip" data-start="0" data-duration="4.4">
+      <div class="pdf" id="pdf1"><span class="pdf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span><div class="pdf-n">Plano de treino</div><span class="pdf-tag">PDF</span></div>
+      <div class="pdf" id="pdf2"><span class="pdf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5 0-7-3.5-7-7.5S8 6 12 8c4-2 7 1.5 7 5.5S16.5 21 12 21z"/><path d="M12 8c0-2 1-4 3-5"/></svg></span><div class="pdf-n">Plano alimentar</div><span class="pdf-tag">PDF</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#mail-k", "#mail-t"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.06, ease: "power2.out" }, 0);
+    tl.fromTo("#mail-note", { opacity: 0, y: -70 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.35);
+    tl.fromTo(".pdf", { opacity: 0, y: 70, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, stagger: 0.18, ease: "expo.out" }, 1.4);
+    tl.to(["#mail-k", "#mail-t", "#mail-note", "#mail-cards"], { opacity: 0, x: -80, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 4.12);
+    window.__timelines["mail"] = tl;
+  </script>
+</template>
