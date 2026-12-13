@@ -10,8 +10,8 @@ const GRAPH = 'https://graph.facebook.com/v25.0';
 const GREETING = Deno.env.get('WA_GREETING') ??
   'Olá! Obrigado por falares com a StayPerfit. Para marcarmos a tua chamada gratuita de 30 minutos, diz-nos que dias e horas te dão mais jeito esta semana. Respondemos o mais depressa possível.';
 const SLOTS_BODY = 'Olá! Obrigado por falares com a StayPerfit. Escolhe abaixo a hora que te der mais jeito para a tua chamada gratuita de 30 minutos.';
-const AWAY = 'Olá! Obrigado por falares com a StayPerfit. De momento estamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb, 9h às 13h), mas respondemos-te assim que possível. ';
-const CLOSED_NOTE = '\n\nEstamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb, 9h às 13h), por isso respondemos-te assim que possível.';
+const AWAY = 'Olá! Obrigado por falares com a StayPerfit. De momento estamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb e dom, 9h às 13h), mas respondemos-te assim que possível. ';
+const CLOSED_NOTE = '\n\nEstamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb e dom, 9h às 13h), por isso respondemos-te assim que possível.';
 const PLAN_MENSAL = 'Olá! Obrigado pelo interesse no *Coaching Mensal* da StayPerfit.\n\n*35 €/mês* (em vez de 45 €), sem compromisso de permanência.\n\nInclui:\n- Plano de treino e alimentar personalizados\n- Acesso à app StayPerfit\n- Check-in semanal com ajustes\n- Suporte por mensagem\n\nPara começarmos, diz-nos o teu *nome completo* e o teu *email*, e preparamos tudo para ti.';
 const PLAN_TRIMESTRAL = 'Olá! Obrigado pelo interesse no *Coaching Trimestral* da StayPerfit.\n\n*33 €/mês*, faturado 99 € de 3 em 3 meses, com o *1.º mês grátis*.\n\nInclui tudo o que tem o plano mensal e ainda:\n- Avaliação completa e relatório trimestral\n- Prioridade de resposta no suporte\n\nPara começarmos, diz-nos o teu *nome completo* e o teu *email*, e preparamos tudo para ti.';
 const INFO = 'Olá! Obrigado por falares com a StayPerfit. O nosso acompanhamento inclui plano de treino e alimentar personalizados, acesso à app, check-in semanal com ajustes e suporte por mensagem.\n\nPlanos:\n- *Mensal*: 35 €/mês, sem compromisso de permanência\n- *Trimestral*: 33 €/mês (99 € de 3 em 3 meses), com o 1.º mês grátis\n\nQueres marcar uma chamada gratuita de 30 minutos? Escreve *chamada*.';
@@ -20,7 +20,7 @@ function openNow(d = new Date()) {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(d);
   const wd = p.find((x) => x.type === 'weekday')!.value; const h = Number(p.find((x) => x.type === 'hour')!.value) % 24;
   if (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(wd)) return h >= 9 && h < 20;
-  if (wd === 'Sat') return h >= 9 && h < 13;
+  if (wd === 'Sat' || wd === 'Sun') return h >= 9 && h < 13;
   return false;
 }
 
@@ -61,31 +61,44 @@ const label = (iso: string) => {
 };
 const longLabel = (iso: string) => new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
-async function freeSlots(max = 10): Promise<string[]> {
+// Horários livres agrupados por dia (os próximos 8 dias)
+async function freeByDay(): Promise<{ key: string; slots: string[] }[]> {
   const from = new Date(Date.now() + 2 * 3600e3); from.setUTCMinutes(0, 0, 0);
   const to = new Date(from.getTime() + 8 * 864e5);
   const busyList = await busy(from.toISOString(), to.toISOString());
   const perDay: Record<string, string[]> = {}; const order: string[] = [];
   for (let t = from.getTime(); t < to.getTime(); t += 3600e3) {
     const d = new Date(t); const { wd, h, key } = lisbonParts(d);
-    const okHour = wd === 'Sat' ? [10, 12].includes(h) : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(wd) ? [10, 15, 18].includes(h) : false;
+    const okHour = (wd === 'Sat' || wd === 'Sun') ? [10, 12].includes(h) : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(wd) ? [10, 15, 18].includes(h) : false;
     if (!okHour) continue;
     const end = t + 30 * 60e3;
     if (busyList.some((b) => t < b.end && end > b.start)) continue;
     (perDay[key] ??= []).push(d.toISOString().replace('.000Z', 'Z'));
     if (!order.includes(key)) order.push(key);
   }
-  const out: string[] = [];
-  for (let i = 0; out.length < max && i < 3; i++) for (const k of order) { const v = perDay[k][i]; if (v && out.length < max) out.push(v); }
-  return out.sort();
+  return order.map((key) => ({ key, slots: perDay[key] }));
 }
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const dayLabel = (iso: string) => new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso));
+const hourLabel = (iso: string) => new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
+// Passo 1: escolher o dia (lista dos dias com horários livres)
 async function offerSlots(to: string, body: string) {
   if (!calendarConfigured()) return false;
-  let slots: string[] = [];
-  try { slots = await freeSlots(); } catch (e) { console.error('calendario', String(e)); await logErr('calendario: ' + String(e)); return false; }
-  if (!slots.length) return false;
-  return await wa({ to, type: 'interactive', interactive: { type: 'list', body: { text: body }, action: { button: 'Ver horários', sections: [{ title: 'Chamada de 30 minutos', rows: slots.map((s) => ({ id: 'slot:' + s, title: label(s), description: 'Chamada gratuita' })) }] } } });
+  let days: { key: string; slots: string[] }[] = [];
+  try { days = await freeByDay(); } catch (e) { console.error('calendario', String(e)); await logErr('calendario: ' + String(e)); return false; }
+  if (!days.length) return false;
+  const rows = days.slice(0, 10).map((d) => ({ id: 'day:' + d.key, title: cap(dayLabel(d.slots[0])).slice(0, 24), description: `${d.slots.length} horário${d.slots.length === 1 ? '' : 's'} livre${d.slots.length === 1 ? '' : 's'}` }));
+  return await wa({ to, type: 'interactive', interactive: { type: 'list', body: { text: body }, action: { button: 'Escolher o dia', sections: [{ title: 'Dias disponíveis', rows }] } } });
+}
+
+// Passo 2: escolher a hora desse dia
+async function offerHours(to: string, key: string) {
+  let days: { key: string; slots: string[] }[] = [];
+  try { days = await freeByDay(); } catch (e) { await logErr('calendario: ' + String(e)); return; }
+  const d = days.find((x) => x.key === key);
+  if (!d) { await offerSlots(to, 'Esse dia já não tem horários livres. Escolhe outro dia:'); return; }
+  await wa({ to, type: 'interactive', interactive: { type: 'list', body: { text: `${cap(dayLabel(d.slots[0]))}: escolhe a hora da tua chamada gratuita de 30 minutos.` }, action: { button: 'Escolher a hora', sections: [{ title: 'Horas livres', rows: d.slots.map((s) => ({ id: 'slot:' + s, title: hourLabel(s), description: 'Chamada gratuita' })) }] } } });
 }
 
 async function bookSlot(to: string, iso: string, name: string) {
@@ -97,6 +110,24 @@ async function bookSlot(to: string, iso: string, name: string) {
   try { await createEvent(iso, 30, `Chamada StayPerfit: ${name || to}`, `Chamada gratuita de 30 minutos marcada por WhatsApp.\nContacto: +${to}\nWhatsApp: https://wa.me/${to}`); }
   catch (e) { console.error('evento', String(e)); await logErr('evento: ' + String(e)); await sendText(to, 'Não conseguimos confirmar o horário automaticamente. Diz-nos aqui o dia e a hora que preferes e marcamos já a seguir.'); return; }
   await sendText(to, `Marcado! A tua chamada gratuita de 30 minutos é *${longLabel(iso)}*. Ligamos-te para este número. Se precisares de alterar, escreve-nos aqui.`);
+}
+
+// Quem responde ao pedido de nome e email (planos) fica registado como lead; o treinador recebe aviso por email.
+const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/;
+async function captureLead(to: string, contactName: string, text: string) {
+  const email = (text.match(EMAIL)?.[0] ?? '').toLowerCase().replace(/[.,;]+$/, '');
+  const given = text.replace(EMAIL, '').replace(/[\n,;:]+/g, ' ').replace(/\b(nome|email|e-mail|o meu|é|sou|chamo-me|me chamo)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+  const name = (given.length >= 3 && given.length <= 80 ? given : contactName || email.split('@')[0]).slice(0, 80);
+  const since = encodeURIComponent(new Date(Date.now() - 24 * 3600e3).toISOString());
+  const same = await rest(`leads?select=id&email=eq.${encodeURIComponent(email)}&source=like.WhatsApp*&created_at=gte.${since}`).then((r) => r.json()).catch(() => []);
+  if (!Array.isArray(same) || same.length === 0) {
+    const now = new Date();
+    await rest('leads', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({
+      name, email, phone: '+' + to, source: 'WhatsApp (dados do plano)',
+      date: now.toLocaleDateString('pt-PT', { timeZone: 'Europe/Lisbon' }), time: now.toLocaleTimeString('pt-PT', { timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit' }),
+    }) });
+  }
+  await sendText(to, `Obrigado, ${name.split(' ')[0]}! Recebemos o teu nome e email. Vamos preparar o teu acesso e enviamos-te os próximos passos o mais depressa possível.`);
 }
 
 async function onMessage(m: any, contactName: string) {
@@ -112,7 +143,9 @@ async function onMessage(m: any, contactName: string) {
   const pick = m.type === 'interactive' ? String(m.interactive?.list_reply?.id ?? m.interactive?.button_reply?.id ?? '') : '';
   let sentAway = false;
 
-  if (pick.startsWith('slot:')) await bookSlot(from, pick.slice(5), contactName);
+  if (pick.startsWith('day:')) await offerHours(from, pick.slice(4));
+  else if (pick.startsWith('slot:')) await bookSlot(from, pick.slice(5), contactName);
+  else if (EMAIL.test(String(m.text?.body ?? ''))) await captureLead(from, contactName, String(m.text.body));
   else if (/trimestral/.test(text)) await sendText(from, PLAN_TRIMESTRAL + (open ? '' : CLOSED_NOTE));
   else if (/\bmensal\b/.test(text)) await sendText(from, PLAN_MENSAL + (open ? '' : CLOSED_NOTE));
   else if (/chamada|agendar|marcar/.test(text)) { if (!(await offerSlots(from, SLOTS_BODY))) await sendText(from, GREETING); }
