@@ -13,8 +13,8 @@ const SLOTS_BODY = 'Olá! Obrigado por falares com a StayPerfit. Escolhe abaixo 
 const AWAY = 'Olá! Obrigado por falares com a StayPerfit. De momento estamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb e dom, 9h às 13h), mas respondemos-te assim que possível. ';
 const CLOSED_NOTE = '\n\nEstamos fora do horário de atendimento (seg a sex, 9h às 20h; sáb e dom, 9h às 13h), por isso respondemos-te assim que possível.';
 const PLAN_MENSAL = 'Olá! Obrigado pelo interesse no *Coaching Mensal* da StayPerfit.\n\n*35 €/mês* (em vez de 45 €), sem compromisso de permanência.\n\nInclui:\n- Plano de treino e alimentar personalizados\n- Acesso à app StayPerfit\n- Check-in semanal com ajustes\n- Suporte por mensagem\n\nPara começarmos, diz-nos o teu *nome completo* e o teu *email*, e preparamos tudo para ti.';
-const PLAN_TRIMESTRAL = 'Olá! Obrigado pelo interesse no *Coaching Trimestral* da StayPerfit.\n\n*33 €/mês*, faturado 99 € de 3 em 3 meses, com o *1.º mês grátis*.\n\nInclui tudo o que tem o plano mensal e ainda:\n- Avaliação completa e relatório trimestral\n- Prioridade de resposta no suporte\n\nPara começarmos, diz-nos o teu *nome completo* e o teu *email*, e preparamos tudo para ti.';
-const INFO = 'Olá! Obrigado por falares com a StayPerfit. O nosso acompanhamento inclui plano de treino e alimentar personalizados, acesso à app, check-in semanal com ajustes e suporte por mensagem.\n\nPlanos:\n- *Mensal*: 35 €/mês, sem compromisso de permanência\n- *Trimestral*: 33 €/mês (99 € de 3 em 3 meses), com o 1.º mês grátis\n\nQueres marcar uma chamada gratuita de 30 minutos? Escreve *chamada*.';
+const PLAN_TRIMESTRAL = 'Olá! Obrigado pelo interesse no *Coaching Trimestral* da StayPerfit.\n\n*33 €/mês*, faturado 99 € de 3 em 3 meses.\n\nInclui tudo o que tem o plano mensal e ainda:\n- Avaliação completa e relatório trimestral\n- Prioridade de resposta no suporte\n\nPara começarmos, diz-nos o teu *nome completo* e o teu *email*, e preparamos tudo para ti.';
+const INFO = 'Olá! Obrigado por falares com a StayPerfit. O nosso acompanhamento inclui plano de treino e alimentar personalizados, acesso à app, check-in semanal com ajustes e suporte por mensagem.\n\nPlanos:\n- *Mensal*: 35 €/mês, sem compromisso de permanência\n- *Trimestral*: 33 €/mês (99 € de 3 em 3 meses)\n\nQueres marcar uma chamada gratuita de 30 minutos? Escreve *chamada*.';
 
 function openNow(d = new Date()) {
   const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(d);
@@ -116,7 +116,7 @@ async function bookSlot(to: string, iso: string, name: string) {
 const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/;
 const PLAN_INFO: Record<string, { label: string; first: string }> = {
   mensal: { label: 'Coaching Mensal', first: 'O primeiro débito de 35 € é feito agora e depois todos os meses, sem permanência.' },
-  trimestral: { label: 'Coaching Trimestral', first: 'O 1.º mês é grátis: o primeiro débito de 99 € só acontece daqui a um mês e depois de 3 em 3 meses.' },
+  trimestral: { label: 'Coaching Trimestral', first: 'O primeiro débito de 99 € é feito agora e depois de 3 em 3 meses.' },
 };
 // Cria a página de pagamento GoCardless (mesma função usada no site) e envia o link.
 async function sendPayLink(to: string, plan: string, name: string, email: string) {
@@ -147,7 +147,7 @@ async function captureLead(to: string, contactName: string, text: string, plan: 
   }
   await rest(`wa_contacts?wa_id=eq.${to}`, { method: 'PATCH', body: JSON.stringify({ lead_name: name, lead_email: email }) });
   if (plan) await sendPayLink(to, plan, name, email);
-  else await sendText(to, `Obrigado, ${name.split(' ')[0]}! Recebemos o teu nome e email. Que plano queres começar? Escreve *mensal* (35 €/mês, sem permanência) ou *trimestral* (33 €/mês, com o 1.º mês grátis).`);
+  else await sendText(to, `Obrigado, ${name.split(' ')[0]}! Recebemos o teu nome e email. Que plano queres começar? Escreve *mensal* (35 €/mês, sem permanência) ou *trimestral* (33 €/mês, faturado 99 € de 3 em 3 meses).`);
 }
 
 async function onMessage(m: any, contactName: string) {
