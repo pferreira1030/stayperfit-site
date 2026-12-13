@@ -420,9 +420,13 @@ th{font-weight:500;letter-spacing:.02em}
 :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .ct{font-family:var(--f)!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.02em!important;text-transform:none!important}
+.ic{width:1.1em;height:1.1em;flex-shrink:0;vertical-align:-.2em;display:inline-block}
+.es-i .ic{width:38px;height:38px;color:#6b6b6b}
+.vid-thumb-ph .ic{width:34px;height:34px}
+.mclose .ic,.rm-btn .ic{width:16px;height:16px;vertical-align:middle}
 </style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6M8 4h8l-1 6 3 3H6l3-3z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="13" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol><symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="m14.5 6.5 3 3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 19h19"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6.5 8-6.5s7 2.5 8 6.5"/></symbol><symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol><symbol id="i-mega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6L7 10z"/><path d="M18.5 9.5a4 4 0 0 1 0 5"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol></defs></svg>
 
 <!-- LOGIN -->
 <div id="loginScreen">
@@ -631,9 +635,9 @@ th{font-weight:500;letter-spacing:.02em}
             </div>
             <select class="fsel" id="filterStatus" onchange="renderTable()">
               <option value="">Todos os estados</option>
-              <option value="Novo">🟢 Novos</option>
-              <option value="Contactado">🟡 Contactados</option>
-              <option value="Fechado">⚫ Fechados</option>
+              <option value="Novo">Novos</option>
+              <option value="Contactado">Contactados</option>
+              <option value="Fechado">Fechados</option>
             </select>
             <select class="fsel" id="filterSource" onchange="renderTable()">
               <option value="">Todas as origens</option>
@@ -689,7 +693,7 @@ th{font-weight:500;letter-spacing:.02em}
           <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-bottom:8px;">Notificação Mensal por Email</div>
           <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;">
             <input class="finp" type="email" id="notif-email" placeholder="pedro@exemplo.com" style="width:210px;padding:8px 12px;font-size:12px;">
-            <button class="tbtn tbtn-b" onclick="sendMonthlyReport()">📧 Enviar Resumo</button>
+            <button class="tbtn tbtn-b" onclick="sendMonthlyReport()"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> Enviar Resumo</button>
           </div>
           <div style="font-size:10px;color:#444;margin-top:5px;" id="notif-status"></div>
         </div>
@@ -701,9 +705,9 @@ th{font-weight:500;letter-spacing:.02em}
           <div class="toolbar">
             <select class="fsel" id="filterClientStatus" onchange="renderClients()">
               <option value="">Todos</option>
-              <option value="Ativo">✅ Ativo</option>
-              <option value="Por Pagar">⚠️ Por Pagar</option>
-              <option value="Cancelado">❌ Cancelado</option>
+              <option value="Ativo">Ativo</option>
+              <option value="Por Pagar">Por Pagar</option>
+              <option value="Cancelado">Cancelado</option>
             </select>
             <select class="fsel" id="filterClientBilling" onchange="renderClients()">
               <option value="">Todos os tipos</option>
@@ -746,7 +750,7 @@ th{font-weight:500;letter-spacing:.02em}
           </div>
         </div>
         <div style="padding:20px;" id="videos-grid">
-          <div class="es"><div class="es-i">🎬</div><div class="es-t">Sem vídeos</div><div class="es-d">Adiciona o primeiro vídeo.</div></div>
+          <div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></div><div class="es-t">Sem vídeos</div><div class="es-d">Adiciona o primeiro vídeo.</div></div>
         </div>
       </div>
     </div>
@@ -827,8 +831,8 @@ th{font-weight:500;letter-spacing:.02em}
       <div class="fin-kpi" id="fin-kpis"></div>
       <!-- Tabs -->
       <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:18px;">
-        <button id="ftab-daily" class="camp-tab active" onclick="switchFinTab('daily')">📅 Fechos Diários</button>
-        <button id="ftab-fixed" class="camp-tab" onclick="switchFinTab('fixed')">📌 Gastos Fixos</button>
+        <button id="ftab-daily" class="camp-tab active" onclick="switchFinTab('daily')"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> Fechos Diários</button>
+        <button id="ftab-fixed" class="camp-tab" onclick="switchFinTab('fixed')"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Gastos Fixos</button>
       </div>
       <!-- Daily tab -->
       <div id="finTab-daily">
@@ -914,7 +918,7 @@ th{font-weight:500;letter-spacing:.02em}
         </label>
         <div style="margin-left:auto;display:flex;gap:8px;">
           <button class="tbtn tbtn-b" onclick="exportVisitsCSV()">↓ Exportar CSV</button>
-          <button class="tbtn tbtn-d" onclick="resetVisits()">🗑 Reset</button>
+          <button class="tbtn tbtn-d" onclick="resetVisits()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Reset</button>
         </div>
       </div>
 
@@ -976,18 +980,18 @@ th{font-weight:500;letter-spacing:.02em}
 <!-- NOTES MODAL -->
 <div class="mov" id="modal">
   <div class="mbox">
-    <button class="mclose" onclick="closeModal()">✕</button>
+    <button class="mclose" onclick="closeModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="mtitle">Notas do Contacto</div>
     <div class="mmeta" id="mmeta"></div>
     <textarea class="mta" id="mta" placeholder="Adiciona notas…"></textarea>
-    <button class="msave" onclick="saveNota()">💾 Guardar Nota →</button>
+    <button class="msave" onclick="saveNota()"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar Nota →</button>
   </div>
 </div>
 
 <!-- CLIENT MODAL -->
 <div class="mov" id="clientModal">
   <div class="mbox wide">
-    <button class="mclose" onclick="closeClientModal()">✕</button>
+    <button class="mclose" onclick="closeClientModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="mtitle" id="clientModalTitle">Novo Cliente</div>
     <div class="frow c2">
       <div class="fg"><label class="flbl">Nome</label><input class="finp" id="c-name" placeholder="Nome do cliente"></div>
@@ -998,9 +1002,9 @@ th{font-weight:500;letter-spacing:.02em}
       <div class="fg">
         <label class="flbl">Estado</label>
         <select class="fsel2" id="c-pay">
-          <option value="Ativo">✅ Ativo</option>
-          <option value="Por Pagar">⚠️ Por Pagar</option>
-          <option value="Cancelado">❌ Cancelado</option>
+          <option value="Ativo">Ativo</option>
+          <option value="Por Pagar">Por Pagar</option>
+          <option value="Cancelado">Cancelado</option>
         </select>
       </div>
     </div>
@@ -1023,7 +1027,7 @@ th{font-weight:500;letter-spacing:.02em}
     </div>
     <div class="mbtnrow">
       <button class="mbtn mbtn-s" onclick="closeClientModal()">Cancelar</button>
-      <button class="mbtn mbtn-p" onclick="saveClient()">💾 Guardar</button>
+      <button class="mbtn mbtn-p" onclick="saveClient()"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar</button>
     </div>
   </div>
 </div>
@@ -1031,7 +1035,7 @@ th{font-weight:500;letter-spacing:.02em}
 <!-- VIDEO MODAL -->
 <div class="mov" id="videoModal">
   <div class="mbox wide">
-    <button class="mclose" onclick="closeVideoModal()">✕</button>
+    <button class="mclose" onclick="closeVideoModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="mtitle" id="videoModalTitle">Novo Vídeo</div>
     <div class="frow c2">
       <div class="fg"><label class="flbl">Título</label><input class="finp" id="v-title" placeholder="Título do vídeo"></div>
@@ -1064,7 +1068,7 @@ th{font-weight:500;letter-spacing:.02em}
     </div>
     <div class="mbtnrow">
       <button class="mbtn mbtn-s" onclick="closeVideoModal()">Cancelar</button>
-      <button class="mbtn mbtn-p" onclick="saveVideo()">💾 Guardar</button>
+      <button class="mbtn mbtn-p" onclick="saveVideo()"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar</button>
     </div>
   </div>
 </div>
@@ -1072,12 +1076,12 @@ th{font-weight:500;letter-spacing:.02em}
 <!-- CAMPAIGN MODAL -->
 <div class="mov" id="campaignModal">
   <div class="mbox" style="width:700px;max-width:96vw;">
-    <button class="mclose" onclick="closeCampaignModal()">✕</button>
+    <button class="mclose" onclick="closeCampaignModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="mtitle" id="campaignModalTitle">Nova Campanha</div>
     <!-- Tabs -->
     <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px;">
-      <button id="ctab-info" class="camp-tab active" onclick="switchCampTab('info')">📋 Info</button>
-      <button id="ctab-adsets" class="camp-tab" onclick="switchCampTab('adsets')">🎯 Ad Sets (<span id="adsets-count">0</span>)</button>
+      <button id="ctab-info" class="camp-tab active" onclick="switchCampTab('info')"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg> Info</button>
+      <button id="ctab-adsets" class="camp-tab" onclick="switchCampTab('adsets')"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Ad Sets (<span id="adsets-count">0</span>)</button>
     </div>
     <!-- TAB INFO -->
     <div id="campTab-info">
@@ -1123,7 +1127,7 @@ th{font-weight:500;letter-spacing:.02em}
     </div>
     <div class="mbtnrow">
       <button class="mbtn mbtn-s" onclick="closeCampaignModal()">Cancelar</button>
-      <button class="mbtn mbtn-p" onclick="saveCampaign()">💾 Guardar Campanha</button>
+      <button class="mbtn mbtn-p" onclick="saveCampaign()"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar Campanha</button>
     </div>
   </div>
 </div>
@@ -1131,7 +1135,7 @@ th{font-weight:500;letter-spacing:.02em}
 <!-- ADSET CREATIVE MODAL -->
 <div class="mov" id="creativeModal">
   <div class="mbox" style="width:560px;">
-    <button class="mclose" onclick="closeCreativeModal()">✕</button>
+    <button class="mclose" onclick="closeCreativeModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="mtitle" id="creativeModalTitle">Criativo</div>
     <div class="fg" style="margin-bottom:12px;">
       <label class="flbl">Nome do Criativo</label>
@@ -1145,7 +1149,7 @@ th{font-weight:500;letter-spacing:.02em}
     <img id="cr-preview" style="width:100%;max-height:160px;object-fit:contain;border-radius:8px;margin-top:10px;display:none;" alt="">
     <div class="mbtnrow">
       <button class="mbtn mbtn-s" onclick="closeCreativeModal()">Cancelar</button>
-      <button class="mbtn mbtn-p" onclick="saveCreative()">💾 Guardar Criativo</button>
+      <button class="mbtn mbtn-p" onclick="saveCreative()"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar Criativo</button>
     </div>
   </div>
 </div>
@@ -1153,7 +1157,7 @@ th{font-weight:500;letter-spacing:.02em}
 <!-- FIXED EXPENSE MODAL -->
 <div class="mov" id="fixedExpModal">
   <div class="mbox">
-    <button class="mclose" onclick="closeFixedExpModal()">✕</button>
+    <button class="mclose" onclick="closeFixedExpModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="mtitle" id="fixedExpModalTitle">Novo Gasto Fixo</div>
     <div class="frow">
       <div class="fg"><label class="flbl">Nome</label><input class="finp" id="fe-name" placeholder="ex: Shopify, Claude Pro, Salário João"></div>
@@ -1184,7 +1188,7 @@ th{font-weight:500;letter-spacing:.02em}
     </div>
     <div class="mbtnrow">
       <button class="mbtn mbtn-s" onclick="closeFixedExpModal()">Cancelar</button>
-      <button class="mbtn mbtn-p" onclick="saveFixedExp()">💾 Guardar</button>
+      <button class="mbtn mbtn-p" onclick="saveFixedExp()"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar</button>
     </div>
   </div>
 </div>
@@ -1192,7 +1196,7 @@ th{font-weight:500;letter-spacing:.02em}
 <!-- CALENDAR DAY MODAL -->
 <div class="mov" id="calDayModal">
   <div class="mbox" style="width:500px;">
-    <button class="mclose" onclick="document.getElementById('calDayModal').classList.remove('open');document.body.style.overflow='';">✕</button>
+    <button class="mclose" onclick="document.getElementById('calDayModal').classList.remove('open');document.body.style.overflow='';"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="mtitle" id="calDayTitle">Vídeos do dia</div>
     <div id="calDayContent" style="margin-top:8px;"></div>
     <div style="margin-top:16px;">
@@ -1204,15 +1208,15 @@ th{font-weight:500;letter-spacing:.02em}
 <!-- FINANCE MODAL -->
 <div class="mov" id="financeModal">
   <div class="mbox">
-    <button class="mclose" onclick="closeFinanceModal()">✕</button>
+    <button class="mclose" onclick="closeFinanceModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="mtitle" id="financeModalTitle">Novo Lançamento</div>
     <div class="frow c2">
       <div class="fg"><label class="flbl">Data</label><input class="finp" type="date" id="fin-date"></div>
       <div class="fg">
         <label class="flbl">Tipo</label>
         <select class="fsel2" id="fin-entry-type">
-          <option value="Receita">💚 Receita</option>
-          <option value="Despesa">🔴 Despesa</option>
+          <option value="Receita">Receita</option>
+          <option value="Despesa">Despesa</option>
         </select>
       </div>
     </div>
@@ -1230,7 +1234,7 @@ th{font-weight:500;letter-spacing:.02em}
     </div>
     <div class="mbtnrow">
       <button class="mbtn mbtn-s" onclick="closeFinanceModal()">Cancelar</button>
-      <button class="mbtn mbtn-p" onclick="saveFinance()">💾 Guardar</button>
+      <button class="mbtn mbtn-p" onclick="saveFinance()"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar</button>
     </div>
   </div>
 </div>
@@ -1238,7 +1242,7 @@ th{font-weight:500;letter-spacing:.02em}
 <!-- TASK MODAL -->
 <div class="mov" id="taskModal">
   <div class="mbox">
-    <button class="mclose" onclick="closeTaskModal()">✕</button>
+    <button class="mclose" onclick="closeTaskModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="mtitle" id="taskModalTitle">Nova Tarefa</div>
     <div class="frow">
       <div class="fg"><label class="flbl">Nome da Tarefa</label><input class="finp" id="task-name" placeholder="Descrição da tarefa…"></div>
@@ -1267,7 +1271,7 @@ th{font-weight:500;letter-spacing:.02em}
     </div>
     <div class="mbtnrow">
       <button class="mbtn mbtn-s" onclick="closeTaskModal()">Cancelar</button>
-      <button class="mbtn mbtn-p" onclick="saveTask()">💾 Guardar</button>
+      <button class="mbtn mbtn-p" onclick="saveTask()"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Guardar</button>
     </div>
   </div>
 </div>
@@ -1276,7 +1280,7 @@ th{font-weight:500;letter-spacing:.02em}
 <div class="toast" id="toast">
   <div class="tdot"></div>
   <div>
-    <div class="tname">🎉 Novo lead recebido!</div>
+    <div class="tname">Novo lead recebido!</div>
     <div class="tinfo" id="toastInfo"></div>
   </div>
 </div>
@@ -1512,7 +1516,7 @@ async function deleteLead(idx) {
   try { await sb('/rest/v1/leads?id=eq.'+lead.id,{method:'DELETE'}); leads.splice(idx,1); renderAll(); } catch(e){}
 }
 async function clearAll() {
-  if (!confirm('⚠️ Apagar TODOS os leads? Irreversível!')) return;
+  if (!confirm('Apagar TODOS os leads? Irreversível!')) return;
   try { await sb('/rest/v1/leads?created_at=not.is.null',{method:'DELETE'}); leads=[]; renderAll(); } catch(e){}
 }
 function renderAll() { renderStats(); renderTable(); updateBadge(); renderDash(); }
@@ -1654,14 +1658,14 @@ function renderTable() {
   }).sort((a,b)=>{const va=a[sortKey]||'',vb=b[sortKey]||'';return sortDir*(va<vb?-1:va>vb?1:0);});
   const tbody=document.getElementById('tbody');
   if (!tbody) return;
-  if (!rows.length) { tbody.innerHTML=`<tr><td colspan="8"><div class="es"><div class="es-i">📭</div><div class="es-t">Sem contactos</div></div></td></tr>`; return; }
+  if (!rows.length) { tbody.innerHTML=`<tr><td colspan="8"><div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg></div><div class="es-t">Sem contactos</div></div></td></tr>`; return; }
   tbody.innerHTML=rows.map(l=>{
     const ri=leads.indexOf(l), st=l.status||'Novo';
     const stCls={Novo:'bn',Contactado:'bc',Fechado:'bx'}[st]||'bn';
     const srCls=(l.source||'').includes('Pop-up')?'bp':'bf';
-    const srLbl=(l.source||'').includes('Pop-up')?'🔔 Pop-up':'📝 Formulário';
+    const srLbl=(l.source||'').includes('Pop-up')?'<svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg> Pop-up':'<svg class="ic" aria-hidden="true"><use href="#i-note"/></svg> Formulário';
     const ph=(l.phone||'').replace(/\D/g,'');
-    const wa=ph?`https://api.whatsapp.com/send/?phone=351${ph}&text=${encodeURIComponent('Olá '+l.name+'! Vi que deixaste os teus dados no StayPerfit 💪')}`:`mailto:${l.email||''}`;
+    const wa=ph?`https://api.whatsapp.com/send/?phone=351${ph}&text=${encodeURIComponent('Olá '+l.name+'! Vi que deixaste os teus dados no StayPerfit ')}`:`mailto:${l.email||''}`;
     const note=l.notes&&l.notes.trim().length>0;
     return `<tr>
       <td class="tn">${x(l.name)}</td>
@@ -1676,7 +1680,7 @@ function renderTable() {
         <option ${st==='Contactado'?'selected':''}>Contactado</option>
         <option ${st==='Fechado'?'selected':''}>Fechado</option>
       </select></td>
-      <td><button class="ibtn" onclick="openModal(${ri})">${note?'📝 Ver':'+ Nota'}</button></td>
+      <td><button class="ibtn" onclick="openModal(${ri})">${note?'<svg class="ic" aria-hidden="true"><use href="#i-note"/></svg> Ver':'+ Nota'}</button></td>
       <td><button class="ibtn del" onclick="deleteLead(${ri})" title="Eliminar">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
       </button></td>
@@ -1901,7 +1905,7 @@ async function renderAnalytics() {
 
   const tbEl = document.getElementById('an-tbody');
   if (!tbEl) return;
-  if (!tableData.length) { tbEl.innerHTML=`<tr><td colspan="5"><div class="es"><div class="es-i">📊</div><div class="es-t">Sem dados neste período</div></div></td></tr>`; return; }
+  if (!tableData.length) { tbEl.innerHTML=`<tr><td colspan="5"><div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div><div class="es-t">Sem dados neste período</div></div></td></tr>`; return; }
 
   tbEl.innerHTML = tableData.map((row, i) => {
     const prevIdx = _anSortDir === -1 ? i+1 : i-1;
@@ -1917,8 +1921,8 @@ async function renderAnalytics() {
     return `<tr style="${isToday?'background:rgba(255,0,0,.04);':''}">
       <td style="color:var(--text);font-weight:${isToday?700:400};">${dateStr}${isToday?' <span class="badge bn" style="font-size:9px;padding:2px 6px;">hoje</span>':''}</td>
       <td style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--purple);">${row.count}</td>
-      <td style="color:#f59e0b;">${row.mob>0?'📱 '+row.mob:'—'}</td>
-      <td style="color:#60a5fa;">${row.dsk>0?'💻 '+row.dsk:'—'}</td>
+      <td style="color:#f59e0b;">${row.mob>0?'<svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> '+row.mob:'—'}</td>
+      <td style="color:#60a5fa;">${row.dsk>0?'<svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg> '+row.dsk:'—'}</td>
       <td>${changeHtml}</td>
     </tr>`;
   }).join('');
@@ -2047,7 +2051,7 @@ function renderDash() {
       <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${x(v.title)}</div>
       <div style="font-size:11px;color:var(--sub);">${v.date||''} ${v.time||''}</div></div>
     </div>`).join(''):
-    `<div class="es"><div class="es-i">🎬</div><div class="es-t">Sem vídeos agendados</div></div>`;
+    `<div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></div><div class="es-t">Sem vídeos agendados</div></div>`;
 
   // Open tasks
   const open=tasks.filter(t=>t.col!=='done').slice(0,5);
@@ -2059,7 +2063,7 @@ function renderDash() {
       <div style="font-size:11px;color:var(--sub);">${t.assign||'—'} · ${t.due||'Sem prazo'}</div></div>
       <span class="badge ${t.col==='todo'?'bx':'bc'}">${t.col==='todo'?'A Fazer':'Em Curso'}</span>
     </div>`).join(''):
-    `<div class="es"><div class="es-i">✅</div><div class="es-t">Sem tarefas abertas</div></div>`;
+    `<div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div><div class="es-t">Sem tarefas abertas</div></div>`;
 
   // Recent leads
   const rec=[...leads].sort((a,b)=>(b.ts||'')<(a.ts||'')?-1:1).slice(0,5);
@@ -2070,7 +2074,7 @@ function renderDash() {
       <td><span class="badge ${sr}">${x(l.source||'')}</span></td>
       <td>${x(l.date||'—')}</td><td>${x(l.time||'—')}</td>
       <td><span class="badge ${stMap[st]||'bn'}">${st}</span></td></tr>`;
-  }).join(''):`<tr><td colspan="6"><div class="es"><div class="es-i">📭</div><div class="es-t">Sem dados</div></div></td></tr>`;
+  }).join(''):`<tr><td colspan="6"><div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg></div><div class="es-t">Sem dados</div></div></td></tr>`;
 }
 
 function chart(id, bars) {
@@ -2155,7 +2159,7 @@ function renderClients() {
   document.getElementById('est-breakdown').textContent = `${ativos} ativos — ${mensais} mensais · ${trim} trimestrais`;
 
   const tb = document.getElementById('clients-tbody');
-  if (!list.length) { tb.innerHTML = `<tr><td colspan="8"><div class="es"><div class="es-i">👤</div><div class="es-t">Sem clientes</div><div class="es-d">${f === 'Cancelado' ? 'Nenhum cliente cancelado para recuperar.' : 'Adiciona o primeiro cliente.'}</div></div></td></tr>`; return; }
+  if (!list.length) { tb.innerHTML = `<tr><td colspan="8"><div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></div><div class="es-t">Sem clientes</div><div class="es-d">${f === 'Cancelado' ? 'Nenhum cliente cancelado para recuperar.' : 'Adiciona o primeiro cliente.'}</div></div></td></tr>`; return; }
 
   tb.innerHTML = list.map(c => {
     const ci = clients.indexOf(c);
@@ -2173,8 +2177,8 @@ function renderClients() {
       <td><span class="badge ${payCls}">${c.pay || '—'}</span></td>
       <td style="font-size:12px;color:var(--sub);">${x(c.contact || '—')}</td>
       <td style="display:flex;gap:4px;">
-        <button class="ibtn" onclick="openClientModal(${ci})">✏️</button>
-        <button class="ibtn del" onclick="deleteClient(${ci})">🗑️</button>
+        <button class="ibtn" onclick="openClientModal(${ci})"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button class="ibtn del" onclick="deleteClient(${ci})"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
       </td>
     </tr>`;
   }).join('');
@@ -2256,7 +2260,7 @@ function sendMonthlyReport() {
   const bodyEnc = encodeURIComponent(body);
   window.open(`mailto:${email}?subject=${subject}&body=${bodyEnc}`);
   const ns = document.getElementById('notif-status');
-  ns.textContent = '✅ Email preparado — confirma o envio no teu cliente de email.';
+  ns.textContent = 'Email preparado — confirma o envio no teu cliente de email.';
   setTimeout(() => ns.textContent = '', 6000);
 }
 
@@ -2270,7 +2274,7 @@ function checkMonthlyNotifSchedule() {
     const savedEmail = localStorage.getItem('spf_notif_email') || '';
     if (savedEmail) {
       setTimeout(() => {
-        if (confirm('📧 Final do mês! Enviar resumo de clientes por email?')) {
+        if (confirm('Final do mês! Enviar resumo de clientes por email?')) {
           document.getElementById('notif-email').value = savedEmail;
           showPage('clients', document.getElementById('btn-clients'));
           setTimeout(sendMonthlyReport, 300);
@@ -2324,11 +2328,11 @@ function renderVideos() {
   const f=document.getElementById('filterVideoStatus')?.value||'';
   const list=videos.filter(v=>!f||v.status===f);
   const grid=document.getElementById('videos-grid');
-  if(!list.length){grid.innerHTML=`<div class="es"><div class="es-i">🎬</div><div class="es-t">Sem vídeos</div></div>`;return;}
+  if(!list.length){grid.innerHTML=`<div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></div><div class="es-t">Sem vídeos</div></div>`;return;}
   grid.innerHTML=`<div class="vid-grid">${list.map((v,i)=>{
     const vi=videos.indexOf(v);
     return `<div class="vid-card">
-      ${v.cover?`<img class="vid-thumb" src="${v.cover}" alt="capa">`:`<div class="vid-thumb-ph">🎬</div>`}
+      ${v.cover?`<img class="vid-thumb" src="${v.cover}" alt="capa">`:`<div class="vid-thumb-ph"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></div>`}
       <div class="vid-body">
         <div class="vid-meta">
           <span class="badge ${statusCls(v.status||'Draft')}">${v.status||'Draft'}</span>
@@ -2338,8 +2342,8 @@ function renderVideos() {
         ${v.desc?`<div class="vid-desc">${x(v.desc).slice(0,100)}${v.desc.length>100?'…':''}</div>`:''}
       </div>
       <div class="vid-footer">
-        <button class="ibtn" onclick="openVideoModal(${vi})" style="flex:1;">✏️ Editar</button>
-        <button class="ibtn del" onclick="deleteVideo(${vi})">🗑️</button>
+        <button class="ibtn" onclick="openVideoModal(${vi})" style="flex:1;"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg> Editar</button>
+        <button class="ibtn del" onclick="deleteVideo(${vi})"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
       </div>
     </div>`;}).join('')}</div>`;
 }
@@ -2418,7 +2422,7 @@ function calDayClick(ds) {
     content.innerHTML = dayVids.map(v => {
       const vi = videos.indexOf(v);
       return `<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--s2);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;cursor:pointer;" onclick="openVideoModal(${vi});document.getElementById('calDayModal').classList.remove('open');">
-        ${v.cover?`<img src="${v.cover}" style="width:56px;height:40px;object-fit:cover;border-radius:6px;flex-shrink:0;">`:`<div style="width:56px;height:40px;background:#222;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🎬</div>`}
+        ${v.cover?`<img src="${v.cover}" style="width:56px;height:40px;object-fit:cover;border-radius:6px;flex-shrink:0;">`:`<div style="width:56px;height:40px;background:#222;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></div>`}
         <div style="flex:1;min-width:0;">
           <div style="font-weight:700;font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${x(v.title)}</div>
           <div style="font-size:11px;color:var(--sub);margin-top:2px;">${v.time||''} ${v.desc?'· '+v.desc.slice(0,40)+'…':''}</div>
@@ -2462,39 +2466,39 @@ function addAdset() {
 function renderAdsetsEditor() {
   document.getElementById('adsets-count').textContent = currentAdsets.length;
   const el = document.getElementById('adsets-list');
-  if (!currentAdsets.length) { el.innerHTML=`<div class="es"><div class="es-i">🎯</div><div class="es-t">Sem Ad Sets</div><div class="es-d">Clica "+ Novo Ad Set" para adicionar.</div></div>`; return; }
+  if (!currentAdsets.length) { el.innerHTML=`<div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></div><div class="es-t">Sem Ad Sets</div><div class="es-d">Clica "+ Novo Ad Set" para adicionar.</div></div>`; return; }
   el.innerHTML = currentAdsets.map((as, ai) => `
     <div class="adset-block">
       <div class="adset-hdr">
         <input class="copy-item input" style="flex:1;background:transparent;border:none;font-weight:700;font-size:13px;" value="${x(as.name)}" oninput="currentAdsets[${ai}].name=this.value">
         ${campBudgetType==='ABO'?`<input type="number" placeholder="Budget €" value="${as.budget||0}" style="width:100px;background:#111;border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-size:12px;" oninput="currentAdsets[${ai}].budget=this.value">`:''}
-        <button class="rm-btn" onclick="currentAdsets.splice(${ai},1);renderAdsetsEditor()">🗑️</button>
+        <button class="rm-btn" onclick="currentAdsets.splice(${ai},1);renderAdsetsEditor()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
       </div>
       <div class="adset-body">
         <div class="adset-section">
-          <div class="adset-section-lbl">📝 Copies / Texto Principal</div>
-          ${as.copies.map((c,ci)=>`<div class="copy-item"><textarea oninput="currentAdsets[${ai}].copies[${ci}]=this.value">${x(c)}</textarea><button class="rm-btn" onclick="currentAdsets[${ai}].copies.splice(${ci},1);renderAdsetsEditor()">✕</button></div>`).join('')}
+          <div class="adset-section-lbl"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg> Copies / Texto Principal</div>
+          ${as.copies.map((c,ci)=>`<div class="copy-item"><textarea oninput="currentAdsets[${ai}].copies[${ci}]=this.value">${x(c)}</textarea><button class="rm-btn" onclick="currentAdsets[${ai}].copies.splice(${ci},1);renderAdsetsEditor()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join('')}
           <button class="add-copy-btn" onclick="currentAdsets[${ai}].copies.push('');renderAdsetsEditor()">+ Copy</button>
         </div>
         <div class="adset-section">
-          <div class="adset-section-lbl">💬 Headlines</div>
-          ${as.headlines.map((h,hi)=>`<div class="copy-item"><input value="${x(h)}" placeholder="Headline…" oninput="currentAdsets[${ai}].headlines[${hi}]=this.value"><button class="rm-btn" onclick="currentAdsets[${ai}].headlines.splice(${hi},1);renderAdsetsEditor()">✕</button></div>`).join('')}
+          <div class="adset-section-lbl"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg> Headlines</div>
+          ${as.headlines.map((h,hi)=>`<div class="copy-item"><input value="${x(h)}" placeholder="Headline…" oninput="currentAdsets[${ai}].headlines[${hi}]=this.value"><button class="rm-btn" onclick="currentAdsets[${ai}].headlines.splice(${hi},1);renderAdsetsEditor()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join('')}
           <button class="add-copy-btn" onclick="currentAdsets[${ai}].headlines.push('');renderAdsetsEditor()">+ Headline</button>
         </div>
         <div class="adset-section">
-          <div class="adset-section-lbl">📄 Descrições</div>
-          ${as.descriptions.map((d,di)=>`<div class="copy-item"><input value="${x(d)}" placeholder="Descrição…" oninput="currentAdsets[${ai}].descriptions[${di}]=this.value"><button class="rm-btn" onclick="currentAdsets[${ai}].descriptions.splice(${di},1);renderAdsetsEditor()">✕</button></div>`).join('')}
+          <div class="adset-section-lbl"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Descrições</div>
+          ${as.descriptions.map((d,di)=>`<div class="copy-item"><input value="${x(d)}" placeholder="Descrição…" oninput="currentAdsets[${ai}].descriptions[${di}]=this.value"><button class="rm-btn" onclick="currentAdsets[${ai}].descriptions.splice(${di},1);renderAdsetsEditor()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>`).join('')}
           <button class="add-copy-btn" onclick="currentAdsets[${ai}].descriptions.push('');renderAdsetsEditor()">+ Descrição</button>
         </div>
         <div class="adset-section">
-          <div class="adset-section-lbl">🖼️ Criativos</div>
+          <div class="adset-section-lbl"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg> Criativos</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
             ${(as.creatives||[]).map((cr,cri)=>`
               <div class="creative-chip" title="${x(cr.name||'')}">
-                ${cr.data&&cr.data.startsWith('data:image')?`<img src="${cr.data}" class="creative-thumb" onclick="viewCreative('${cr.data}')">`:cr.data?`<span style="font-size:18px;">🎬</span>`:''}
+                ${cr.data&&cr.data.startsWith('data:image')?`<img src="${cr.data}" class="creative-thumb" onclick="viewCreative('${cr.data}')">`:cr.data?`<span style="font-size:18px;"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></span>`:''}
                 <span style="max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${x(cr.name||'criativo')}</span>
                 <a href="${cr.data||'#'}" download="${cr.name||'criativo'}" style="color:var(--blue);font-size:11px;text-decoration:none;" title="Download">↓</a>
-                <button class="rm-btn" onclick="currentAdsets[${ai}].creatives.splice(${cri},1);renderAdsetsEditor()">✕</button>
+                <button class="rm-btn" onclick="currentAdsets[${ai}].creatives.splice(${cri},1);renderAdsetsEditor()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
               </div>`).join('')}
           </div>
           <button class="add-copy-btn" onclick="openCreativeModal(${ai})">+ Upload Criativo</button>
@@ -2554,7 +2558,7 @@ function renderCampaigns(){
   const fp=document.getElementById('filterCampPlatform')?.value||'';
   const list=campaigns.filter(c=>(!fs||c.status===fs)&&(!fp||c.platform===fp));
   const tb=document.getElementById('campaigns-tbody');
-  if(!list.length){tb.innerHTML=`<tr><td colspan="9"><div class="es"><div class="es-i">📣</div><div class="es-t">Sem campanhas</div></div></td></tr>`;return;}
+  if(!list.length){tb.innerHTML=`<tr><td colspan="9"><div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-mega"/></svg></div><div class="es-t">Sem campanhas</div></div></td></tr>`;return;}
   const platColors={Meta:'bf',TikTok:'bv','Meta+TikTok':'bc'};
   tb.innerHTML=list.map(c=>{
     const ci=campaigns.indexOf(c);
@@ -2567,11 +2571,11 @@ function renderCampaigns(){
       <td style="color:var(--text);font-weight:600;">${c.budget?c.budget+'€':'—'}</td>
       <td><span class="badge ${c.budgetType==='CBO'?'bn':'bc'}">${c.budgetType||'CBO'}</span></td>
       <td style="font-size:12px;">${x(c.objective||'—')}</td>
-      <td><span class="badge bf" style="cursor:pointer;" onclick="openCampaignModal(${ci});setTimeout(()=>switchCampTab('adsets'),100)">🎯 ${adsetCount} adset${adsetCount!==1?'s':''}</span></td>
+      <td><span class="badge bf" style="cursor:pointer;" onclick="openCampaignModal(${ci});setTimeout(()=>switchCampTab('adsets'),100)"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> ${adsetCount} adset${adsetCount!==1?'s':''}</span></td>
       <td style="display:flex;gap:4px;">
-        <button class="ibtn" onclick="openCampaignModal(${ci})">✏️</button>
+        <button class="ibtn" onclick="openCampaignModal(${ci})"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
         <button class="ibtn" onclick="bulkDownloadCreatives(${ci})" title="Download todos os criativos">↓</button>
-        <button class="ibtn del" onclick="deleteCampaign(${ci})">🗑️</button>
+        <button class="ibtn del" onclick="deleteCampaign(${ci})"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
       </td>
     </tr>`;
   }).join('');
@@ -2657,7 +2661,7 @@ function renderFinances(){
     <div class="fkpi" style="--fac:var(--blue)"><div class="fkpi-lbl">ROAS</div><div class="fkpi-val" style="color:var(--blue)">${roas}x</div></div>`;
   const catColors={Receita:'#22c55e','Ad Spend':'#3b82f6',Clientes:'#22c55e',Software:'#f59e0b',Freelancers:'#a855f7',Outros:'#888'};
   const tb=document.getElementById('fin-tbody');
-  if(!list.length){tb.innerHTML=`<tr><td colspan="6"><div class="es"><div class="es-i">💰</div><div class="es-t">Sem lançamentos</div></div></td></tr>`;return;}
+  if(!list.length){tb.innerHTML=`<tr><td colspan="6"><div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></div><div class="es-t">Sem lançamentos</div></div></td></tr>`;return;}
   tb.innerHTML=list.map(f=>{
     const fi=finances.indexOf(f); const col=catColors[f.cat]||'#888';
     return `<tr>
@@ -2667,8 +2671,8 @@ function renderFinances(){
       <td><span class="badge ${f.type==='Receita'?'bn':'bp'}">${f.type||'—'}</span></td>
       <td class="${f.type==='Receita'?'fin-pos':'fin-neg'}">${f.type==='Receita'?'+':'−'}${parseFloat(f.value||0).toFixed(2)}€</td>
       <td style="display:flex;gap:4px;">
-        <button class="ibtn" onclick="openFinanceModal(${fi})">✏️</button>
-        <button class="ibtn del" onclick="deleteFinance(${fi})">🗑️</button>
+        <button class="ibtn" onclick="openFinanceModal(${fi})"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button class="ibtn del" onclick="deleteFinance(${fi})"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
       </td>
     </tr>`;
   }).join('');
@@ -2690,7 +2694,7 @@ function renderFixedExpenses() {
   document.getElementById('fe-total-month').textContent=monthly.toFixed(2)+'€';
   document.getElementById('fe-total-year').textContent=(monthly*12).toFixed(2)+'€';
   const tb=document.getElementById('fe-tbody');
-  if(!fixedExpenses.length){tb.innerHTML=`<tr><td colspan="7"><div class="es"><div class="es-i">📌</div><div class="es-t">Sem gastos fixos</div></div></td></tr>`;return;}
+  if(!fixedExpenses.length){tb.innerHTML=`<tr><td colspan="7"><div class="es"><div class="es-i"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></div><div class="es-t">Sem gastos fixos</div></div></td></tr>`;return;}
   const catColors={'Subscrições':'#3b82f6','Salários':'#22c55e','Ferramentas / IAs':'#a855f7','Equipamento':'#f59e0b','Contabilidade':'#f59e0b','Marketing externo':'#ff7070','Outros':'#888'};
   tb.innerHTML=fixedExpenses.map((fe,i)=>{
     const active=!fe.end||fe.end>=today;
@@ -2703,8 +2707,8 @@ function renderFixedExpenses() {
       <td style="font-size:12px;${fe.end&&fe.end<today?'color:#ff7070;':''}">${fe.end||'—'}</td>
       <td class="fin-neg" style="font-weight:700;">−${parseFloat(fe.value||0).toFixed(2)}€</td>
       <td style="display:flex;gap:4px;">
-        <button class="ibtn" onclick="openFixedExpModal(${i})">✏️</button>
-        <button class="ibtn del" onclick="deleteFixedExp(${i})">🗑️</button>
+        <button class="ibtn" onclick="openFixedExpModal(${i})"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button class="ibtn del" onclick="deleteFixedExp(${i})"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
       </td>
     </tr>`;
   }).join('');
@@ -2815,7 +2819,7 @@ function renderTasks(){
         <div class="task-check-wrap">
           <input type="checkbox" class="task-checkbox" ${checked} onclick="toggleTaskDone(${ti},event)">
           <div style="flex:1;min-width:0;">
-            <div class="task-name" style="${isDone?'text-decoration:line-through;color:var(--sub);':''}">${x(t.name)}${isDone&&hoursLeft!==null?`<span class="task-deleting-badge">🗑 ${hoursLeft.toFixed(0)}h</span>`:''}</div>
+            <div class="task-name" style="${isDone?'text-decoration:line-through;color:var(--sub);':''}">${x(t.name)}${isDone&&hoursLeft!==null?`<span class="task-deleting-badge"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> ${hoursLeft.toFixed(0)}h</span>`:''}</div>
             <div class="task-assign"><div class="task-assign-dot">${(t.assign||'?')[0].toUpperCase()}</div>${x(t.assign||'Não atribuído')}</div>
             ${t.prio&&t.prio!=='Normal'?`<span class="badge ${t.prio==='Urgente'?'bp':'bc'}" style="margin-top:4px;">${t.prio}</span>`:''}
             ${t.due?`<div class="task-due${overdue?' overdue':''}">⏰ ${t.due}</div>`:''}
