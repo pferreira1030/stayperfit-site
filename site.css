@@ -902,3 +902,27 @@ section[id] { scroll-margin-top: 84px; }
   .tour-steps li.active { animation: none; }
 }
 .ts-t small > span { min-height: 0; overflow: hidden; }
+
+/* ==========================================================================
+   Tour: telemóvel em perspetiva, virado para os passos (à esquerda),
+   e entrada de baixo para cima quando o tour aparece
+   ========================================================================== */
+.tour-stage { perspective: 1600px; }
+.tour-phone-box {
+  --tilt: rotateY(-16deg) rotateX(5deg) rotateZ(-2deg);
+  transform: var(--tilt); transform-origin: 50% 55%;
+}
+@media (max-width: 899px) {
+  .tour-stage { perspective: 1200px; }
+  .tour-phone-box { --tilt: rotateY(-10deg) rotateX(3deg) rotateZ(-1.5deg); }
+}
+.tour-phone-box.tour-await { opacity: 0; transform: translateY(180px) rotateX(14deg); }
+.tour-phone-box.tour-rise { animation: phoneRise 1.15s var(--ease-out) both; }
+@keyframes phoneRise {
+  from { opacity: 0; transform: translateY(180px) rotateX(14deg); }
+  45%  { opacity: 1; }
+  to   { opacity: 1; transform: var(--tilt); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-phone-box.tour-await { opacity: 1; transform: var(--tilt); }
+}

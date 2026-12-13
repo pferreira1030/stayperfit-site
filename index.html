@@ -34,7 +34,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 <style>
 #spf-mail{display:none;margin:22px 0 0;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#0c0c0c;text-align:center}
 #spf-mail .spf-mail-ico{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(255,0,0,.12);color:#ff3b3b}
@@ -225,7 +225,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
     <div class="tour-pin">
       <ol class="tour-steps" aria-label="Passos da app"><li class="active"><button type="button" data-go="0"><span class="ts-n">01</span><span class="ts-t"><b>Início</b><small><span>O resumo do teu plano: peso, calorias, macros e a divisão da semana.</span></small></span></button></li><li><button type="button" data-go="1"><span class="ts-n">02</span><span class="ts-t"><b>Treino</b><small><span>As rotinas da semana que o coach preparou. Escolhes o dia e começas.</span></small></span></button></li><li><button type="button" data-go="2"><span class="ts-n">03</span><span class="ts-t"><b>Registo do treino</b><small><span>Registas repetições e carga de cada série. O descanso conta sozinho.</span></small></span></button></li><li><button type="button" data-go="3"><span class="ts-n">04</span><span class="ts-t"><b>Progresso</b><small><span>O teu peso e as medições em gráfico, semana a semana.</span></small></span></button></li><li><button type="button" data-go="4"><span class="ts-n">05</span><span class="ts-t"><b>Nutrição</b><small><span>Plano para dia de treino e de descanso, com macros por refeição.</span></small></span></button></li><li><button type="button" data-go="5"><span class="ts-n">06</span><span class="ts-t"><b>Corrida</b><small><span>Plano semanal de corrida e o registo de cada sessão.</span></small></span></button></li><li><button type="button" data-go="6"><span class="ts-n">07</span><span class="ts-t"><b>Check-in</b><small><span>O questionário semanal que o coach usa para ajustar o plano.</span></small></span></button></li></ol>
       <div class="tour-stage">
-      <div class="tour-phone-box reveal">
+      <div class="tour-phone-box">
         <div class="phone tour-phone" role="img" aria-label="Demonstração da app StayPerfit: início, treino, registo do treino, progresso, nutrição, corrida e check-in">
           <div class="tour-screens">
 <div class="phone-screen tour-screen active" data-screen="0"><div class="phone-notch"></div>
@@ -804,7 +804,25 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
   }
 
   // ── O "dedo" ──
+  // posição do alvo nas coordenadas do próprio ecrã (antes da inclinação 3D e da escala),
+  // para o dedo acertar mesmo com o telemóvel inclinado
+  function offsetIn(n) {
+    var x = 0, y = 0;
+    while (n && n !== box) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return n === box ? { x: x, y: y } : null;
+  }
   function pos(el) {
+    if (el instanceof SVGElement) {
+      var svg = el.ownerSVGElement, o = offsetIn(svg), vb = svg.viewBox.baseVal, bb = el.getBBox();
+      if (o && vb && vb.width) {
+        var sc = Math.min(svg.clientWidth / vb.width, svg.clientHeight / vb.height);
+        var ox = (svg.clientWidth - vb.width * sc) / 2, oy = (svg.clientHeight - vb.height * sc) / 2;
+        return { x: o.x + ox + (bb.x + bb.width / 2 - vb.x) * sc, y: o.y + oy + (bb.y + bb.height / 2 - vb.y) * sc };
+      }
+    } else {
+      var p = offsetIn(el);
+      if (p) return { x: p.x + el.offsetWidth / 2, y: p.y + el.offsetHeight / 2 };
+    }
     var r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
     var k = (b.width / box.offsetWidth) || 1;
     return { x: (r.left + r.width / 2 - b.left) / k, y: (r.top + r.height / 2 - b.top) / k };
@@ -902,6 +920,18 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
     fit(); var k = cur; cur = -1; goStep(k < 0 ? stepFromScroll() : k);
   });
   finger.style.transform = 'translate(250px,670px)';
+  // o telemóvel sobe de baixo para cima quando o tour aparece (uma vez)
+  var phoneBox = tour.querySelector('.tour-phone-box');
+  if (phoneBox && !reduce && 'IntersectionObserver' in window) {
+    phoneBox.classList.add('tour-await');
+    var rio = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      rio.disconnect();
+      phoneBox.classList.remove('tour-await');
+      phoneBox.classList.add('tour-rise');
+    }, { threshold: 0.12 });
+    rio.observe(tour.querySelector('.tour-stage') || phoneBox);
+  }
   fit();
   goStep(stepFromScroll());
 })();
