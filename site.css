@@ -961,3 +961,11 @@ section[id] { scroll-margin-top: 84px; }
 html, body { overflow-x: clip; max-width: 100%; }
 .tour, .tour-pin { overflow-x: clip; }
 .tour-stage { max-width: 100%; }
+
+/* Tour no telemóvel: encaixe nativo no centro de cada passo */
+.tour-snaps { position: absolute; inset: 0; pointer-events: none; }
+.tour-snaps i { position: absolute; left: 0; width: 1px; height: 1px; }
+@media (max-width: 899px) and (pointer: coarse) {
+  html { scroll-snap-type: y proximity; }
+  .tour-snaps i { scroll-snap-align: start; }
+}
