@@ -956,3 +956,8 @@ section[id] { scroll-margin-top: 84px; }
 .hero-photo img { --hz: 1.38; transform: scale(var(--hz)); transform-origin: 52% 58%; }
 @keyframes heroSettle { from { transform: scale(calc(var(--hz) * 1.06)); opacity: 0; } to { transform: scale(var(--hz)); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hero-photo img { transform: scale(var(--hz)); } }
+
+/* ---------- Telemóvel: nada pode alargar a página ---------- */
+html, body { overflow-x: clip; max-width: 100%; }
+.tour, .tour-pin { overflow-x: clip; }
+.tour-stage { max-width: 100%; }
