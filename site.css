@@ -54,8 +54,8 @@ button { font-family: inherit; }
 
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 section { position: relative; }
-.section { padding: 120px 0; }
-.section-sm { padding: 80px 0; }
+.section { padding: 64px 0; }
+.section-sm { padding: 40px 0; }
 
 /* ---------- Tipografia ---------- */
 .eyebrow {
@@ -82,7 +82,7 @@ section { position: relative; }
 .accent { color: var(--red); }
 .lead { font-size: clamp(17px, 1.4vw, 19px); color: var(--sub); line-height: 1.6; max-width: 560px; }
 .p { color: var(--sub); font-size: 16px; line-height: 1.65; }
-.section-head { max-width: 720px; margin-bottom: 56px; }
+.section-head { max-width: 720px; margin-bottom: 32px; }
 .section-head .h2 { margin: 16px 0 16px; }
 .center { text-align: center; margin-left: auto; margin-right: auto; }
 .center .lead { margin-left: auto; margin-right: auto; }
@@ -148,7 +148,7 @@ section { position: relative; }
   background: rgba(12,12,12,.96); border: 1px solid var(--line-2); border-radius: 24px;
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
 }
-.nav-menu.open { display: block; animation: drop .2s ease; }
+.nav-menu.open { display: block; animation: drop .24s cubic-bezier(.22,1,.36,1); }
 .nav-menu a {
   display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 14px;
   color: var(--text); text-decoration: none; font-size: 16px; font-weight: 500;
@@ -158,7 +158,7 @@ section { position: relative; }
 @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Hero ---------- */
-.hero { padding: 72px 0 40px; }
+.hero { padding: 48px 0 16px; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
 .hero .h1 { margin: 22px 0 22px; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -197,7 +197,7 @@ section { position: relative; }
 .form-success p { font-size: 14px; color: var(--sub); margin-top: 4px; }
 
 /* ---------- Estatísticas ---------- */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 56px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
 .stat { border: 1px solid var(--line); background: rgba(255,255,255,.02); border-radius: var(--radius-sm); padding: 20px 22px; }
 .stat-n { font-size: 36px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
 .stat-n small { color: var(--red); font-size: 24px; }
@@ -282,7 +282,7 @@ section { position: relative; }
 .phone-caption span { font-size: 14px; color: var(--sub); }
 
 /* Linhas de funcionalidades (texto + maquete) */
-.feature-rows { display: flex; flex-direction: column; gap: 120px; margin-top: 120px; }
+.feature-rows { display: flex; flex-direction: column; gap: 64px; margin-top: 64px; }
 .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .feature-row.flip .feature-copy { order: 2; }
 .feature-copy .h3 { margin: 14px 0 14px; }
@@ -354,7 +354,7 @@ section { position: relative; }
 .compare tr:last-child td { border-bottom: 0; }
 .compare .yes { color: var(--red); }
 .compare .no { color: var(--muted); }
-.manifesto { max-width: 760px; margin: 72px auto 0; text-align: center; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.4; letter-spacing: -0.025em; color: var(--sub); }
+.manifesto { max-width: 760px; margin: 40px auto 0; text-align: center; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.4; letter-spacing: -0.025em; color: var(--sub); }
 .manifesto b { color: var(--text); font-weight: 600; }
 
 /* ---------- FAQ ---------- */
@@ -379,7 +379,7 @@ section { position: relative; }
 .contact-card .card-text { margin-bottom: 22px; }
 
 /* ---------- Rodapé ---------- */
-.footer { border-top: 1px solid var(--line); padding: 64px 0 40px; margin-top: 40px; background: linear-gradient(180deg, transparent, rgba(255,0,0,.03)); }
+.footer { border-top: 1px solid var(--line); padding: 48px 0 32px; margin-top: 0; background: linear-gradient(180deg, transparent, rgba(255,0,0,.03)); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; }
 .footer-brand p { color: var(--sub); font-size: 14px; max-width: 280px; margin-top: 14px; }
 .footer h4 { font-size: 12px; font-family: var(--mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
@@ -474,13 +474,13 @@ section { position: relative; }
 .spf-restart { margin-top: 16px; width: 100%; height: 44px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--sub); cursor: pointer; font-size: 14px; }
 
 /* ---------- Animações ---------- */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.visible { opacity: 1; transform: none; }
-.reveal-d1 { transition-delay: .08s; } .reveal-d2 { transition-delay: .16s; } .reveal-d3 { transition-delay: .24s; }
+.reveal { opacity: 0; transform: translateY(16px); filter: blur(6px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1), filter .7s cubic-bezier(.22,1,.36,1); }
+.reveal.visible { opacity: 1; transform: none; filter: none; }
+.reveal-d1 { transition-delay: .07s; } .reveal-d2 { transition-delay: .14s; } .reveal-d3 { transition-delay: .21s; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .reveal { opacity: 1; transform: none; filter: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -496,8 +496,8 @@ section { position: relative; }
   .feature-row { gap: 40px; }
 }
 @media (max-width: 900px) {
-  .section { padding: 88px 0; }
-  .hero { padding: 40px 0 24px; }
+  .section { padding: 44px 0; }
+  .hero { padding: 28px 0 8px; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-photo { aspect-ratio: 4 / 4.2; }
   .hero-visual { margin-bottom: 0; }
@@ -506,7 +506,7 @@ section { position: relative; }
   .results-row { grid-template-columns: 1fr; gap: 16px; }
   .app-hero { grid-template-columns: 1fr; gap: 48px; }
   .app-hero .phone:nth-child(2) { transform: none; }
-  .feature-rows { gap: 80px; margin-top: 88px; }
+  .feature-rows { gap: 48px; margin-top: 48px; }
   .feature-row, .feature-row.flip { grid-template-columns: 1fr; }
   .feature-row.flip .feature-copy { order: 0; }
   .bento { grid-template-columns: 1fr 1fr; }
@@ -542,7 +542,7 @@ section { position: relative; }
 /* ==========================================================================
    Tour da app: telemóvel fixo + "dedo" a usar a app enquanto se desce
    ========================================================================== */
-.tour { --s: 1; position: relative; height: calc(var(--n, 15) * 32vh + 100vh); }
+.tour { --s: 1; position: relative; height: calc(var(--n, 15) * 22vh + 100vh); height: calc(var(--n, 15) * 22svh + 100svh); }
 .tour-pin {
   position: sticky; top: 0; height: 100vh; height: 100svh;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
@@ -557,16 +557,17 @@ section { position: relative; }
 .tour-phone { width: 300px; max-width: none; margin: 0; transform: scale(var(--s)); transform-origin: top left; }
 .tour-screens { position: relative; height: 100%; border-radius: 35px; overflow: hidden; background: #0a0a0c; }
 .tour-screens .phone-screen { position: absolute; inset: 0; }
-.tour-screen { opacity: 0; transform: translateY(14px) scale(.985); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
-.tour-screen.active { opacity: 1; transform: none; }
+/* saída rápida e discreta; entrada mais longa com desfoque a "materializar" */
+.tour-screen { opacity: 0; transform: translateY(-6px) scale(.99); filter: blur(3px); transition: opacity .22s cubic-bezier(.4,0,1,1), transform .22s cubic-bezier(.4,0,1,1), filter .22s; pointer-events: none; }
+.tour-screen.active { opacity: 1; transform: none; filter: none; transition: opacity .45s cubic-bezier(.22,1,.36,1) .06s, transform .5s cubic-bezier(.22,1,.36,1) .06s, filter .45s cubic-bezier(.22,1,.36,1) .06s; }
 .tour-dots { display: flex; gap: 6px; }
-.tour-dot { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: var(--line-2); cursor: pointer; transition: width .3s, background .3s; }
+.tour-dot { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: var(--line-2); cursor: pointer; transition: width .35s cubic-bezier(.22,1,.36,1), background .25s; }
 .tour-dot.active { width: 26px; background: var(--red); }
 
 /* O "dedo" */
 .tour-finger {
   position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; z-index: 20; pointer-events: none;
-  opacity: 0; transition: transform .42s cubic-bezier(.45,.05,.2,1), opacity .2s;
+  opacity: 0; transition: transform .42s cubic-bezier(.45,.05,.2,1), opacity .2s; will-change: transform;
 }
 .tour-finger.show { opacity: 1; }
 .tour-finger i {
@@ -636,6 +637,73 @@ section { position: relative; }
 @keyframes growH { from { height: 0; } }
 
 @media (max-width: 900px) {
-  .tour { height: calc(var(--n, 15) * 28vh + 100vh); }
+  .tour { height: calc(var(--n, 15) * 20vh + 100vh); height: calc(var(--n, 15) * 20svh + 100svh); }
   .tour-pin { padding-top: 80px; gap: 12px; }
+}
+
+/* ==========================================================================
+   Camada de movimento (dez. 2026)
+   Curva única de saída suave; só transform, opacity e filter.
+   Tudo fica parado com prefers-reduced-motion (regra global acima).
+   ========================================================================== */
+:root { --ease-out: cubic-bezier(.22,1,.36,1); }
+
+/* As âncoras do menu param abaixo da barra flutuante */
+section[id] { scroll-margin-top: 84px; }
+
+/* Barra de progresso de leitura, fina, no topo */
+.scroll-progress {
+  position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 80; pointer-events: none;
+  background: var(--red); transform-origin: 0 50%; transform: scaleX(0);
+}
+
+/* Menu: secção atual com um traço vermelho que desliza entre links */
+.nav-links { position: relative; }
+.nav-links a.active { color: var(--text); background: transparent; }
+.nav-ind {
+  position: absolute; left: 0; bottom: 4px; width: 100px; height: 2px; border-radius: 2px;
+  background: var(--red); transform-origin: 0 50%; opacity: 0; pointer-events: none;
+  transition: transform .45s var(--ease-out), opacity .2s;
+}
+
+/* Hero: a fotografia entra uma vez, a assentar */
+.hero-photo img { animation: heroSettle 1.4s var(--ease-out) both; }
+@keyframes heroSettle { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Botões: sobem 1px no hover, carregam no clique; a seta avança */
+.btn svg { transition: transform .25s var(--ease-out); }
+.btn:active { transform: scale(.97); transition-duration: .08s; }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1px); }
+  .btn:hover svg:has(use[href="#i-arrow"]) { transform: translateX(3px); }
+  .nav-menu a svg { transition: transform .25s var(--ease-out); }
+  .nav-menu a:hover svg { transform: translateX(3px); }
+
+  /* Resultados: foto aproxima ligeiramente dentro da moldura */
+  .result img { transition: transform .7s var(--ease-out); }
+  .result:hover img { transform: scale(1.03); }
+
+  /* Cartões: a borda acende, o ícone acompanha */
+  .card-soft { transition: border-color .25s, background .25s; }
+  .card-soft:hover { border-color: rgba(255,0,0,.3); background: rgba(255,255,255,.035); }
+  .icon-chip { transition: transform .35s var(--ease-out), background .25s; }
+  .card-soft:hover .icon-chip { transform: translateY(-2px); background: rgba(255,0,0,.18); }
+
+  .price-card { transition: transform .35s var(--ease-out), border-color .25s; }
+  .price-card:hover { transform: translateY(-2px); }
+  .stat { transition: border-color .25s; }
+  .stat:hover { border-color: var(--line-2); }
+}
+
+/* FAQ: a cruz roda com a mesma curva */
+.faq-plus { transition: transform .35s var(--ease-out), background .2s; }
+.faq-a { transition: grid-template-rows .35s var(--ease-out); }
+
+/* Tour: barra de progresso contínua por baixo dos pontos */
+.tour-progress { width: 120px; height: 2px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
+.tour-progress i { display: block; height: 100%; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo img { animation: none; opacity: 1; transform: none; }
+  .tour-screen { filter: none; }
 }
