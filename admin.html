@@ -10,6 +10,7 @@ window.sentryOnLoad=function(){Sentry.init({environment:/(^|\.)stayperfit\.pt$|g
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StayPerfit — Gestor</title>
 <meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -379,6 +380,46 @@ td.tp a:hover{color:var(--green);}
 tr.row-porpagar{background:rgba(245,158,11,.04) !important;}
 tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
 
+
+/* ==========================================================================
+   Aspeto igual ao site stayperfit.pt (Geist, preto, vermelho, grelha de pontos)
+   ========================================================================== */
+:root{--f:'Geist','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--border:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--sub:#9a9a9a}
+html{background:#080808}
+body{background:transparent;font-family:var(--f);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 560px at 80% -12%,rgba(255,0,0,.14),transparent 60%),radial-gradient(800px 480px at -10% 35%,rgba(255,0,0,.05),transparent 60%),#080808}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.3) 50%,transparent 90%);mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.3) 50%,transparent 90%)}
+input,select,textarea,button,.snav-btn,.linput,.lbtn,.tbtn,.mbtn,.msave,.finp,.fsel,.fsel2,.sinput,.ssel{font-family:var(--f)!important}
+#loginScreen{background:transparent}
+.lbox{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012)),#0e0e0e;border:1px solid var(--line2);border-radius:24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.lbox::before{left:50%;right:auto;width:44px;transform:translateX(-50%);border-radius:0 0 3px 3px}
+.linput,.finp,.fsel,.fsel2,.sinput,.ssel,.mta{background:#0c0c0c!important;border:1px solid var(--line2)!important;border-radius:14px!important}
+.sinput{border-radius:999px!important}
+.linput:focus,.finp:focus,.fsel2:focus,.sinput:focus,.mta:focus{border-color:var(--red)!important}
+.lbtn,.msave,.mbtn-p,.tbtn-r{background:var(--red)!important;color:#fff!important;border-radius:999px!important;font-weight:600!important;letter-spacing:-.005em!important;text-transform:none!important;box-shadow:0 8px 24px -8px rgba(255,0,0,.6)}
+.lbtn:hover,.msave:hover,.mbtn-p:hover,.tbtn-r:hover{background:#e00000!important;opacity:1}
+.tbtn,.mbtn{border-radius:999px!important;font-weight:600}
+.tbtn-g,.mbtn-s{background:rgba(255,255,255,.04)!important;border:1px solid var(--line2)!important;color:#efefef!important}
+.sidebar{background:rgba(10,10,10,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.snav-lbl{font-size:11px;letter-spacing:.12em;color:#6b6b6b;font-weight:600}
+.snav-btn{border-radius:12px;min-height:44px;color:#b5b5b5;position:relative;font-weight:500}
+.snav-btn:hover{color:#fff}
+.snav-btn.active{background:linear-gradient(90deg,rgba(255,0,0,.16),rgba(255,0,0,.04));color:#fff}
+.snav-btn.active::before{content:"";position:absolute;left:-10px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--red);box-shadow:0 0 12px var(--red)}
+.snav-btn.active svg{color:var(--red)}
+.pt{font-family:var(--f)!important;font-weight:600!important;letter-spacing:-.04em!important;text-transform:none!important}
+.card,.sc,.fkpi,.an-kpi,.client-card,.vid-card,.task-col,.cal-wrap,.adset-block,.mbox{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)),#0e0e0e!important;border:1px solid var(--border)!important;border-radius:20px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.mbox{border-color:var(--line2)!important;border-radius:24px!important}
+.sc-val,.fkpi-val,.an-kpi-val{font-family:var(--f)!important;font-weight:600!important;letter-spacing:-.04em!important}
+.sc-lbl,.fkpi-lbl,.an-kpi-lbl{letter-spacing:.02em!important;text-transform:none!important;font-size:12px!important;color:var(--sub)!important;font-weight:500}
+.badge{border-radius:999px}
+.camp-tab{border-radius:999px}
+.camp-tab.active{background:rgba(255,0,0,.12);border-color:rgba(255,0,0,.45);color:#ff4d4d}
+th{font-weight:500;letter-spacing:.02em}
+.mtopbar{background:rgba(8,8,8,.75);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+:is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.ct{font-family:var(--f)!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.02em!important;text-transform:none!important}
 </style>
 </head>
 <body>
@@ -515,7 +556,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
-          <div style="font-size:11px;color:var(--sub);">📡 Dados em tempo real via Supabase</div>
+          <div style="font-size:11px;color:var(--sub);">Dados em tempo real via Supabase</div>
           <button class="tbtn tbtn-b" onclick="showPage('analytics',document.getElementById('btn-analytics'))" style="font-size:10px;">Ver Analytics →</button>
         </div>
       </div>
@@ -524,7 +565,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
       <div class="dash-grid" style="margin-bottom:14px;">
         <div class="card">
           <div class="ch">
-            <div class="ct">📊 Performance Diária (Receitas)</div>
+            <div class="ct">Performance Diária (Receitas)</div>
             <select class="fsel" id="dash-period" onchange="renderDash()">
               <option value="7">Últimos 7 dias</option>
               <option value="30">Últimos 30 dias</option>
@@ -533,7 +574,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
           <div style="padding:20px 24px;" id="chartRevenue"></div>
         </div>
         <div class="card">
-          <div class="ch"><div class="ct">📈 Leads por Estado</div></div>
+          <div class="ch"><div class="ct">Leads por Estado</div></div>
           <div style="padding:20px 24px;" id="chartStatus"></div>
         </div>
       </div>
@@ -541,7 +582,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
       <!-- Visits chart -->
       <div class="card" style="margin-bottom:14px;">
         <div class="ch">
-          <div class="ct">👁 Visitas ao Site</div>
+          <div class="ct">Visitas ao Site</div>
           <button class="tbtn tbtn-d" onclick="showPage('analytics',document.getElementById('btn-analytics'))" style="font-size:10px;">Ver tudo →</button>
         </div>
         <div style="padding:20px 24px;" id="chartVisits"></div>
@@ -550,18 +591,18 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
       <!-- Bottom row -->
       <div class="dash-grid">
         <div class="card">
-          <div class="ch"><div class="ct">🎬 Próximos Vídeos</div></div>
+          <div class="ch"><div class="ct">Próximos Vídeos</div></div>
           <div id="dash-upcoming-videos" style="padding:16px;"></div>
         </div>
         <div class="card">
-          <div class="ch"><div class="ct">⚠️ Tarefas em Aberto</div></div>
+          <div class="ch"><div class="ct">Tarefas em Aberto</div></div>
           <div id="dash-open-tasks" style="padding:16px;"></div>
         </div>
       </div>
 
       <!-- Recent leads -->
       <div class="card" style="margin-top:14px;">
-        <div class="ch"><div class="ct">🕒 Últimos Contactos</div></div>
+        <div class="ch"><div class="ct">Últimos Contactos</div></div>
         <div class="tw">
           <table>
             <thead><tr>
@@ -582,7 +623,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
       <div class="sgrid" id="sg"></div>
       <div class="card">
         <div class="ch">
-          <div class="ct">📋 Todos os Contactos</div>
+          <div class="ct">Todos os Contactos</div>
           <div class="toolbar">
             <div class="sw">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -656,7 +697,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
 
       <div class="card">
         <div class="ch">
-          <div class="ct">👤 Clientes</div>
+          <div class="ct">Clientes</div>
           <div class="toolbar">
             <select class="fsel" id="filterClientStatus" onchange="renderClients()">
               <option value="">Todos</option>
@@ -691,7 +732,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
       </div>
       <div class="card" style="margin-bottom:20px;">
         <div class="ch">
-          <div class="ct">🎬 Todos os Vídeos</div>
+          <div class="ct">Todos os Vídeos</div>
           <div class="toolbar">
             <select class="fsel" id="filterVideoStatus" onchange="renderVideos()">
               <option value="">Todos</option>
@@ -747,7 +788,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
       </div>
       <div class="card">
         <div class="ch">
-          <div class="ct">📣 Todas as Campanhas</div>
+          <div class="ct">Todas as Campanhas</div>
           <div class="toolbar">
             <select class="fsel" id="filterCampStatus" onchange="renderCampaigns()">
               <option value="">Todos os status</option>
@@ -806,7 +847,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
           <button class="tbtn tbtn-b" onclick="exportFinCSV()">↓ CSV</button>
         </div>
         <div class="card">
-          <div class="ch"><div class="ct">💰 Lançamentos</div></div>
+          <div class="ch"><div class="ct">Lançamentos</div></div>
           <div class="tw">
             <table class="fin-table">
               <thead><tr>
@@ -827,7 +868,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
           <button class="tbtn tbtn-g" style="margin-left:auto;" onclick="openFixedExpModal()">+ Gasto Fixo</button>
         </div>
         <div class="card">
-          <div class="ch"><div class="ct">📌 Gastos Fixos Recorrentes</div></div>
+          <div class="ch"><div class="ct">Gastos Fixos Recorrentes</div></div>
           <div class="tw">
             <table class="fin-table">
               <thead><tr>
@@ -883,7 +924,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
       <!-- Gráfico principal -->
       <div class="card" style="margin-bottom:16px;">
         <div class="ch">
-          <div class="ct">📈 Visitas por Dia</div>
+          <div class="ct">Visitas por Dia</div>
           <div style="display:flex;gap:8px;align-items:center;">
             <span id="an-live-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;"></span>
             <span id="an-live-label" style="font-size:11px;color:var(--sub);">— ao vivo</span>
@@ -895,15 +936,15 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
       <!-- Linha 2: Dispositivos + OS + Referrers -->
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px;">
         <div class="card">
-          <div class="ch"><div class="ct">📱 Dispositivos</div></div>
+          <div class="ch"><div class="ct">Dispositivos</div></div>
           <div style="padding:16px 20px;" id="an-devices"></div>
         </div>
         <div class="card">
-          <div class="ch"><div class="ct">💻 Sistema Operativo</div></div>
+          <div class="ch"><div class="ct">Sistema Operativo</div></div>
           <div style="padding:16px 20px;" id="an-os"></div>
         </div>
         <div class="card">
-          <div class="ch"><div class="ct">🔗 Origem do Tráfego</div></div>
+          <div class="ch"><div class="ct">Origem do Tráfego</div></div>
           <div style="padding:16px 20px;" id="an-refs"></div>
         </div>
       </div>
@@ -911,7 +952,7 @@ tr.row-cancelado{background:rgba(168,85,247,.04) !important;}
       <!-- Tabela por dia -->
       <div class="card">
         <div class="ch">
-          <div class="ct">📅 Visitas por Dia</div>
+          <div class="ct">Visitas por Dia</div>
           <div style="font-size:11px;color:var(--sub);" id="an-table-count"></div>
         </div>
         <div class="tw">
