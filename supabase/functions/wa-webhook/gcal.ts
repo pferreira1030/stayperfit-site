@@ -42,7 +42,7 @@ export async function createEvent(startIso: string, minutes: number, summary: st
   const end = new Date(new Date(startIso).getTime() + minutes * 60_000).toISOString();
   const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${cal()}/events`, {
     method: 'POST', headers: { Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ summary, description, start: { dateTime: startIso, timeZone: 'Europe/Lisbon' }, end: { dateTime: end, timeZone: 'Europe/Lisbon' }, reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 30 }] } }),
+    body: JSON.stringify({ summary, description, start: { dateTime: startIso, timeZone: 'Europe/Lisbon' }, end: { dateTime: end, timeZone: 'Europe/Lisbon' }, reminders: { useDefault: false, overrides: [{ method: 'email', minutes: 1440 }, { method: 'popup', minutes: 1440 }, { method: 'popup', minutes: 30 }] } }),
   });
   if (!r.ok) throw new Error('evento: ' + (await r.text()).slice(0, 300));
   return await r.json();
