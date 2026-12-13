@@ -34,7 +34,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 <style>
 #spf-mail{display:none;margin:22px 0 0;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#0c0c0c;text-align:center}
 #spf-mail .spf-mail-ico{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(255,0,0,.12);color:#ff3b3b}
@@ -103,9 +103,9 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
       <img src="logo.png" alt="" width="34" height="34"><b>StayPerfit</b>
     </a>
     <div class="nav-links">
-      <a href="#metodo">Método</a>
       <a href="#resultados">Resultados</a>
       <a href="#app">A App</a>
+      <a href="#metodo">Método</a>
       <a href="#planos">Planos</a>
       <a href="faqs.html">Perguntas</a>
     </div>
@@ -118,9 +118,9 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
     </div>
   </nav>
   <div class="nav-menu" id="navMenu">
-    <a href="#metodo" onclick="closeNavMenu()">Método <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
     <a href="#resultados" onclick="closeNavMenu()">Resultados <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
     <a href="#app" onclick="closeNavMenu()">A App <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    <a href="#metodo" onclick="closeNavMenu()">Método <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
     <a href="#planos" onclick="closeNavMenu()">Planos <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
     <a href="faqs.html">Perguntas frequentes <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
     <div class="nav-menu-cta">
@@ -223,7 +223,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
   </div>
   <div class="tour" id="appTour" style="--n:15">
     <div class="tour-pin">
-      <div class="tour-phone-box">
+      <div class="tour-phone-box reveal">
         <div class="phone tour-phone" role="img" aria-label="Demonstração da app StayPerfit: início, treino, progresso, nutrição, corrida e check-in">
           <div class="tour-screens">
 <div class="phone-screen tour-screen active" data-screen="0"><div class="phone-notch"></div>
@@ -364,7 +364,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
       <div class="card-soft step reveal reveal-d3"><div class="step-n">4</div><div class="card-title">Resultados que ficam</div><p class="card-text">Progresso consistente e mensurável, com hábitos que duram para lá do plano.</p></div>
     </div>
 
-    <div class="section-head" style="margin-top:120px">
+    <div class="section-head" style="margin-top:56px">
       <span class="tag reveal">O que inclui</span>
       <h2 class="h2 reveal">Tudo o que precisas, num só acompanhamento</h2>
     </div>
@@ -472,7 +472,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section" id="faq" style="padding-top:40px">
+<section class="section" id="faq" style="padding-top:24px">
   <div class="wrap">
     <div class="faq-grid">
       <div class="reveal">
@@ -848,9 +848,17 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
     var s = Math.min(1, Math.max(.4, (pin.clientHeight - 84 - 18 - 36) / 633));
     tour.style.setProperty('--s', s.toFixed(3));
   }
+  // barra contínua por baixo dos pontos: acompanha o dedo no scroll, sem saltos
+  var prog = document.createElement('div');
+  prog.className = 'tour-progress'; prog.setAttribute('aria-hidden', 'true');
+  prog.innerHTML = '<i></i>';
+  var dotsEl = tour.querySelector('.tour-dots');
+  if (dotsEl) dotsEl.parentNode.insertBefore(prog, dotsEl.nextSibling);
+  var progFill = prog.firstChild;
   function stepFromScroll() {
     var total = Math.max(1, tour.offsetHeight - pin.clientHeight);
     var p = Math.min(Math.max(-tour.getBoundingClientRect().top / total, 0), 0.9999);
+    progFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     return Math.floor(p * N);
   }
   var ticking = false;
@@ -869,7 +877,15 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
     });
   });
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { fit(); var k = cur; cur = -1; goStep(k < 0 ? stepFromScroll() : k); });
+  // no telemóvel a barra do browser aparece/esconde e dispara "resize": só reajusta
+  // se a largura mudar ou a altura mudar a sério, para o telemóvel não "saltar"
+  var lastW = window.innerWidth, lastH = window.innerHeight;
+  window.addEventListener('resize', function () {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w === lastW && Math.abs(h - lastH) < 140) return;
+    lastW = w; lastH = h;
+    fit(); var k = cur; cur = -1; goStep(k < 0 ? stepFromScroll() : k);
+  });
   finger.style.transform = 'translate(250px,670px)';
   fit();
   goStep(stepFromScroll());
@@ -1175,5 +1191,77 @@ const SPFQuiz = (() => {
 })();
 </script>
 
+
+<script>
+// ── Movimento do site: progresso de leitura, secção ativa no menu, contadores ──
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.createElement('div');
+  bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  var wrap = document.querySelector('.nav-links');
+  var links = wrap ? [].slice.call(wrap.querySelectorAll('a[href^="#"]')) : [];
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var ind = null, active = null;
+  if (wrap) { ind = document.createElement('span'); ind.className = 'nav-ind'; ind.setAttribute('aria-hidden', 'true'); wrap.appendChild(ind); }
+  function place() {
+    if (!ind) return;
+    if (!active) { ind.style.opacity = '0'; return; }
+    ind.style.transform = 'translateX(' + (active.offsetLeft + 14) + 'px) scaleX(' + ((active.offsetWidth - 28) / 100).toFixed(3) + ')';
+    ind.style.opacity = '1';
+  }
+  function setActive(a) {
+    if (a === active) return;
+    active = a;
+    links.forEach(function (l) {
+      l.classList.toggle('active', l === a);
+      if (l === a) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+    });
+    place();
+  }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ')';
+    var line = window.innerHeight * 0.35, cur = null;
+    secs.forEach(function (s, i) {
+      if (!s) return;
+      var r = s.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) cur = links[i];
+    });
+    setActive(cur);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', place);
+  update();
+
+  // Contadores das estatísticas: sobem uma vez quando aparecem
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var ease = function (t) { return 1 - Math.pow(2, -10 * t); };
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var node = e.target.firstChild, to = +e.target.dataset.to, t0 = null;
+      (function tick(ts) {
+        if (t0 === null) t0 = ts;
+        var t = Math.min(1, (ts - t0) / 1100);
+        node.nodeValue = Math.round(ease(t) * to);
+        if (t < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.stat-n').forEach(function (el) {
+    var node = el.firstChild;
+    if (!node || node.nodeType !== 3 || !/^\d+$/.test(node.nodeValue.trim())) return;
+    el.dataset.to = node.nodeValue.trim();
+    if (+el.dataset.to < 2) return;   // "1×" fica como está
+    node.nodeValue = '0';
+    io.observe(el);
+  });
+})();
+</script>
 </body>
 </html>
