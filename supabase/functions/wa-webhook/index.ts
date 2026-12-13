@@ -2,6 +2,7 @@
 //  - Saudação a contactos novos (ou que não escrevem há mais de 14 dias)
 //  - Mensagem de ausência fora do horário (no máximo 1 vez a cada 12 horas por contacto)
 import { busy, calendarConfigured, createEvent } from './gcal.ts';
+import { esc, layout, rows, sendEmail } from './email.ts';
 
 const SB = Deno.env.get('SUPABASE_URL')!;
 const SRK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -107,8 +108,23 @@ async function bookSlot(to: string, iso: string, name: string) {
   let b: { start: number; end: number }[] = [];
   try { b = await busy(new Date(start - 1).toISOString(), new Date(start + 30 * 60e3 + 1).toISOString()); } catch (e) { console.error('calendario', String(e)); }
   if (b.some((x) => start < x.end && start + 30 * 60e3 > x.start)) { await offerSlots(to, 'Esse horário acabou de ser ocupado. Escolhe outro:'); return; }
-  try { await createEvent(iso, 30, `Chamada StayPerfit: ${name || to}`, `Chamada gratuita de 30 minutos marcada por WhatsApp.\nContacto: +${to}\nWhatsApp: https://wa.me/${to}`); }
+  let ev: any = null;
+  try { ev = await createEvent(iso, 30, `Chamada StayPerfit: ${name || to}`, `Chamada gratuita de 30 minutos marcada por WhatsApp.\nContacto: +${to}\nWhatsApp: https://wa.me/${to}`); }
   catch (e) { console.error('evento', String(e)); await logErr('evento: ' + String(e)); await sendText(to, 'Não conseguimos confirmar o horário automaticamente. Diz-nos aqui o dia e a hora que preferes e marcamos já a seguir.'); return; }
+  // aviso por email ao treinador
+  try {
+    await sendEmail({
+      to: Deno.env.get('NOTIFY_TO') ?? 'pferreira1030@gmail.com',
+      subject: `Chamada marcada: ${name || '+' + to} (${longLabel(iso)})`,
+      html: layout({
+        preheader: `Nova chamada gratuita marcada por WhatsApp para ${longLabel(iso)}`,
+        title: 'Nova chamada marcada',
+        bodyHtml: `<p style="margin:0 0 14px">Um contacto marcou uma chamada gratuita de 30 minutos pelo WhatsApp. Já está no Google Calendar, com lembrete no dia anterior.</p>${rows([['Nome', esc(name || '—')], ['Telefone', esc('+' + to)], ['Quando', esc(longLabel(iso))], ['Duração', '30 minutos']])}`,
+        cta: { label: 'Abrir conversa no WhatsApp', url: `https://wa.me/${to}` },
+        footer: 'Aviso automático do WhatsApp StayPerfit',
+      }),
+    });
+  } catch (e) { await logErr('email chamada: ' + String(e)); }
   await sendText(to, `Marcado! A tua chamada gratuita de 30 minutos é *${longLabel(iso)}*. Ligamos-te para este número. Se precisares de alterar, escreve-nos aqui.`);
 }
 
