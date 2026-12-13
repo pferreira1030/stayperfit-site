@@ -916,7 +916,27 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
     return Math.floor(p * N);
   }
   var ticking = false;
+  // Telemóvel: quando o scroll pára dentro do tour, encaixa suavemente no centro do passo atual,
+  // para cada gesto avançar um passo de forma previsível (sem ficar a meio entre dois ecrãs).
+  var touchDev = window.matchMedia('(pointer: coarse)').matches;
+  var touching = false, snapT = null, snapping = false;
+  function snap() {
+    if (touching || snapping) return;
+    var r = tour.getBoundingClientRect(), total = Math.max(1, tour.offsetHeight - pin.clientHeight);
+    if (r.top > 0 || -r.top > total) return; // fora da zona fixa do tour
+    var p = -r.top / total, k = Math.min(N - 1, Math.floor(p * N));
+    var target = window.scrollY + r.top + ((k + .5) / N) * total;
+    if (Math.abs(target - window.scrollY) < 6) return;
+    snapping = true;
+    window.scrollTo({ top: target, behavior: 'smooth' });
+    setTimeout(function () { snapping = false; }, 450);
+  }
+  if (touchDev) {
+    window.addEventListener('touchstart', function () { touching = true; clearTimeout(snapT); }, { passive: true });
+    window.addEventListener('touchend', function () { touching = false; clearTimeout(snapT); snapT = setTimeout(snap, 160); }, { passive: true });
+  }
   function onScroll() {
+    if (touchDev && !snapping) { clearTimeout(snapT); snapT = setTimeout(snap, 160); }
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () { ticking = false; goStep(stepFromScroll()); });

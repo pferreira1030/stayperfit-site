@@ -637,7 +637,7 @@ section { position: relative; }
 @keyframes growH { from { height: 0; } }
 
 @media (max-width: 900px) {
-  .tour { height: calc(var(--n, 15) * 20vh + 100vh); height: calc(var(--n, 15) * 20svh + 100svh); }
+  .tour { height: calc(var(--n, 15) * 34vh + 100vh); height: calc(var(--n, 15) * 34svh + 100svh); }
   .tour-pin { padding-top: 80px; gap: 12px; }
 }
 
