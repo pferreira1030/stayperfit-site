@@ -114,7 +114,25 @@ async function bookSlot(to: string, iso: string, name: string) {
 
 // Quem responde ao pedido de nome e email (planos) fica registado como lead; o treinador recebe aviso por email.
 const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/;
-async function captureLead(to: string, contactName: string, text: string) {
+const PLAN_INFO: Record<string, { label: string; first: string }> = {
+  mensal: { label: 'Coaching Mensal', first: 'O primeiro débito de 35 € é feito agora e depois todos os meses, sem permanência.' },
+  trimestral: { label: 'Coaching Trimestral', first: 'O 1.º mês é grátis: o primeiro débito de 99 € só acontece daqui a um mês e depois de 3 em 3 meses.' },
+};
+// Cria a página de pagamento GoCardless (mesma função usada no site) e envia o link.
+async function sendPayLink(to: string, plan: string, name: string, email: string) {
+  const info = PLAN_INFO[plan];
+  let url = '';
+  try {
+    const r = await fetch(`${SB}/functions/v1/gocardless`, { method: 'POST', headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, 'Content-Type': 'application/json', Origin: 'https://stayperfit.pt' }, body: JSON.stringify({ plan, name, email }) });
+    url = String((await r.json().catch(() => ({})))?.url ?? '');
+    if (!url) await logErr('pagamento: ' + r.status);
+  } catch (e) { await logErr('pagamento: ' + String(e)); }
+  const first = name.split(' ')[0];
+  if (!url) { await sendText(to, `Obrigado, ${first}! Recebemos os teus dados para o *${info.label}*. Enviamos-te o link de pagamento aqui o mais depressa possível.`); return; }
+  await sendText(to, `Obrigado, ${first}! Falta só um passo para começares o *${info.label}*.\n\nAutoriza o débito direto SEPA neste link seguro (GoCardless):\n${url}\n\n${info.first}\n\nAssim que concluíres, recebes um email de confirmação e enviamos-te o acesso à app StayPerfit.`);
+}
+
+async function captureLead(to: string, contactName: string, text: string, plan: string) {
   const email = (text.match(EMAIL)?.[0] ?? '').toLowerCase().replace(/[.,;]+$/, '');
   const given = text.replace(EMAIL, '').replace(/[\n,;:]+/g, ' ').replace(/\b(nome|email|e-mail|o meu|é|sou|chamo-me|me chamo)\b/gi, ' ').replace(/\s+/g, ' ').trim();
   const name = (given.length >= 3 && given.length <= 80 ? given : contactName || email.split('@')[0]).slice(0, 80);
@@ -123,11 +141,13 @@ async function captureLead(to: string, contactName: string, text: string) {
   if (!Array.isArray(same) || same.length === 0) {
     const now = new Date();
     await rest('leads', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({
-      name, email, phone: '+' + to, source: 'WhatsApp (dados do plano)',
+      name, email, phone: '+' + to, source: plan ? `WhatsApp (${PLAN_INFO[plan].label})` : 'WhatsApp (dados do plano)',
       date: now.toLocaleDateString('pt-PT', { timeZone: 'Europe/Lisbon' }), time: now.toLocaleTimeString('pt-PT', { timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit' }),
     }) });
   }
-  await sendText(to, `Obrigado, ${name.split(' ')[0]}! Recebemos o teu nome e email. Vamos preparar o teu acesso e enviamos-te os próximos passos o mais depressa possível.`);
+  await rest(`wa_contacts?wa_id=eq.${to}`, { method: 'PATCH', body: JSON.stringify({ lead_name: name, lead_email: email }) });
+  if (plan) await sendPayLink(to, plan, name, email);
+  else await sendText(to, `Obrigado, ${name.split(' ')[0]}! Recebemos o teu nome e email. Que plano queres começar? Escreve *mensal* (35 €/mês, sem permanência) ou *trimestral* (33 €/mês, com o 1.º mês grátis).`);
 }
 
 async function onMessage(m: any, contactName: string) {
@@ -143,11 +163,16 @@ async function onMessage(m: any, contactName: string) {
   const pick = m.type === 'interactive' ? String(m.interactive?.list_reply?.id ?? m.interactive?.button_reply?.id ?? '') : '';
   let sentAway = false;
 
+  const chosen = /trimestral/.test(text) ? 'trimestral' : /\bmensal\b/.test(text) ? 'mensal' : '';
+  if (!row) await rest('wa_contacts?on_conflict=wa_id', { method: 'POST', body: JSON.stringify({ wa_id: from }) });
+  if (chosen) await rest(`wa_contacts?wa_id=eq.${from}`, { method: 'PATCH', body: JSON.stringify({ plan: chosen }) });
+  const plan = chosen || (row?.plan ?? '');
   if (pick.startsWith('day:')) await offerHours(from, pick.slice(4));
   else if (pick.startsWith('slot:')) await bookSlot(from, pick.slice(5), contactName);
-  else if (EMAIL.test(String(m.text?.body ?? ''))) await captureLead(from, contactName, String(m.text.body));
-  else if (/trimestral/.test(text)) await sendText(from, PLAN_TRIMESTRAL + (open ? '' : CLOSED_NOTE));
-  else if (/\bmensal\b/.test(text)) await sendText(from, PLAN_MENSAL + (open ? '' : CLOSED_NOTE));
+  else if (EMAIL.test(String(m.text?.body ?? ''))) await captureLead(from, contactName, String(m.text.body), plan);
+  else if (chosen && row?.lead_email) await sendPayLink(from, chosen, row.lead_name || contactName || row.lead_email, row.lead_email);
+  else if (chosen === 'trimestral') await sendText(from, PLAN_TRIMESTRAL + (open ? '' : CLOSED_NOTE));
+  else if (chosen === 'mensal') await sendText(from, PLAN_MENSAL + (open ? '' : CLOSED_NOTE));
   else if (/chamada|agendar|marcar/.test(text)) { if (!(await offerSlots(from, SLOTS_BODY))) await sendText(from, GREETING); }
   else if (/acompanhamento|como funciona/.test(text)) await sendText(from, INFO + (open ? '' : CLOSED_NOTE));
   else if (isNew && open) { if (!(await offerSlots(from, SLOTS_BODY))) await sendText(from, GREETING); }
