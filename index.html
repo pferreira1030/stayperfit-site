@@ -34,7 +34,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 <style>
 #spf-mail{display:none;margin:22px 0 0;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#0c0c0c;text-align:center}
 #spf-mail .spf-mail-ico{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(255,0,0,.12);color:#ff3b3b}
@@ -73,6 +73,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
   <symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5"/><path d="M6.5 11.5 9 8.5l4 .5 2.5 3.5 3 .5"/><path d="M11 15l2-6"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
   <symbol id="i-checkin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4" width="13" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/></symbol>
   <symbol id="i-dots" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
@@ -223,13 +224,13 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
   </div>
 <div class="tour" id="appTour" style="--n:16">
     <div class="tour-pin">
-      <ol class="tour-steps" aria-label="Passos da app"><li class="active"><button type="button" data-go="0"><span class="ts-n">01</span><span class="ts-t"><b>Início</b><small><span>O resumo do teu plano: peso, calorias, macros e a divisão da semana.</span></small></span></button></li><li><button type="button" data-go="1"><span class="ts-n">02</span><span class="ts-t"><b>Treino</b><small><span>As rotinas da semana que o coach preparou. Escolhes o dia e começas.</span></small></span></button></li><li><button type="button" data-go="2"><span class="ts-n">03</span><span class="ts-t"><b>Registo do treino</b><small><span>Registas repetições e carga de cada série. O descanso conta sozinho.</span></small></span></button></li><li><button type="button" data-go="3"><span class="ts-n">04</span><span class="ts-t"><b>Progresso</b><small><span>O teu peso e as medições em gráfico, semana a semana.</span></small></span></button></li><li><button type="button" data-go="4"><span class="ts-n">05</span><span class="ts-t"><b>Nutrição</b><small><span>Plano para dia de treino e de descanso, com macros por refeição.</span></small></span></button></li><li><button type="button" data-go="5"><span class="ts-n">06</span><span class="ts-t"><b>Corrida</b><small><span>Plano semanal de corrida e o registo de cada sessão.</span></small></span></button></li><li><button type="button" data-go="6"><span class="ts-n">07</span><span class="ts-t"><b>Check-in</b><small><span>O questionário semanal que o coach usa para ajustar o plano.</span></small></span></button></li></ol>
+      <ol class="tour-steps" aria-label="Passos da app"><li class="active"><button type="button" data-go="0"><span class="ts-n">01</span><span class="ts-t"><b>Início</b><small><span>O resumo do teu plano: peso, calorias, macros e a divisão da semana.</span></small></span></button></li><li><button type="button" data-go="1"><span class="ts-n">02</span><span class="ts-t"><b>Treino</b><small><span>As rotinas da semana que o coach preparou. Escolhes o dia e começas.</span></small></span></button></li><li><button type="button" data-go="2"><span class="ts-n">03</span><span class="ts-t"><b>Registo do treino</b><small><span>Registas repetições e carga de cada série. O descanso conta sozinho.</span></small></span></button></li><li><button type="button" data-go="3"><span class="ts-n">04</span><span class="ts-t"><b>Progresso</b><small><span>O teu peso e as medições em gráfico, semana a semana.</span></small></span></button></li><li><button type="button" data-go="4"><span class="ts-n">05</span><span class="ts-t"><b>Nutrição</b><small><span>Plano para dia de treino e de descanso, com macros por refeição.</span></small></span></button></li><li><button type="button" data-go="5"><span class="ts-n">06</span><span class="ts-t"><b>Corrida</b><small><span>Plano semanal de corrida e o registo de cada sessão.</span></small></span></button></li><li><button type="button" data-go="6"><span class="ts-n">07</span><span class="ts-t"><b>Check-in</b><small><span>O questionário semanal que o coach usa para ajustar o plano.</span></small></span></button></li><li><button type="button" data-go="7"><span class="ts-n">08</span><span class="ts-t"><b>Mensagens</b><small><span>Falas diretamente com o teu coach: dúvidas, ajustes e feedback.</span></small></span></button></li></ol>
       <div class="tour-stage">
       <div class="tour-phone-box">
         <div class="phone tour-phone" role="img" aria-label="Demonstração da app StayPerfit: início, treino, registo do treino, progresso, nutrição, corrida e check-in">
           <div class="tour-screens">
 <div class="phone-screen tour-screen active" data-screen="0"><div class="phone-notch"></div>
-<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Dashboard</div></div><div class="ps-body">
+<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Dashboard</div><span class="ps-chat js-chat"><svg><use href="#i-chat"/></svg><i class="js-chatdot">1</i></span></div><div class="ps-body">
   <div class="ps-grid2">
     <div class="ps-card"><div class="ps-label">Peso inicial</div><div class="ps-big">78</div><div class="ps-muted ps-xs">kg</div></div>
     <div class="ps-card"><div class="ps-label">Objetivo</div><div class="ps-v">Definição</div></div>
@@ -246,7 +247,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
   </div>
 </div><div class="ps-tabbar"><div class="ps-tab on"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab"><svg><use href="#i-dots"/></svg>Mais</div></div></div>
 <div class="phone-screen tour-screen" data-screen="1" aria-hidden="true"><div class="phone-notch"></div>
-<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Plano de Treino</div></div><div class="ps-body">
+<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Plano de Treino</div><span class="ps-chat js-chat"><svg><use href="#i-chat"/></svg><i class="js-chatdot">1</i></span></div><div class="ps-body">
   <div class="ps-sub">As Tuas Rotinas</div>
   <div class="ps-chips"><span class="c-w">W — Aquecimento</span><span class="c-fs">FS — Reconhecimento</span><span class="c-ts">TS — Carga Máx.</span></div>
   <span class="ps-badge">Semana 6</span>
@@ -275,7 +276,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
 </div>
 <div class="ps-restsheet js-restsheet"><div class="ps-row"><div><div class="ps-label">Tempo de descanso</div><div class="ps-rest js-rest">90</div></div><span class="ps-pill ghost js-skip">Saltar</span></div><div class="ps-bar"><i class="js-restbar" style="width:100%"></i></div></div><div class="ps-tabbar"><div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab on"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab"><svg><use href="#i-dots"/></svg>Mais</div></div></div>
 <div class="phone-screen tour-screen" data-screen="3" aria-hidden="true"><div class="phone-notch"></div>
-<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Progresso</div></div><div class="ps-body">
+<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Progresso</div><span class="ps-chat js-chat"><svg><use href="#i-chat"/></svg><i class="js-chatdot">1</i></span></div><div class="ps-body">
   <div class="ps-chips2"><span>Resumo</span><span class="on">Peso (kg)</span><span>Sono (h)</span><span>Passos</span></div>
   <div class="ps-card">
     <div style="position:relative">
@@ -300,7 +301,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
   </div>
 </div><div class="ps-tabbar"><div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab on"><svg><use href="#i-dots"/></svg>Mais</div></div></div>
 <div class="phone-screen tour-screen" data-screen="4" aria-hidden="true"><div class="phone-notch"></div>
-<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Plano Alimentar</div></div><div class="ps-body">
+<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Plano Alimentar</div><span class="ps-chat js-chat"><svg><use href="#i-chat"/></svg><i class="js-chatdot">1</i></span></div><div class="ps-body">
   <div class="ps-seg"><span class="on js-seg-t">Dia de Treino</span><span class="js-seg-d">Dia de Descanso</span></div>
   <div class="nut-wrap">
     <div class="nut-t"><div class="ps-card"><div class="ps-label">Objetivo de macros — Dia de treino</div><div class="ps-mgrid"><div><div class="ps-label">Proteína</div><b class="ps-red">160g</b></div><div><div class="ps-label">Hidratos</div><b>210g</b></div><div><div class="ps-label">Gordura</div><b class="c-or">60g</b></div><div><div class="ps-label">Calorias</div><b class="c-bl">2400 kcal</b></div></div></div><div class="ps-card"><div class="ps-row" style="margin-bottom:5px"><div class="ps-mt">Pequeno-almoço</div><div class="ps-muted ps-xs">31P · 64H · 4G · 416 kcal</div></div><div class="ps-mr th"><span>Alimento</span><span>Quant.</span><span>Prot.</span><span>Hidr.</span></div><div class="ps-mr"><span>Aveia</span><span>60g</span><span><i class="p">8g</i></span><span><i>36g</i></span></div><div class="ps-mr"><span>Claras de ovo</span><span>200g</span><span><i class="p">22g</i></span><span><i>1g</i></span></div><div class="ps-mr"><span>Banana</span><span>120g</span><span><i class="p">1g</i></span><span><i>27g</i></span></div></div></div>
@@ -308,7 +309,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
   </div>
 </div><div class="ps-tabbar"><div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab on"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab"><svg><use href="#i-dots"/></svg>Mais</div></div></div>
 <div class="phone-screen tour-screen" data-screen="5" aria-hidden="true"><div class="phone-notch"></div>
-<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Plano de Corrida</div></div><div class="ps-body">
+<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Plano de Corrida</div><span class="ps-chat js-chat"><svg><use href="#i-chat"/></svg><i class="js-chatdot">1</i></span></div><div class="ps-body">
   <div class="ps-card" style="background:linear-gradient(135deg,rgba(255,0,0,.2),#151518);border-color:rgba(255,0,0,.3)"><div class="ps-label ps-red">Objetivo</div><div style="font-size:12.5px;font-weight:700">10 km abaixo de 50 min</div></div>
   <div class="ps-days"><span class="done">SEG<i></i></span><span>TER<i></i></span><span class="has today">QUA<i></i></span><span>QUI<i></i></span><span class="has">SEX<i></i></span><span>SÁB<i></i></span><span class="has">DOM<i></i></span></div>
   <div class="ps-card">
@@ -321,18 +322,28 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
   <div class="ps-card ps-run" style="--rt:#30d158"><div style="font-size:12px;font-weight:700">Rodagem leve</div><div style="font-size:9px;font-weight:600">6 km · 5:45 /km</div></div>
 </div><div class="ps-tabbar"><div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab on"><svg><use href="#i-dots"/></svg>Mais</div></div></div>
 <div class="phone-screen tour-screen" data-screen="6" aria-hidden="true"><div class="phone-notch"></div>
-<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Questionário</div></div><div class="ps-body">
+<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-top"><div class="ps-h">Questionário</div><span class="ps-chat js-chat"><svg><use href="#i-chat"/></svg><i class="js-chatdot">1</i></span></div><div class="ps-body">
   <div class="ps-seg"><span class="on">Novo Check-in</span><span>Histórico</span></div>
   <div class="ps-sub">Check-in Semanal</div>
   <div class="ps-card ps-qs"><div class="ps-q"><div class="ps-qt">Como foi a tua fome esta semana?</div><div class="ps-nums js-q1"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div><div class="ps-q"><div class="ps-qt">Como foram os teus níveis de energia?</div><div class="ps-nums"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i class="on">8</i><i>9</i><i>10</i></div></div><div class="ps-q"><div class="ps-qt">Como foi a tua alimentação?</div><div class="ps-nums"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i class="on">9</i><i>10</i></div></div><div class="ps-q"><div class="ps-qt">Como foram os teus treinos?</div><div class="ps-nums"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i class="on">8</i><i>9</i><i>10</i></div></div><div class="ps-q"><div class="ps-qt">Como foi o teu sono?</div><div class="ps-nums"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i class="on">7</i><i>8</i><i>9</i><i>10</i></div></div></div>
   <div class="ps-pill red js-submit" style="height:28px;font-size:10.5px;margin:2px 0 6px;flex-shrink:0">Submeter check-in</div>
 </div><div class="ps-tabbar"><div class="ps-tab"><svg><use href="#i-home"/></svg>Início</div><div class="ps-tab"><svg><use href="#i-dumbbell"/></svg>Treino</div><div class="ps-tab"><svg><use href="#i-food"/></svg>Nutrição</div><div class="ps-tab on"><svg><use href="#i-checkin"/></svg>Check-in</div><div class="ps-tab"><svg><use href="#i-dots"/></svg>Mais</div></div></div>
+<div class="phone-screen tour-screen" data-screen="7" aria-hidden="true"><div class="phone-notch"></div>
+<div class="ps-status"><span>9:41</span><span>●●●</span></div><div class="ps-chathead"><span class="ps-av">PT</span><div class="ps-cht"><div class="ps-chn">O teu PT</div><div class="ps-muted ps-xs">Responde assim que possível</div></div><span class="ps-x">✕</span></div>
+<div class="ps-chatbody js-chatbody">
+  <span class="ps-day">ONTEM</span>
+  <div class="ps-msg me">Hoje o supino custou, fiquei nas 8 reps.<span class="ps-meta">21:14</span></div>
+  <div class="ps-msg them">Normal depois de uma semana de carga. Mantém os 60 kg e foca-te na técnica.<span class="ps-meta">21:30</span></div>
+  <span class="ps-day">HOJE</span>
+  <div class="ps-msg them">Vi o teu check-in. Energia e sono a subir, bom sinal. Na próxima semana subimos para 62,5 kg.<span class="ps-meta">09:38</span></div>
+</div>
+<div class="ps-chatform"><span class="ps-chatin js-chatin">Combinado, obrigado!</span><span class="ps-send js-send"><svg><use href="#i-arrow"/></svg></span></div></div>
             <div class="ps-sheet"><div class="ps-sheet-panel"><div class="ps-sheet-handle"></div><div class="ps-sheet-head"><div><div class="ps-sheet-name">João Silva</div><div class="ps-muted ps-xs">joao@exemplo.pt</div></div><span class="ps-x">✕</span></div><div class="ps-sheet-grid"><div class="ps-sheet-item" data-item="diario"><svg><use href="#i-calendar"/></svg>Diário</div><div class="ps-sheet-item" data-item="progresso"><svg><use href="#i-chart"/></svg>Progresso</div><div class="ps-sheet-item" data-item="corrida"><svg><use href="#i-run"/></svg>Corrida</div><div class="ps-sheet-item" data-item="receitas"><svg><use href="#i-file"/></svg>Receitas</div><div class="ps-sheet-item" data-item="compras"><svg><use href="#i-clipboard"/></svg>Compras</div><div class="ps-sheet-item" data-item="perfil"><svg><use href="#i-target"/></svg>Perfil</div></div><div class="ps-logout">Terminar sessão</div></div></div>
             <div class="tour-finger" aria-hidden="true"><i></i></div>
           </div>
         </div>
       </div>
-      <div class="tour-dots"><button type="button" class="tour-dot active" data-go="0" aria-label="Ver ecrã: Início"></button><button type="button" class="tour-dot" data-go="1" aria-label="Ver ecrã: Treino"></button><button type="button" class="tour-dot" data-go="2" aria-label="Ver ecrã: Registo do treino"></button><button type="button" class="tour-dot" data-go="3" aria-label="Ver ecrã: Progresso"></button><button type="button" class="tour-dot" data-go="4" aria-label="Ver ecrã: Nutrição"></button><button type="button" class="tour-dot" data-go="5" aria-label="Ver ecrã: Corrida"></button><button type="button" class="tour-dot" data-go="6" aria-label="Ver ecrã: Check-in"></button></div>
+      <div class="tour-dots"><button type="button" class="tour-dot active" data-go="0" aria-label="Ver ecrã: Início"></button><button type="button" class="tour-dot" data-go="1" aria-label="Ver ecrã: Treino"></button><button type="button" class="tour-dot" data-go="2" aria-label="Ver ecrã: Registo do treino"></button><button type="button" class="tour-dot" data-go="3" aria-label="Ver ecrã: Progresso"></button><button type="button" class="tour-dot" data-go="4" aria-label="Ver ecrã: Nutrição"></button><button type="button" class="tour-dot" data-go="5" aria-label="Ver ecrã: Corrida"></button><button type="button" class="tour-dot" data-go="6" aria-label="Ver ecrã: Check-in"></button><button type="button" class="tour-dot" data-go="7" aria-label="Ver ecrã: Mensagens"></button></div>
       </div>
     </div>
   </div>
@@ -709,10 +720,12 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
     { sel: '.js-reg', fx: 'reg' },                   // regista a corrida
     { tab: 3, go: 6 },                               // → Check-in
     { sel: '.js-q1 i:nth-child(7)', fx: 'q1' },      // responde
-    { sel: '.js-submit', fx: 'submit' }              // submete
+    { sel: '.js-submit', fx: 'submit' },             // submete → o coach responde
+    { sel: '.js-chat', go: 7 },                      // abre as mensagens
+    { sel: '.js-send', fx: 'send' }                  // responde ao coach
   ];
   // separador da barra de cada ecrã: decide o sentido da transição
-  var TAB_OF = [0, 1, 1, 4, 2, 4, 3];
+  var TAB_OF = [0, 1, 1, 4, 2, 4, 3, 5];
   var N = STEPS.length;
   tour.style.setProperty('--n', N);
 
@@ -749,7 +762,12 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
       q(i, '.js-result').style.display = 'block'; q(i, '.js-km').textContent = '16'; q(i, '.js-ses').textContent = '2'; q(i, '.js-cbar').style.width = '57%';
     },
     q1: function (i) { q(i, '.js-q1').children[6].classList.add('on'); },
-    submit: function (i) { var b = q(i, '.js-submit'); b.classList.remove('red'); b.classList.add('green'); b.textContent = 'Check-in enviado'; }
+    submit: function (i) { var b = q(i, '.js-submit'); b.classList.remove('red'); b.classList.add('green'); b.textContent = 'Check-in enviado'; q(i, '.js-chatdot').classList.add('on'); },
+    send: function (i) {
+      var inp = q(i, '.js-chatin'), m = document.createElement('div');
+      m.className = 'ps-msg me new'; m.innerHTML = inp.textContent + '<span class="ps-meta">09:41 ✓</span>';
+      q(i, '.js-chatbody').appendChild(m); inp.textContent = 'Escreve uma mensagem...'; inp.classList.add('ph');
+    }
   };
 
   // ── Estado do ecrã para um passo k (determinístico, funciona nos dois sentidos) ──
