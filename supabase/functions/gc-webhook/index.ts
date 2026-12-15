@@ -1,7 +1,7 @@
 // Recebe os eventos do GoCardless: cria a subscrição quando o débito direto é autorizado
 // e atualiza o estado de pagamento do cliente na app.
 import { esc, layout, rows, sendEmail } from './email.ts';
-import { GC, gcHeaders, PLANS } from './plans.ts';
+import { GC, gcHeaders, getPlan } from './plans.ts';
 
 const SB = Deno.env.get('SUPABASE_URL')!;
 const SRK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -39,7 +39,7 @@ async function onEvent(ev: any) {
   if (ev.resource_type === 'billing_requests' && ev.action === 'fulfilled') {
     const br = (await get(`billing_requests/${ev.links.billing_request}`))?.billing_requests;
     const mandate = br?.links?.mandate_request_mandate;
-    const planKey = br?.metadata?.plan; const plan = PLANS[planKey];
+    const planKey = br?.metadata?.plan; const plan = await getPlan(String(planKey ?? ''));
     if (!mandate || !plan) return;
     const start = plan.delayMonths ? iso(addMonths(new Date(), plan.delayMonths)) : undefined;
     const sub = await fetch(`${GC}/subscriptions`, {
@@ -68,17 +68,56 @@ async function onEvent(ev: any) {
   }
   // 2) Pagamentos
   if (ev.resource_type === 'payments') {
-    const ok = ['confirmed', 'paid_out'].includes(ev.action);
-    const bad = ['failed', 'charged_back', 'late_failure_settled'].includes(ev.action);
-    if (!ok && !bad) return;
+    const ok = ev.action === 'confirmed' || ev.action === 'paid_out';
+    const failed = ev.action === 'failed';
+    const lost = ['charged_back', 'late_failure_settled'].includes(ev.action);
+    if (!ok && !failed && !lost) return;
     const p = (await get(`payments/${ev.links.payment}`))?.payments;
     if (!p?.links?.mandate) return;
-    const { email } = await customerOfMandate(p.links.mandate);
+    const { email, name } = await customerOfMandate(p.links.mandate);
     if (!email) return;
-    if (bad) { await setClient(email, 'em_falta'); await sendEmail({ to: COACH, subject: `Pagamento falhado: ${email}`, html: layout({ preheader: 'Pagamento falhado', title: 'Pagamento falhado', bodyHtml: `<p style="margin:0">O débito de <b style="color:#fff">${esc(email)}</b> falhou. O acesso à app foi bloqueado até regularizar.</p>`, footer: 'Aviso automático do site StayPerfit' }) }); return; }
+    const valor = `${(p.amount / 100).toFixed(2).replace('.', ',')} €`;
+    const first = esc((name || '').split(' ')[0] || '');
+    if (failed) {
+      // Gestão automática: 1.ª falha -> nova tentativa automática sem bloquear; 2.ª falha -> bloqueia o acesso
+      const already = await fetch(`${SB}/rest/v1/gc_retries?select=payment_id&payment_id=eq.${p.id}`, { headers: { apikey: SRK, Authorization: `Bearer ${SRK}` } }).then((r) => r.json()).catch(() => []);
+      if (!(Array.isArray(already) && already.length)) {
+        const rt = await fetch(`${GC}/payments/${p.id}/actions/retry`, { method: 'POST', headers: gcHeaders({ 'Idempotency-Key': `retry-${p.id}` }), body: JSON.stringify({ data: {} }) }).then((r) => r.json()).catch(() => null);
+        if (rt?.payments?.id) {
+          await fetch(`${SB}/rest/v1/gc_retries`, { method: 'POST', headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, 'Content-Type': 'application/json', Prefer: 'resolution=ignore-duplicates' }, body: JSON.stringify({ payment_id: p.id }) });
+          await sendEmail({ to: email, subject: 'O teu pagamento não foi concluído', html: layout({ preheader: 'Vamos tentar novamente', title: `Olá${first ? ', ' + first : ''}`,
+            bodyHtml: `<p style="margin:0 0 12px">O débito de <b style="color:#fff">${valor}</b> da tua mensalidade StayPerfit não foi concluído pelo banco.</p><p style="margin:0">Vamos tentar novamente nos próximos dias úteis. Confirma que a conta tem saldo; não precisas de fazer mais nada.</p>` }) });
+          await sendEmail({ to: COACH, subject: `Pagamento falhado (nova tentativa automática): ${name || email}`, html: layout({ preheader: 'Nova tentativa agendada', title: 'Pagamento falhado', bodyHtml: `<p style="margin:0">O débito de ${valor} de <b style="color:#fff">${esc(name || email)}</b> falhou. Foi agendada uma nova tentativa automática e o acesso à app mantém-se até lá.</p>`, footer: 'Gestão automática StayPerfit' }) });
+          return;
+        }
+      }
+    }
+    if (failed || lost) {
+      await setClient(email, 'em_falta');
+      await sendEmail({ to: email, subject: 'Pagamento em falta na StayPerfit', html: layout({ preheader: 'Regulariza para voltares a ter acesso', title: `Olá${first ? ', ' + first : ''}`,
+        bodyHtml: `<p style="margin:0 0 12px">Não conseguimos cobrar <b style="color:#fff">${valor}</b> da tua mensalidade. O acesso à app fica suspenso até regularizares.</p><p style="margin:0">Podes renovar na própria app, no ecrã de entrada, ou responder a este email.</p>`, cta: { label: 'Abrir a app', url: 'https://app.stayperfit.pt' } }) });
+      await sendEmail({ to: COACH, subject: `Pagamento falhado: ${name || email}`, html: layout({ preheader: 'Pagamento falhado', title: 'Pagamento falhado', bodyHtml: `<p style="margin:0">O débito de ${valor} de <b style="color:#fff">${esc(name || email)}</b> ${lost ? 'foi devolvido pelo banco' : 'falhou outra vez'}. O acesso à app foi bloqueado até regularizar.</p>`, footer: 'Gestão automática StayPerfit' }) });
+      return;
+    }
     let days = 33;
-    if (p.links.subscription) { const s = (await get(`subscriptions/${p.links.subscription}`))?.subscriptions; days = PLANS[s?.metadata?.plan]?.days ?? 33; }
+    if (p.links.subscription) { const sub = (await get(`subscriptions/${p.links.subscription}`))?.subscriptions; days = (await getPlan(String(sub?.metadata?.plan ?? '')))?.days ?? 33; }
     await setClient(email, 'ativo', iso(new Date(new Date(p.charge_date).getTime() + days * 864e5)));
+    if (ev.action === 'confirmed') {
+      await sendEmail({ to: email, subject: `Pagamento recebido: ${valor}`, html: layout({ preheader: 'Recibo do teu pagamento', title: 'Pagamento recebido',
+        bodyHtml: rows([['Valor', valor], ['Data', esc(p.charge_date)], ['Descrição', esc(p.description || 'Mensalidade StayPerfit')], ['Referência', esc(p.id)]]) + '<p style="margin:14px 0 0">Obrigado. O teu acompanhamento continua ativo.</p>' }) });
+    }
+    return;
+  }
+  // 3) Assinatura ou mandato terminados: avisa o PT (o acesso termina sozinho na data de renovação)
+  const subEnd = ev.resource_type === 'subscriptions' && ['cancelled', 'finished'].includes(ev.action);
+  const mandEnd = ev.resource_type === 'mandates' && ['cancelled', 'expired', 'failed'].includes(ev.action);
+  if (subEnd || mandEnd) {
+    let mandate = ev.links?.mandate;
+    if (subEnd) mandate = (await get(`subscriptions/${ev.links.subscription}`))?.subscriptions?.links?.mandate;
+    const { email, name } = mandate ? await customerOfMandate(mandate) : { email: '', name: '' };
+    await sendEmail({ to: COACH, subject: `${subEnd ? 'Assinatura terminada' : 'Débito direto cancelado'}: ${name || email || ev.links?.subscription || mandate}`,
+      html: layout({ preheader: 'Aviso automático', title: subEnd ? 'Assinatura terminada' : 'Débito direto cancelado',
+        bodyHtml: `<p style="margin:0">${esc(name || email || 'Um cliente')} ${subEnd ? 'deixou de ter assinatura ativa' : 'cancelou a autorização de débito direto'}. O acesso à app termina sozinho na data de renovação, se não houver novo pagamento.</p>`, footer: 'Gestão automática StayPerfit' }) });
   }
 }
 

@@ -1,7 +1,7 @@
 // Cria a página de pagamento GoCardless (débito direto SEPA) para o site e para a app.
 //  { plan: 'mensal'|'trimestral', name, email }            -> novo cliente (site)
 //  { plan, email, renew: true }                            -> renovação de um cliente existente (app)
-import { GC, gcHeaders, PLANS } from './plans.ts';
+import { GC, gcHeaders, getPlan } from './plans.ts';
 
 const SB = Deno.env.get('SUPABASE_URL')!;
 const SRK = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
   if (!Deno.env.get('GOCARDLESS_TOKEN')) return json(req, { error: 'Pagamentos ainda não configurados.' }, 503);
 
   const b = await req.json().catch(() => null);
-  const plan = PLANS[String(b?.plan ?? '')];
+  const plan = await getPlan(String(b?.plan ?? ''));
   const email = String(b?.email ?? '').trim().toLowerCase();
   let name = String(b?.name ?? '').trim().slice(0, 80);
   if (!plan || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 120) return json(req, { error: 'Dados inválidos.' }, 400);
