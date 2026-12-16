@@ -1,6 +1,7 @@
--- Contador Pro: subscrição mensal (GoCardless), 7,99 € por mês. O preço fica em Negócio > Produtos (chave contador-pro).
+-- Contador Pro: subscrição mensal (7,99 €) ou anual (59,99 €) por GoCardless. O preço fica em Negócio > Produtos (chave contador-pro).
 insert into public.gc_products (key, name, amount, interval_months, days, sort) values
-  ('contador-pro', 'Contador Pro StayPerfit', 799, 1, 33, 10)
+  ('contador-pro', 'Contador Pro StayPerfit', 799, 1, 33, 10),
+  ('contador-pro-anual', 'Contador Pro Anual StayPerfit', 5999, 12, 370, 11)
 on conflict (key) do nothing;
 
 -- Liga/desliga o Pro de um aluno (chamado pelo gc-webhook). p_ate = até quando está pago.

@@ -28,7 +28,7 @@ async function setClient(email: string, status: 'ativo' | 'em_falta', renov?: st
   return Number(n) || 0;
 }
 
-const PRO = 'contador-pro';
+const isPro = (k: unknown) => /^contador-pro(-|$)/.test(String(k ?? ''));
 async function setPro(email: string, on: boolean, ate?: string) {
   const r = await fetch(`${SB}/rest/v1/rpc/set_contador_pro`, {
     method: 'POST', headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, 'Content-Type': 'application/json' },
@@ -59,13 +59,14 @@ async function onEvent(ev: any) {
     if (!sub?.subscriptions?.id) { console.error('subscription', JSON.stringify(sub)); return; }
     const { email, name } = await customerOfMandate(mandate);
     const to = email || br.metadata.email;
-    if (planKey === PRO) {
+    if (isPro(planKey)) {
+      const periodo = plan.interval === 12 ? 'por ano' : 'por mês';
       const ok = (await setPro(to, true, iso(new Date(Date.now() + plan.days * 864e5)))) > 0;
       await sendEmail({ to, subject: 'Contador Pro ativo', html: layout({ preheader: 'Código de barras e fotografia com IA desbloqueados.', title: `Contador Pro ativo${name ? ', ' + esc(name.split(' ')[0]) : ''}`,
-        bodyHtml: `<p style="margin:0 0 12px">O teu débito direto está autorizado. O leitor de código de barras e a análise de refeições por fotografia já estão disponíveis no contador de calorias da app.</p><p style="margin:0">Mensalidade: <b style="color:#fff">${(plan.amount / 100).toFixed(2).replace('.', ',')} €</b>. Podes cancelar quando quiseres, basta responder a este email.</p>`,
+        bodyHtml: `<p style="margin:0 0 12px">O teu débito direto está autorizado. O leitor de código de barras e a análise de refeições por fotografia já estão disponíveis no contador de calorias da app.</p><p style="margin:0">Valor: <b style="color:#fff">${(plan.amount / 100).toFixed(2).replace('.', ',')} € ${periodo}</b>. Podes cancelar quando quiseres, basta responder a este email.</p>`,
         cta: { label: 'Abrir a app', url: 'https://app.stayperfit.pt' } }) });
       await sendEmail({ to: COACH, replyTo: to, subject: `Contador Pro: ${name || to}`, html: layout({ preheader: 'Nova subscrição do Contador Pro', title: 'Nova subscrição do Contador Pro',
-        bodyHtml: rows([['Nome', esc(name)], ['Email', esc(to)], ['Valor', `${(plan.amount / 100).toFixed(2).replace('.', ',')} € por mês`], ['Na app', ok ? 'Pro ativado' : 'conta não encontrada']]), footer: 'Gestão automática StayPerfit' }) });
+        bodyHtml: rows([['Nome', esc(name)], ['Email', esc(to)], ['Valor', `${(plan.amount / 100).toFixed(2).replace('.', ',')} € ${periodo}`], ['Na app', ok ? 'Pro ativado' : 'conta não encontrada']]), footer: 'Gestão automática StayPerfit' }) });
       return;
     }
     const isClient = (await setClient(to, 'ativo', iso(new Date(Date.now() + plan.days * 864e5)))) > 0;
@@ -98,10 +99,10 @@ async function onEvent(ev: any) {
     const first = esc((name || '').split(' ')[0] || '');
     const subR = p.links.subscription ? (await get(`subscriptions/${p.links.subscription}`))?.subscriptions : null;
     const subPlan = String(subR?.metadata?.plan ?? '');
-    if (subPlan === PRO) {
+    if (isPro(subPlan)) {
       // Contador Pro: só liga/desliga a funcionalidade; não mexe no estado da mensalidade do coaching
       if (ok) {
-        const days = (await getPlan(PRO))?.days ?? 33;
+        const days = (await getPlan(subPlan))?.days ?? 33;
         await setPro(email, true, iso(new Date(new Date(p.charge_date).getTime() + days * 864e5)));
         if (ev.action === 'confirmed') await sendEmail({ to: email, subject: `Pagamento recebido: ${valor}`, html: layout({ preheader: 'Recibo do Contador Pro', title: 'Pagamento recebido',
           bodyHtml: rows([['Valor', valor], ['Data', esc(p.charge_date)], ['Descrição', 'Contador Pro StayPerfit'], ['Referência', esc(p.id)]]) + '<p style="margin:14px 0 0">Obrigado. O teu Contador Pro continua ativo.</p>' }) });
@@ -146,12 +147,12 @@ async function onEvent(ev: any) {
   const subEnd = ev.resource_type === 'subscriptions' && ['cancelled', 'finished'].includes(ev.action);
   const mandEnd = ev.resource_type === 'mandates' && ['cancelled', 'expired', 'failed'].includes(ev.action);
   if (subEnd || mandEnd) {
-    let mandate = ev.links?.mandate; let isPro = false;
-    if (subEnd) { const sb2 = (await get(`subscriptions/${ev.links.subscription}`))?.subscriptions; mandate = sb2?.links?.mandate; isPro = sb2?.metadata?.plan === PRO; }
+    let mandate = ev.links?.mandate; let pro = false;
+    if (subEnd) { const sb2 = (await get(`subscriptions/${ev.links.subscription}`))?.subscriptions; mandate = sb2?.links?.mandate; pro = isPro(sb2?.metadata?.plan); }
     const { email, name } = mandate ? await customerOfMandate(mandate) : { email: '', name: '' };
     await sendEmail({ to: COACH, subject: `${subEnd ? 'Assinatura terminada' : 'Débito direto cancelado'}: ${name || email || ev.links?.subscription || mandate}`,
       html: layout({ preheader: 'Aviso automático', title: subEnd ? 'Assinatura terminada' : 'Débito direto cancelado',
-        bodyHtml: `<p style="margin:0">${esc(name || email || 'Um cliente')} ${subEnd ? (isPro ? 'cancelou o Contador Pro' : 'deixou de ter assinatura ativa') : 'cancelou a autorização de débito direto'}. ${isPro ? 'O Contador Pro desliga-se sozinho no fim do período pago.' : 'O acesso à app termina sozinho na data de renovação, se não houver novo pagamento.'}</p>`, footer: 'Gestão automática StayPerfit' }) });
+        bodyHtml: `<p style="margin:0">${esc(name || email || 'Um cliente')} ${subEnd ? (pro ? 'cancelou o Contador Pro' : 'deixou de ter assinatura ativa') : 'cancelou a autorização de débito direto'}. ${pro ? 'O Contador Pro desliga-se sozinho no fim do período pago.' : 'O acesso à app termina sozinho na data de renovação, se não houver novo pagamento.'}</p>`, footer: 'Gestão automática StayPerfit' }) });
   }
 }
 
