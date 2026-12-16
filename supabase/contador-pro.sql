@@ -44,10 +44,12 @@ select cron.schedule('expire-contador-pro', '15 0 * * *', 'select public.expire_
 -- Custo real de cada análise (euros, contado por cima) e plano de cada aluno, para a função food-ai
 -- limitar o gasto de IA ao que deixa sempre pelo menos 3 € de lucro por aluno e por mês.
 alter table public.food_ai_usage add column if not exists cost numeric not null default 0;
+-- ok = análises bem-sucedidas (contam para o limite mensal de fotografias de cada plano)
+alter table public.food_ai_usage add column if not exists ok integer not null default 0;
 create or replace function public.food_ai_cost(uid uuid, c numeric)
 returns void language sql set search_path = '' as $$
-  insert into public.food_ai_usage (user_id, day, n, cost) values (uid, (now() at time zone 'Europe/Lisbon')::date, 0, c)
-  on conflict (user_id, day) do update set cost = public.food_ai_usage.cost + excluded.cost
+  insert into public.food_ai_usage (user_id, day, n, cost, ok) values (uid, (now() at time zone 'Europe/Lisbon')::date, 0, c, 1)
+  on conflict (user_id, day) do update set cost = public.food_ai_usage.cost + excluded.cost, ok = public.food_ai_usage.ok + 1
 $$;
 revoke all on function public.food_ai_cost(uuid, numeric) from public, anon, authenticated;
 
