@@ -17,7 +17,22 @@ const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE
 });
 
 const LIMITE_DIA = 10;                 // análises por aluno por dia
-const LIMITE_MES = 100;                // análises por aluno por mês (o custo da IA fica sempre abaixo da mensalidade)
+// Lucro mínimo garantido: o gasto de IA de cada aluno, por mês, nunca passa do que deixa LUCRO_MIN de lucro
+// depois de IVA e da comissão do GoCardless. Custos contados por cima (dólar = euro, preço do modelo mais caro).
+const LUCRO_MIN = 3.0;                 // € por aluno e por mês
+const IVA = 0.23;
+const gcFee = (v: number) => Math.min(4, v * 0.01 + 0.25);   // GoCardless (1% + 0,20 €, com folga)
+const PRECO_IN = 5 / 1e6, PRECO_OUT = 25 / 1e6;             // € por token (por cima)
+const MAX_OUT = 3000;
+const RESERVA = 3000 * PRECO_IN + MAX_OUT * PRECO_OUT;        // pior custo possível de uma análise
+const MEDIA = 0.04;                                          // custo típico, só para mostrar "restantes"
+async function orcamentoMes(plano: string) {
+  const key = /^contador-pro(-[a-z0-9]+)?$/.test(plano) ? plano : 'contador-pro';
+  const { data: p } = await admin.from('gc_products').select('amount,interval_months').eq('key', key).maybeSingle();
+  if (!p) return 0;
+  const total = Number(p.amount) / 100;
+  return Math.max(0, (total / (1 + IVA) - gcFee(total)) / (Number(p.interval_months) || 1) - LUCRO_MIN);
+}
 const MAX_B64 = 6_000_000;             // ~4,5 MB de imagem
 const TIPOS = ['image/jpeg', 'image/png', 'image/webp'] as const;
 type Tipo = (typeof TIPOS)[number];
@@ -70,11 +85,13 @@ Deno.serve(async (req: Request) => {
   const isAdmin = (who.user.app_metadata as Record<string, unknown> | undefined)?.role === 'admin';
 
   // 2) Funcionalidade paga: o aluno tem de ter o Contador Pro ativo
+  let plano = 'contador-pro';
   if (!isAdmin) {
     const { data: row, error } = await admin.from('client_data').select('data').eq('client_id', uid).maybeSingle();
     if (error) return json({ error: 'Não foi possível verificar o acesso.' }, 500);
     const perms = (row?.data as Record<string, any> | null)?.permissions || {};
-    if (perms.contadorPro !== true) return json({ error: 'Funcionalidade paga: pede ao teu treinador para ativar o Contador Pro.', code: 'pro_required' }, 402);
+    if (perms.contadorPro !== true) return json({ error: 'Funcionalidade paga: ativa o Contador Pro para usar a fotografia com IA.', code: 'pro_required' }, 402);
+    plano = String((row?.data as Record<string, any> | null)?.contadorProPlano || 'contador-pro');
   }
 
   const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
@@ -92,12 +109,14 @@ Deno.serve(async (req: Request) => {
   const { data: n, error: bumpErr } = await admin.rpc('food_ai_bump', { uid });
   if (bumpErr) return json({ error: 'Não foi possível registar a utilização.' }, 500);
   if (!isAdmin && Number(n) > LIMITE_DIA) return json({ error: `Atingiste o limite de ${LIMITE_DIA} análises por dia. Volta a tentar amanhã.`, code: 'limit' }, 429);
-  let mes = 0;
+  // Orçamento de IA do mês (garante o lucro mínimo)
+  let gasto = 0, orc = Infinity;
   if (!isAdmin) {
     const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' });
-    const { data: us } = await admin.from('food_ai_usage').select('n').eq('user_id', uid).gte('day', hoje.slice(0, 8) + '01');
-    mes = (us || []).reduce((s: number, r: { n: number }) => s + Number(r.n || 0), 0);
-    if (mes > LIMITE_MES) return json({ error: `Atingiste o limite de ${LIMITE_MES} análises este mês. O contador continua disponível com pesquisa e código de barras.`, code: 'limit' }, 429);
+    const { data: us } = await admin.from('food_ai_usage').select('cost').eq('user_id', uid).gte('day', hoje.slice(0, 8) + '01');
+    gasto = (us || []).reduce((t: number, r: { cost: number }) => t + Number(r.cost || 0), 0);
+    orc = await orcamentoMes(plano);
+    if (gasto + RESERVA > orc) return json({ error: 'Já usaste as fotografias com IA incluídas este mês. O código de barras e a pesquisa continuam ilimitados.', code: 'limit' }, 429);
   }
 
   // 5) Claude
@@ -105,7 +124,7 @@ Deno.serve(async (req: Request) => {
   try {
     const response = await client.beta.messages.create({
       model: 'claude-opus-5-5',
-      max_tokens: 8000,
+      max_tokens: MAX_OUT,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
@@ -118,6 +137,10 @@ Deno.serve(async (req: Request) => {
         ],
       }],
     });
+    const u = response.usage as unknown as Record<string, number>;
+    const custo = ((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0)) * PRECO_IN + (u.output_tokens || 0) * PRECO_OUT;
+    await admin.rpc('food_ai_cost', { uid, c: Math.round(custo * 10000) / 10000 });
+    gasto += custo;
     if (response.stop_reason === 'refusal') return json({ error: 'Não foi possível analisar esta imagem. Experimenta outra fotografia.' }, 422);
     if (response.stop_reason === 'max_tokens') return json({ error: 'A análise ficou incompleta. Tenta outra vez.' }, 502);
     const text = response.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
@@ -131,10 +154,11 @@ Deno.serve(async (req: Request) => {
       proteina: r1(i.proteina), hidratos: r1(i.hidratos), gordura: r1(i.gordura),
       confianca: ['alta', 'media', 'baixa'].includes(String(i.confianca)) ? i.confianca : 'media',
     }));
-    return json({ itens, nota: String(out.nota || '').slice(0, 300), restantes: isAdmin ? null : Math.max(0, Math.min(LIMITE_DIA - Number(n), LIMITE_MES - mes)) });
+    return json({ itens, nota: String(out.nota || '').slice(0, 300), restantes: isAdmin ? null : Math.max(0, Math.min(LIMITE_DIA - Number(n), Math.floor((orc - gasto - RESERVA) / MEDIA) + 1)) });
   } catch (e) {
     if (e instanceof Anthropic.AuthenticationError) return json({ error: 'A chave da IA não é válida.', code: 'not_configured' }, 503);
     if (e instanceof Anthropic.RateLimitError) return json({ error: 'Muitos pedidos neste momento. Tenta daqui a um minuto.' }, 429);
+    if (e instanceof Anthropic.BadRequestError && /credit balance/i.test(String((e as Error).message))) return json({ error: 'A análise com IA está temporariamente indisponível. Tenta mais tarde.', code: 'not_configured' }, 503);
     if (e instanceof Anthropic.BadRequestError) return json({ error: 'Imagem não suportada. Experimenta outra fotografia.' }, 400);
     if (e instanceof Anthropic.APIError) return json({ error: 'O serviço de IA está indisponível. Tenta mais tarde.' }, 502);
     return json({ error: 'Erro inesperado. Tenta outra vez.' }, 500);
