@@ -16,7 +16,8 @@ const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-const LIMITE_DIA = 25;                 // análises por aluno por dia
+const LIMITE_DIA = 10;                 // análises por aluno por dia
+const LIMITE_MES = 100;                // análises por aluno por mês (o custo da IA fica sempre abaixo da mensalidade)
 const MAX_B64 = 6_000_000;             // ~4,5 MB de imagem
 const TIPOS = ['image/jpeg', 'image/png', 'image/webp'] as const;
 type Tipo = (typeof TIPOS)[number];
@@ -91,6 +92,13 @@ Deno.serve(async (req: Request) => {
   const { data: n, error: bumpErr } = await admin.rpc('food_ai_bump', { uid });
   if (bumpErr) return json({ error: 'Não foi possível registar a utilização.' }, 500);
   if (!isAdmin && Number(n) > LIMITE_DIA) return json({ error: `Atingiste o limite de ${LIMITE_DIA} análises por dia. Volta a tentar amanhã.`, code: 'limit' }, 429);
+  let mes = 0;
+  if (!isAdmin) {
+    const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' });
+    const { data: us } = await admin.from('food_ai_usage').select('n').eq('user_id', uid).gte('day', hoje.slice(0, 8) + '01');
+    mes = (us || []).reduce((s: number, r: { n: number }) => s + Number(r.n || 0), 0);
+    if (mes > LIMITE_MES) return json({ error: `Atingiste o limite de ${LIMITE_MES} análises este mês. O contador continua disponível com pesquisa e código de barras.`, code: 'limit' }, 429);
+  }
 
   // 5) Claude
   const client = new Anthropic({ apiKey });
@@ -123,7 +131,7 @@ Deno.serve(async (req: Request) => {
       proteina: r1(i.proteina), hidratos: r1(i.hidratos), gordura: r1(i.gordura),
       confianca: ['alta', 'media', 'baixa'].includes(String(i.confianca)) ? i.confianca : 'media',
     }));
-    return json({ itens, nota: String(out.nota || '').slice(0, 300), restantes: isAdmin ? null : Math.max(0, LIMITE_DIA - Number(n)) });
+    return json({ itens, nota: String(out.nota || '').slice(0, 300), restantes: isAdmin ? null : Math.max(0, Math.min(LIMITE_DIA - Number(n), LIMITE_MES - mes)) });
   } catch (e) {
     if (e instanceof Anthropic.AuthenticationError) return json({ error: 'A chave da IA não é válida.', code: 'not_configured' }, 503);
     if (e instanceof Anthropic.RateLimitError) return json({ error: 'Muitos pedidos neste momento. Tenta daqui a um minuto.' }, 429);
