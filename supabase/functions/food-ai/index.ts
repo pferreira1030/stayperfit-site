@@ -16,7 +16,11 @@ const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-const LIMITE_DIA = 10;                 // análises por aluno por dia
+// Fotografias incluídas em cada plano: o anual tem o dobro do mensal
+const LIMITES: Record<string, { dia: number; mes: number }> = {
+  'contador-pro': { dia: 5, mes: 30 },
+  'contador-pro-anual': { dia: 10, mes: 60 },
+};
 // Lucro mínimo garantido: o gasto de IA de cada aluno, por mês, nunca passa do que deixa LUCRO_MIN de lucro
 // depois de IVA e da comissão do GoCardless. Custos contados por cima (dólar = euro, preço do modelo mais caro).
 const LUCRO_MIN = 3.0;                 // € por aluno e por mês
@@ -108,15 +112,18 @@ Deno.serve(async (req: Request) => {
   // 4) Limite diário
   const { data: n, error: bumpErr } = await admin.rpc('food_ai_bump', { uid });
   if (bumpErr) return json({ error: 'Não foi possível registar a utilização.' }, 500);
-  if (!isAdmin && Number(n) > LIMITE_DIA) return json({ error: `Atingiste o limite de ${LIMITE_DIA} análises por dia. Volta a tentar amanhã.`, code: 'limit' }, 429);
-  // Orçamento de IA do mês (garante o lucro mínimo)
-  let gasto = 0, orc = Infinity;
+  const lim = LIMITES[plano] || LIMITES['contador-pro'];
+  const anual = plano === 'contador-pro-anual';
+  if (!isAdmin && Number(n) > lim.dia) return json({ error: `Atingiste o limite de ${lim.dia} fotografias por dia. Volta a tentar amanhã.` + (anual ? '' : ' No plano anual tens o dobro.'), code: 'limit' }, 429);
+  // Limite mensal de fotografias do plano + orçamento de IA do mês (garante o lucro mínimo)
+  let gasto = 0, orc = Infinity, feitas = 0;
   if (!isAdmin) {
     const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' });
-    const { data: us } = await admin.from('food_ai_usage').select('cost').eq('user_id', uid).gte('day', hoje.slice(0, 8) + '01');
+    const { data: us } = await admin.from('food_ai_usage').select('cost,ok').eq('user_id', uid).gte('day', hoje.slice(0, 8) + '01');
     gasto = (us || []).reduce((t: number, r: { cost: number }) => t + Number(r.cost || 0), 0);
+    feitas = (us || []).reduce((t: number, r: { ok: number }) => t + Number(r.ok || 0), 0);
     orc = await orcamentoMes(plano);
-    if (gasto + RESERVA > orc) return json({ error: 'Já usaste as fotografias com IA incluídas este mês. O código de barras e a pesquisa continuam ilimitados.', code: 'limit' }, 429);
+    if (feitas >= lim.mes || gasto + RESERVA > orc) return json({ error: `Já usaste as ${lim.mes} fotografias com IA incluídas este mês.` + (anual ? '' : ' No plano anual tens o dobro.') + ' O código de barras e a pesquisa continuam ilimitados.', code: 'limit' }, 429);
   }
 
   // 5) Claude
@@ -154,7 +161,7 @@ Deno.serve(async (req: Request) => {
       proteina: r1(i.proteina), hidratos: r1(i.hidratos), gordura: r1(i.gordura),
       confianca: ['alta', 'media', 'baixa'].includes(String(i.confianca)) ? i.confianca : 'media',
     }));
-    return json({ itens, nota: String(out.nota || '').slice(0, 300), restantes: isAdmin ? null : Math.max(0, Math.min(LIMITE_DIA - Number(n), Math.floor((orc - gasto - RESERVA) / MEDIA) + 1)) });
+    return json({ itens, nota: String(out.nota || '').slice(0, 300), restantes: isAdmin ? null : Math.max(0, Math.min(lim.dia - Number(n), lim.mes - feitas - 1, Math.floor((orc - gasto - RESERVA) / MEDIA) + 1)) });
   } catch (e) {
     if (e instanceof Anthropic.AuthenticationError) return json({ error: 'A chave da IA não é válida.', code: 'not_configured' }, 503);
     if (e instanceof Anthropic.RateLimitError) return json({ error: 'Muitos pedidos neste momento. Tenta daqui a um minuto.' }, 429);
