@@ -969,3 +969,106 @@ html, body { overflow-x: clip; max-width: 100%; }
   html { scroll-snap-type: y proximity; }
   .tour-snaps i { scroll-snap-align: start; }
 }
+
+/* ==========================================================================
+   Tour da app v3 (dez. 2026): visual atual da app — fundo com brilho vermelho,
+   cartões de vidro, barra de baixo flutuante, avatar no topo, cartão de destaque
+   no início e contador de calorias
+   ========================================================================== */
+.tour-screens, .tour-screens .phone-screen {
+  background:
+    radial-gradient(130% 55% at 85% -6%, rgba(255,0,0,.26), transparent 62%),
+    radial-gradient(90% 50% at -10% 45%, rgba(255,0,0,.10), transparent 62%),
+    #080808;
+}
+.tour-screens .phone-screen { --gl: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.022) 55%, rgba(255,255,255,.035)); --glb: rgba(255,255,255,.10); --gin: rgba(255,255,255,.045); --ginb: rgba(255,255,255,.085); }
+.tour-screens .ps-body { padding-bottom: 60px; }
+.tour-screens :is(.ps-card, .ps-wx) { background: var(--gl); border: 1px solid var(--glb); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 14px 30px -18px rgba(0,0,0,.8); }
+.tour-screens :is(.ps-seg, .ps-sets, .ps-week span, .ps-days span, .ps-nums i, .ps-chips2 span, .ps-ico, .ps-sheet-item, .ps-sn) { background: var(--gin); border-color: var(--ginb); }
+.tour-screens .ps-in { background: rgba(255,255,255,.07); border-radius: 10px; }
+.tour-screens .ps-seg span.on { background: rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.tour-screens .ps-week span.t { color: #ff4d4d; border-color: rgba(255,0,0,.45); background: rgba(255,0,0,.12); }
+.tour-screens .ps-tr:nth-child(odd) { background: rgba(255,255,255,.03); }
+.tour-screens :is(.ps-tr, .ps-mr, .ps-q) { border-top-color: rgba(255,255,255,.06); }
+.tour-screens .ps-pill.red, .tour-screens .ps-done { background: linear-gradient(180deg, #ff3b3b, #e00000 60%); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 16px -6px rgba(255,0,0,.7); }
+.tour-screens .ps-pill.ghost { border-color: rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: #d0d0d6; }
+
+/* Topo: título, mensagens e avatar */
+.tour-screens .ps-top { border-bottom: 0; padding: 2px 14px 6px; }
+.tour-screens .ps-h { font-size: 15.5px; letter-spacing: -0.02em; }
+.ps-tacts { display: flex; align-items: center; gap: 6px; }
+.tour-screens .ps-chat { width: 25px; height: 25px; margin: 0; border-radius: 8px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+.ps-flame { color: #ff4d4d !important; }
+.ps-avt { width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff; background: linear-gradient(180deg, #e01010, #9a0000); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+
+/* Barra de baixo: cápsula flutuante, só ícones */
+.tour-screens .ps-tabbar {
+  position: absolute; left: 9px; right: 9px; bottom: 12px; z-index: 5; margin: 0; padding: 4px; gap: 2px;
+  border: 1px solid rgba(255,255,255,.12); border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)), rgba(14,14,14,.82);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 12px 30px -8px rgba(0,0,0,.8);
+}
+.tour-screens .ps-tab { font-size: 0; height: 30px; justify-content: center; border-radius: 999px; color: #9a9aa3; }
+.tour-screens .ps-tab svg { width: 15px; height: 15px; }
+.tour-screens .ps-tab.on { color: #fff; background: linear-gradient(180deg, rgba(255,0,0,.32), rgba(255,0,0,.14)); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,0,0,.38); }
+.tour-screens .ps-restsheet { bottom: 54px; background: rgba(20,20,22,.96); border-color: rgba(255,255,255,.12); border-radius: 16px; left: 8px; right: 8px; border: 1px solid rgba(255,255,255,.12); }
+
+/* Cartão de destaque no início */
+.ps-hero {
+  position: relative; overflow: hidden; flex-shrink: 0; border-radius: 18px; padding: 11px 12px 12px; color: #fff;
+  background: radial-gradient(120% 140% at 100% 0%, rgba(255,70,70,.75), transparent 55%), linear-gradient(135deg, #d40000, #7d0000);
+  border: 1px solid rgba(255,90,90,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 16px 30px -16px rgba(255,0,0,.75);
+}
+.ps-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.14), transparent 42%); }
+.ps-hero > * { position: relative; z-index: 1; }
+.ps-hchip { display: inline-flex; align-items: center; gap: 4px; font-size: 7px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.22); }
+.ps-hchip i { width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.ps-htitle { font-size: 15px; font-weight: 700; letter-spacing: -0.03em; margin: 6px 0 1px; }
+.ps-hsub { font-size: 8px; color: rgba(255,255,255,.78); }
+.ps-hstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 8px 0; }
+.ps-hstats div { background: rgba(0,0,0,.16); border: 1px solid rgba(255,255,255,.14); border-radius: 9px; padding: 5px 6px; }
+.ps-hstats b { display: block; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.ps-hstats span { display: block; font-size: 6.5px; color: rgba(255,255,255,.72); line-height: 1.2; }
+.ps-hbtn { display: inline-flex; align-items: center; gap: 3px; padding: 4px 9px; border-radius: 999px; background: #fff; color: #111; font-size: 8px; font-weight: 600; }
+.ps-hbtn svg { width: 8px; height: 8px; }
+
+/* Contador de calorias */
+.ps-ctop { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 6px; }
+.ps-ch { font-size: 12px; font-weight: 700; letter-spacing: -0.01em; }
+.ps-cx { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #d0d0d6; font-size: 11px; line-height: 1; }
+.ps-cx svg { width: 10px; height: 10px; }
+.ps-cday { display: flex; align-items: center; justify-content: space-between; text-align: center; flex-shrink: 0; }
+.ps-cday b { display: block; font-size: 11px; }
+.ps-cday small { font-size: 7px; color: #8d8d96; }
+.ps-csum { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.ps-cring { position: relative; width: 62px; height: 62px; flex-shrink: 0; }
+.ps-cring svg { width: 62px; height: 62px; transform: rotate(-90deg); }
+.ps-cring circle.js-cring { transition: stroke-dashoffset .8s var(--ease-out); }
+.ps-cring div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ps-cring b { font-size: 13px; font-weight: 700; line-height: 1; }
+.ps-cring small { font-size: 6.5px; color: #8d8d96; }
+.ps-cmacs { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ps-cm { display: flex; justify-content: space-between; font-size: 7.5px; color: #b9b9c2; }
+.ps-cm b { font-size: 9px; color: #f5f5f7; }
+.ps-cmacs .ps-bar { height: 3px; margin-bottom: 2px; background: rgba(255,255,255,.08); }
+.ps-cmacs .ps-bar i { transition: width .8s var(--ease-out); }
+.ps-meal { padding: 8px 10px; flex-shrink: 0; }
+.ps-meal .ps-row > b { font-size: 9.5px; }
+.ps-add { display: inline-flex; align-items: center; gap: 3px; height: 19px; padding: 0 8px; border-radius: 999px; font-size: 7.5px; font-weight: 700; color: #ff4d4d; border: 1px solid rgba(255,0,0,.45); background: rgba(255,0,0,.10); transition: opacity .25s; }
+.ps-add svg { width: 7px; height: 7px; }
+.ps-add.done { opacity: .45; }
+.ps-food { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 0; margin-top: 4px; border-top: 1px solid rgba(255,255,255,.06); font-size: 8.5px; font-weight: 600; }
+.ps-food small { display: block; font-size: 6.5px; font-weight: 500; color: #8d8d96; }
+.ps-food b { font-size: 8px; font-weight: 600; color: #b9b9c2; }
+.ps-food.new { animation: msgIn .45s var(--ease-out) both; }
+.ps-ctabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.085); flex-shrink: 0; }
+.ps-ctabs span { display: flex; align-items: center; justify-content: center; gap: 3px; height: 20px; border-radius: 9px; font-size: 7.5px; font-weight: 600; color: #b9b9c2; }
+.ps-ctabs span:first-child { background: rgba(255,255,255,.09); color: #fff; }
+.ps-ctabs svg { width: 9px; height: 9px; }
+.ps-ctabs i { font-style: normal; font-size: 5.5px; font-weight: 800; padding: 1px 3px; border-radius: 3px; background: #e00000; color: #fff; }
+
+/* Mensagens e menu "Mais" com vidro */
+.tour-screens .ps-chatbody { background: transparent; }
+.tour-screens .ps-chathead, .tour-screens .ps-chatform { background: rgba(10,10,10,.6); border-color: rgba(255,255,255,.07); }
+.tour-screens .ps-msg.them { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.1); }
+.tour-screens .ps-sheet-panel { background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)), rgba(16,16,16,.96); border-top: 1px solid rgba(255,255,255,.12); }
