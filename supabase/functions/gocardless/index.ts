@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
   const fl = await fetch(`${GC}/billing_request_flows`, {
     method: 'POST', headers: gcHeaders(),
     body: JSON.stringify({ billing_request_flows: {
-      redirect_uri: b.plan === 'contador-pro' ? 'https://app.stayperfit.pt/?pro=ok' : 'https://stayperfit.pt/obrigado',
+      redirect_uri: /^contador-pro(-|$)/.test(String(b.plan)) ? 'https://app.stayperfit.pt/?pro=ok' : 'https://stayperfit.pt/obrigado',
       exit_uri: b?.renew ? 'https://app.stayperfit.pt/' : 'https://stayperfit.pt/#planos',
       prefilled_customer: { email, given_name: given, family_name: rest.join(' ') || given },
       links: { billing_request: brId },
