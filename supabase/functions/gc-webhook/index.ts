@@ -29,10 +29,10 @@ async function setClient(email: string, status: 'ativo' | 'em_falta', renov?: st
 }
 
 const isPro = (k: unknown) => /^contador-pro(-|$)/.test(String(k ?? ''));
-async function setPro(email: string, on: boolean, ate?: string) {
+async function setPro(email: string, on: boolean, ate?: string, plano?: string) {
   const r = await fetch(`${SB}/rest/v1/rpc/set_contador_pro`, {
     method: 'POST', headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_email: email, p_on: on, p_ate: ate ?? null }),
+    body: JSON.stringify({ p_email: email, p_on: on, p_ate: ate ?? null, p_plano: plano ?? null }),
   });
   return Number(await r.json().catch(() => 0)) || 0;
 }
@@ -61,7 +61,7 @@ async function onEvent(ev: any) {
     const to = email || br.metadata.email;
     if (isPro(planKey)) {
       const periodo = plan.interval === 12 ? 'por ano' : 'por mês';
-      const ok = (await setPro(to, true, iso(new Date(Date.now() + plan.days * 864e5)))) > 0;
+      const ok = (await setPro(to, true, iso(new Date(Date.now() + plan.days * 864e5)), String(planKey))) > 0;
       await sendEmail({ to, subject: 'Contador Pro ativo', html: layout({ preheader: 'Código de barras e fotografia com IA desbloqueados.', title: `Contador Pro ativo${name ? ', ' + esc(name.split(' ')[0]) : ''}`,
         bodyHtml: `<p style="margin:0 0 12px">O teu débito direto está autorizado. O leitor de código de barras e a análise de refeições por fotografia já estão disponíveis no contador de calorias da app.</p><p style="margin:0">Valor: <b style="color:#fff">${(plan.amount / 100).toFixed(2).replace('.', ',')} € ${periodo}</b>. Podes cancelar quando quiseres, basta responder a este email.</p>`,
         cta: { label: 'Abrir a app', url: 'https://app.stayperfit.pt' } }) });
@@ -103,7 +103,7 @@ async function onEvent(ev: any) {
       // Contador Pro: só liga/desliga a funcionalidade; não mexe no estado da mensalidade do coaching
       if (ok) {
         const days = (await getPlan(subPlan))?.days ?? 33;
-        await setPro(email, true, iso(new Date(new Date(p.charge_date).getTime() + days * 864e5)));
+        await setPro(email, true, iso(new Date(new Date(p.charge_date).getTime() + days * 864e5)), subPlan);
         if (ev.action === 'confirmed') await sendEmail({ to: email, subject: `Pagamento recebido: ${valor}`, html: layout({ preheader: 'Recibo do Contador Pro', title: 'Pagamento recebido',
           bodyHtml: rows([['Valor', valor], ['Data', esc(p.charge_date)], ['Descrição', 'Contador Pro StayPerfit'], ['Referência', esc(p.id)]]) + '<p style="margin:14px 0 0">Obrigado. O teu Contador Pro continua ativo.</p>' }) });
       } else {
