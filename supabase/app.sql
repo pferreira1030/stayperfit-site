@@ -41,7 +41,7 @@ declare
   perm jsonb := coalesce(old_d -> 'permissions', '{}'::jsonb);
   k    text;
 begin
-  foreach k in array array['treinoHistory', 'treinoSemanaAtual'] loop
+  foreach k in array array['treinoHistory', 'treinoSemanaAtual', 'calLog'] loop
     if new_d ? k then res := jsonb_set(res, array[k], new_d -> k, true); end if;
   end loop;
   if (perm ->> 'diario') = 'true' and new_d ? 'diario' then
