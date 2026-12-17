@@ -1377,5 +1377,43 @@ const SPFQuiz = (() => {
   });
 })();
 </script>
+<script>
+// Links internos sem "#" no endereço: desliza até à secção e mantém o endereço limpo (stayperfit.pt)
+(function () {
+  function base(p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); }
+  function clean() { if (location.hash) history.replaceState(null, '', base(location.pathname) + location.search); }
+  function go(id, smooth) {
+    var top = !id || id === 'topo';
+    var el = top ? null : document.getElementById(id);
+    if (!top && !el) return false;
+    var b = smooth ? 'smooth' : 'instant';
+    if (el) el.scrollIntoView({ behavior: b, block: 'start' }); else window.scrollTo({ top: 0, behavior: b });
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || a.target === '_blank') return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || !u.hash || u.hash === '#') return;
+    var id = decodeURIComponent(u.hash.slice(1));
+    if (base(u.pathname) === base(location.pathname)) { if (go(id, true)) { e.preventDefault(); clean(); } }
+    else { e.preventDefault(); try { sessionStorage.setItem('spGo', id); } catch (_) {} location.href = base(u.pathname) + u.search; }
+  });
+  function arrive() {
+    var id = null;
+    try { id = sessionStorage.getItem('spGo'); sessionStorage.removeItem('spGo'); } catch (_) {}
+    if (location.hash) { id = decodeURIComponent(location.hash.slice(1)); clean(); }
+    if (!id) return;
+    setTimeout(function () {
+      go(id, false); var y = window.scrollY;
+      // as imagens podem mudar a altura da página: volta a acertar se o visitante ainda não mexeu
+      setTimeout(function () { if (window.scrollY === y) go(id, false); }, 700);
+    }, 80);
+  }
+  window.addEventListener('hashchange', function () { var id = decodeURIComponent(location.hash.slice(1)); clean(); if (id) go(id, true); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrive); else arrive();
+})();
+</script>
 </body>
 </html>
