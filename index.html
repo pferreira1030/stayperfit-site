@@ -39,7 +39,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="site.css?v=12">
 <style>
 #spf-mail{display:none;margin:22px 0 0;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#0c0c0c;text-align:center}
 #spf-mail .spf-mail-ico{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(255,0,0,.12);color:#ff3b3b}
@@ -189,25 +189,25 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
   <div class="wrap">
     <div class="section-head">
       <span class="tag reveal">Transformações</span>
-      <h2 class="h2 reveal">Resultados reais de clientes reais</h2>
-      <p class="lead reveal">Antes e depois, sem filtros nem edição. Cada um com o seu plano, o seu ritmo e o mesmo método.</p>
+      <h2 class="h2 reveal reveal-d1">Resultados reais de clientes reais</h2>
+      <p class="lead reveal reveal-d2">Antes e depois, sem filtros nem edição. Cada um com o seu plano, o seu ritmo e o mesmo método.</p>
     </div>
     <div class="results-row">
-      <article class="result reveal">
+      <article class="result">
         <img src="transformacao1.png" alt="Antes e depois — perda de gordura em 3 semanas" loading="lazy" width="1536" height="1024">
         <div class="result-body">
           <div class="result-meta"><span class="tag">Perda de gordura · 3 semanas</span><span class="stars" aria-label="5 estrelas"><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg></span></div>
           <div class="result-title">Perda significativa de cintura e definição peitoral</div>
         </div>
       </article>
-      <article class="result reveal reveal-d1">
+      <article class="result">
         <img src="transformacao2.png" alt="Antes e depois — perda de gordura em 3 meses" loading="lazy" width="1536" height="1024">
         <div class="result-body">
           <div class="result-meta"><span class="tag">Perda de gordura · 3 meses</span><span class="stars" aria-label="5 estrelas"><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg></span></div>
           <div class="result-title">Perda de gordura, definição peitoral e braços</div>
         </div>
       </article>
-      <article class="result reveal reveal-d2">
+      <article class="result">
         <img src="transformacao3.png" alt="Antes e depois — hipertrofia em 6 meses" loading="lazy" width="1536" height="1024">
         <div class="result-body">
           <div class="result-meta"><span class="tag">Hipertrofia · 6 meses</span><span class="stars" aria-label="5 estrelas"><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg><svg width="14" height="14"><use href="#i-star"/></svg></span></div>
@@ -446,14 +446,15 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
         <div class="price-name">Coaching Mensal</div>
         <div class="price-old">€45/mês</div>
         <div class="price">€35<span>/mês</span></div>
-        <p class="price-desc">Sem compromisso de permanência. Poupas €10 no primeiro mês.</p>
+        <span class="price-save"><svg width="13" height="13"><use href="#i-check"/></svg>Poupas €10 no primeiro mês</span>
+        <p class="price-desc">Sem compromisso de permanência. Cancelas quando quiseres.</p>
         <ul class="price-feats">
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Plano de treino e alimentar personalizados</li>
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Acesso à app StayPerfit</li>
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Check-in semanal com ajustes</li>
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Suporte por mensagem</li>
         </ul>
-        <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Mensal%20%28%E2%82%AC35%2Fm%C3%AAs%2C%20sem%20compromisso%20de%20perman%C3%AAncia%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" class="btn btn-primary btn-block" target="_blank" rel="noopener" onclick="trackPlan('mensal')">Começar no plano mensal <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+        <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Mensal%20%28%E2%82%AC35%2Fm%C3%AAs%2C%20sem%20compromisso%20de%20perman%C3%AAncia%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" class="btn btn-primary btn-block" target="_blank" rel="noopener" onclick="trackPlan('mensal', this)">Começar no plano mensal <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
         <p class="form-note"><svg width="13" height="13"><use href="#i-whatsapp"/></svg>Abre o WhatsApp com a mensagem já escrita</p>
         <div class="promo"><svg width="15" height="15"><use href="#i-calendar"/></svg>Promoção válida até <strong id="promo-end-date" style="color:var(--text)"></strong></div>
       </div>
@@ -468,7 +469,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Avaliação completa e relatório trimestral</li>
           <li><svg width="16" height="16"><use href="#i-check"/></svg>Prioridade de resposta no suporte</li>
         </ul>
-        <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Trimestral%20%28%E2%82%AC33%2Fm%C3%AAs%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" class="btn btn-outline btn-block" target="_blank" rel="noopener" onclick="trackPlan('trimestral')">Começar no plano trimestral <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+        <a href="https://api.whatsapp.com/send/?phone=351915123589&text=Ol%C3%A1%21%20Vi%20o%20site%20da%20StayPerfit%20e%20quero%20come%C3%A7ar%20o%20Coaching%20Trimestral%20%28%E2%82%AC33%2Fm%C3%AAs%29.%20Quais%20s%C3%A3o%20os%20pr%C3%B3ximos%20passos%3F&type=phone_number&app_absent=0" class="btn btn-outline btn-block" target="_blank" rel="noopener" onclick="trackPlan('trimestral', this)">Começar no plano trimestral <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
         <p class="form-note"><svg width="13" height="13"><use href="#i-whatsapp"/></svg>Abre o WhatsApp com a mensagem já escrita</p>
       </div>
     </div>
@@ -1017,8 +1018,40 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
 })();
 
 // ── Escolha de plano (abre o WhatsApp com a mensagem do plano) ──
-function trackPlan(plan) {
+function trackPlan(plan, el) {
   if (typeof fbq === 'function') { fbq('track', 'Contact', { content_name: 'Coaching ' + plan }); }
+  if (el) spPlanPeak(el);
+}
+
+// ── Regra peak-end: o clique final tem um momento alto e um fim positivo ──
+var _spRM = function () { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
+function spBurstAt(el, n, ok) {
+  if (!el || _spRM()) return;
+  var r = el.getBoundingClientRect(), b = document.createElement('span'), raio = Math.max(r.width, r.height) / 2;
+  b.className = 'pk-burst' + (ok ? ' ok' : ''); b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.top + r.height / 2) + 'px';
+  var lim = Math.min(raio, 90);
+  for (var i = 0; i < (n || 14); i++) {
+    var d = document.createElement('i');
+    d.style.setProperty('--a', (i * 360 / (n || 14) + (i % 2 ? 9 : -9)) + 'deg');
+    d.style.setProperty('--d', Math.round(lim + 22 + (i % 3) * 16) + 'px');
+    d.style.animationDelay = (i % 3) * 30 + 'ms';
+    b.appendChild(d);
+  }
+  document.body.appendChild(b); setTimeout(function () { b.remove(); }, 1300);
+}
+function spPress(btn) {
+  if (!btn || _spRM()) return;
+  btn.classList.remove('pk-press'); void btn.offsetWidth; btn.classList.add('pk-press');
+  setTimeout(function () { btn.classList.remove('pk-press'); }, 900);
+}
+function spPlanPeak(el) {
+  if (el._pk) return;
+  var orig = el.innerHTML; el._pk = 1;
+  spPress(el); spBurstAt(el, 16);
+  el.classList.add('pk-ok-state');
+  el.innerHTML = '<svg class="pk-ic" width="16" height="16"><use href="#i-check"/></svg>A abrir o WhatsApp';
+  setTimeout(function () { el.innerHTML = '<svg class="pk-ic" width="16" height="16"><use href="#i-whatsapp"/></svg>Falamos já no WhatsApp'; }, 1500);
+  setTimeout(function () { el.classList.remove('pk-ok-state'); el.innerHTML = orig; el._pk = 0; }, 6000);
 }
 
 
@@ -1075,14 +1108,25 @@ async function saveLead(name, email, source) {
 }
 function trackLead() { if (typeof fbq === 'function') fbq('track', 'Lead'); }
 
+function spBusy(btn) {
+  if (!btn) return;
+  btn.setAttribute('aria-busy', 'true'); btn.dataset.txt = btn.innerHTML; btn.textContent = 'A enviar…'; spPress(btn);
+}
+function spDone(wrapId, okId) {
+  document.getElementById(wrapId).style.display = 'none';
+  var ok = document.getElementById(okId);
+  ok.classList.remove('pk-in'); ok.style.display = 'block'; void ok.offsetWidth; ok.classList.add('pk-in');
+  setTimeout(function () { spBurstAt(ok.querySelector('.ok'), 16, true); }, 260);
+}
+
 async function submitHeroForm() {
   const name  = document.getElementById('heroName').value.trim();
   const email = document.getElementById('heroEmail').value.trim();
   if (!name || !validEmail(email)) { alert('Por favor preenche o nome e um email válido.'); return; }
   trackLead();
+  spBusy(document.querySelector('#heroFormWrap .btn'));
   await saveLead(name, email, 'Hero Form');
-  document.getElementById('heroFormWrap').style.display = 'none';
-  document.getElementById('heroFormSuccess').style.display = 'block';
+  spDone('heroFormWrap', 'heroFormSuccess');
 }
 
 async function submitContacto() {
@@ -1090,9 +1134,9 @@ async function submitContacto() {
   const email = document.getElementById('ctaEmail').value.trim();
   if (!name || !validEmail(email)) { alert('Por favor preenche o nome e um email válido.'); return; }
   trackLead();
+  spBusy(document.querySelector('#contactoForm .btn'));
   await saveLead(name, email, 'Formulário Agendar Chamada');
-  document.getElementById('contactoForm').style.display = 'none';
-  document.getElementById('contactoSuccess').style.display = 'block';
+  spDone('contactoForm', 'contactoSuccess');
 }
 
 window.submitLead = async function() {
@@ -1100,9 +1144,9 @@ window.submitLead = async function() {
   const email = document.getElementById('leadEmail').value.trim();
   if (!name || !validEmail(email)) { alert('Por favor preenche o teu nome e um email válido.'); return; }
   trackLead();
+  spBusy(document.querySelector('#leadFormWrap .btn'));
   await saveLead(name, email, 'Pop-up Chamada Gratuita');
-  document.getElementById('leadFormWrap').style.display = 'none';
-  document.getElementById('leadSuccess').style.display  = 'block';
+  spDone('leadFormWrap', 'leadSuccess');
   sessionStorage.setItem('spf_lead_shown', '1');
 };
 </script>
@@ -1232,7 +1276,7 @@ const SPFQuiz = (() => {
     const err = document.getElementById('spf-mail-err');
     const btn = document.getElementById('spf-send');
     if (!validEmail(em)) { err.textContent = 'Escreve um email válido.'; return; }
-    err.textContent = ''; btn.disabled = true; btn.textContent = 'A enviar...';
+    err.textContent = ''; spPress(btn); btn.disabled = true; btn.textContent = 'A enviar…';
     try {
       const r = await fetch(SPF_URL + '/functions/v1/send-plan', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SPF_ANON },
@@ -1244,6 +1288,7 @@ const SPFQuiz = (() => {
       ok.innerHTML = '<div class="spf-mail-ok-t">Plano enviado</div><p></p>';
       ok.querySelector('p').textContent = 'Enviámos os PDFs para ' + em + '. Se não aparecer em poucos minutos, vê o spam.';
       ok.style.display = 'block';
+      spBurstAt(ok.querySelector('.spf-mail-ok-t'), 16, true);
       document.getElementById('spf-video-wrap').style.display = 'block';
       try { const v = document.getElementById('spf-video'); v.currentTime = 0; const pr = v.play(); if (pr) pr.catch(() => {}); } catch (_) {}
     } catch (e) {
@@ -1413,6 +1458,29 @@ const SPFQuiz = (() => {
   }
   window.addEventListener('hashchange', function () { var id = decodeURIComponent(location.hash.slice(1)); clean(); if (id) go(id, true); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrive); else arrive();
+})();
+</script>
+<script>
+// ── Transformações: entrada em cascata (staggering) ──
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('#resultados .result'));
+  if (!cards.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cards.forEach(function (c) {
+    c.classList.add('st');
+    c.querySelectorAll('.stars svg').forEach(function (s, i) { s.style.setProperty('--s', i); });
+  });
+  var io = new IntersectionObserver(function (es) {
+    var vis = es.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+    vis.sort(function (a, b) { return cards.indexOf(a) - cards.indexOf(b); });
+    vis.forEach(function (c, k) {
+      io.unobserve(c);
+      c.style.setProperty('--d', (k * 0.18) + 's');
+      c.classList.add('in');
+      setTimeout(function () { c.classList.remove('st', 'in'); c.style.removeProperty('--d'); }, 2200 + k * 180);
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+  cards.forEach(function (c) { io.observe(c); });
 })();
 </script>
 </body>

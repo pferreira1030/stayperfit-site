@@ -1072,3 +1072,83 @@ html, body { overflow-x: clip; max-width: 100%; }
 .tour-screens .ps-chathead, .tour-screens .ps-chatform { background: rgba(10,10,10,.6); border-color: rgba(255,255,255,.07); }
 .tour-screens .ps-msg.them { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.1); }
 .tour-screens .ps-sheet-panel { background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)), rgba(16,16,16,.96); border-top: 1px solid rgba(255,255,255,.12); }
+
+/* ============================================================
+   Preços: efeito Von Restorff — só o plano recomendado se destaca
+   ============================================================ */
+@property --pk-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.pricing { padding-top: 14px; align-items: stretch; }
+.price-card:not(.featured) { background: transparent; border-color: var(--line); }
+.price-card:not(.featured) .price { color: #cfcfcf; }
+.price-card:not(.featured) .price-feats li svg { color: var(--sub); }
+.price-card.featured { border-color: rgba(255,0,0,.25); z-index: 1; box-shadow: 0 40px 100px -34px rgba(255,0,0,.45), 0 0 0 1px rgba(255,0,0,.12); }
+.price-card.featured::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--pk-ang), rgba(255,0,0,.95), rgba(255,0,0,.12) 22%, rgba(255,255,255,.55) 48%, rgba(255,0,0,.12) 74%, rgba(255,0,0,.95));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: pkSpin 7s linear infinite;
+}
+@keyframes pkSpin { to { --pk-ang: 360deg; } }
+.price-card.featured .price-badge {
+  top: -14px; right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  color: #fff; background: var(--red); border-color: var(--red); padding: 5px 14px; font-weight: 700;
+  box-shadow: 0 10px 26px -8px rgba(255,0,0,.8);
+}
+.price-card.featured .price { font-size: 68px; }
+.price-save { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: #fff; background: rgba(255,0,0,.16); border: 1px solid rgba(255,0,0,.35); border-radius: 999px; padding: 4px 11px; }
+@media (min-width: 901px) {
+  .price-card.featured.visible { transform: translateY(-12px); }
+}
+.compare th:nth-child(2), .compare td:nth-child(2) { background: rgba(255,0,0,.07); box-shadow: inset 1px 0 0 rgba(255,0,0,.3), inset -1px 0 0 rgba(255,0,0,.3); }
+.compare th:nth-child(2) { color: #fff; background: rgba(255,0,0,.14); }
+.compare th:nth-child(2) span { color: #ff8080; }
+@media (max-width: 900px) {
+  .price-card.featured .price { font-size: 58px; }
+}
+
+/* ============================================================
+   Regra peak-end: o fim das ações importantes é um momento alto
+   ============================================================ */
+.pk-press { position: relative; overflow: hidden; }
+.pk-press::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); transform: translateX(-100%); animation: pkShine .8s var(--ease-out) forwards; }
+@keyframes pkShine { to { transform: translateX(100%); } }
+.btn.pk-ok-state { background: var(--green); border-color: var(--green); color: #04140a; }
+.btn .pk-ic { animation: pkIc .45s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes pkIc { from { transform: scale(.2) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.pk-burst { position: fixed; width: 0; height: 0; pointer-events: none; z-index: 10000; }
+.pk-burst i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); opacity: 0; animation: pkFly 1s cubic-bezier(.16,.84,.3,1) forwards; }
+.pk-burst i:nth-child(3n) { background: #fff; width: 5px; height: 5px; left: -2.5px; top: -2.5px; }
+.pk-burst i:nth-child(4n) { border-radius: 2px; width: 10px; height: 4px; }
+.pk-burst.ok i:nth-child(2n) { background: var(--green); }
+@keyframes pkFly {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(4px) scale(1); }
+  55% { opacity: 1; transform: rotate(var(--a)) translateX(calc(var(--d) * .85)) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scale(.4); }
+}
+.form-success .ok { position: relative; }
+.form-success.pk-in .ok { animation: okPop .6s cubic-bezier(.2,1.5,.4,1) both; }
+.form-success.pk-in .ok::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--green); opacity: 0; animation: okRing 1s .25s ease-out both; }
+.form-success.pk-in b, .form-success.pk-in p, .form-success.pk-in .btn { animation: fadeUp .55s var(--ease-out) both; }
+.form-success.pk-in b { animation-delay: .3s; } .form-success.pk-in p { animation-delay: .42s; } .form-success.pk-in .btn { animation-delay: .54s; }
+@keyframes okPop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes okRing { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.btn[aria-busy="true"] { opacity: .75; pointer-events: none; }
+
+/* ============================================================
+   Transformações: efeito staggering (entrada em cascata)
+   ============================================================ */
+.result.st { opacity: 0; transform: translateY(36px) scale(.97); transition: opacity .7s var(--ease-out) var(--d, 0s), transform .9s var(--ease-out) var(--d, 0s), border-color .2s; }
+.result.st.in { opacity: 1; transform: none; }
+.result.st img { clip-path: inset(0 100% 0 0); transform: scale(1.06); transition: clip-path 1.05s cubic-bezier(.77,0,.18,1) calc(var(--d, 0s) + .15s), transform 1.3s var(--ease-out) calc(var(--d, 0s) + .15s); }
+.result.st.in img { clip-path: inset(0 0 0 0); transform: none; }
+.result.st .result-meta .tag, .result.st .result-title { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out); }
+.result.st.in .result-meta .tag { opacity: 1; transform: none; transition-delay: calc(var(--d, 0s) + .55s); }
+.result.st .stars svg { opacity: 0; transform: scale(.2) rotate(-45deg); transition: opacity .3s, transform .5s cubic-bezier(.2,1.6,.4,1); }
+.result.st.in .stars svg { opacity: 1; transform: none; transition-delay: calc(var(--d, 0s) + .7s + var(--s, 0) * .07s); }
+.result.st.in .result-title { opacity: 1; transform: none; transition-delay: calc(var(--d, 0s) + .85s); }
+@media (prefers-reduced-motion: reduce) {
+  .price-card.featured::before { animation: none; }
+  .pk-press::after, .pk-burst { display: none; }
+  .form-success.pk-in *, .form-success.pk-in .ok, .form-success.pk-in .ok::after { animation: none !important; }
+  .result.st, .result.st * { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+}
