@@ -1273,4 +1273,6 @@ html, body { overflow-x: clip; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .tour-screens .ps-tbub, .ps-hr circle.f, .ps-pd, .ps-peb, .ps-ptabs > b { transition: none; } .tour-screens .ps-tbub.mv { animation: none; } }
 
 /* Tour: telemóvel na sua própria camada para não tremer no scroll do iPhone */
-.tour-phone-box { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.tour-phone-box { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.tour-pin.pin-fix { position: fixed; top: 0; left: 0; right: 0; }
+.tour-pin.pin-end { position: absolute; top: auto; bottom: 0; left: 0; right: 0; }

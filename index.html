@@ -39,7 +39,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="site.css?v=15">
 <style>
 #spf-mail{display:none;margin:22px 0 0;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#0c0c0c;text-align:center}
 #spf-mail .spf-mail-ico{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(255,0,0,.12);color:#ff3b3b}
@@ -1049,7 +1049,20 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; goStep(stepFromScroll()); });
+    requestAnimationFrame(function () { ticking = false; pinMode(); goStep(stepFromScroll()); });
+  }
+  // Ecrãs tácteis (iPhone): o "sticky" com o telemóvel em 3D treme no scroll do Safari.
+  // Durante o tour o bloco passa a "fixed" (o Safari não o mexe) e no fim fica preso ao fundo.
+  var fixPin = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  var pinState = '';
+  function pinMode() {
+    if (!fixPin) return;
+    var r = tour.getBoundingClientRect(), h = pin.offsetHeight;
+    var st = r.top > 0 ? '' : (r.bottom <= h ? 'end' : 'fix');
+    if (st === pinState) return;
+    pinState = st;
+    pin.classList.toggle('pin-fix', st === 'fix');
+    pin.classList.toggle('pin-end', st === 'end');
   }
   dots.concat(stepsEl ? [].slice.call(stepsEl.querySelectorAll('button')) : []).forEach(function (d) {
     d.addEventListener('click', function () {
@@ -1068,7 +1081,7 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
     var w = window.innerWidth, h = window.innerHeight;
     if (w === lastW && Math.abs(h - lastH) < 140) return;
     lastW = w; lastH = h;
-    fit(); placeSnaps(); var k = cur; cur = -1; goStep(k < 0 ? stepFromScroll() : k);
+    fit(); placeSnaps(); pinState = '-'; pinMode(); var k = cur; cur = -1; goStep(k < 0 ? stepFromScroll() : k);
   });
   finger.style.transform = 'translate(250px,670px)';
   // o telemóvel sobe de baixo para cima quando o tour aparece (uma vez)
@@ -1085,6 +1098,7 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
   }
   fit();
   placeSnaps();
+  pinMode();
   goStep(stepFromScroll());
 })();
 </script>
