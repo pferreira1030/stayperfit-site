@@ -965,10 +965,6 @@ html, body { overflow-x: clip; max-width: 100%; }
 /* Tour no telemóvel: encaixe nativo no centro de cada passo */
 .tour-snaps { position: absolute; inset: 0; pointer-events: none; }
 .tour-snaps i { position: absolute; left: 0; width: 1px; height: 1px; }
-@media (max-width: 899px) and (pointer: coarse) {
-  html { scroll-snap-type: y proximity; }
-  .tour-snaps i { scroll-snap-align: start; }
-}
 
 /* ==========================================================================
    Tour da app v3 (dez. 2026): visual atual da app — fundo com brilho vermelho,
@@ -1275,3 +1271,6 @@ html, body { overflow-x: clip; max-width: 100%; }
 .ps-ebk small { position: absolute; top: 8px; left: 11px; font-size: 5.5px; font-weight: 800; letter-spacing: .2em; opacity: .8; }
 .ps-ebk b { font-size: 9.5px; line-height: 1.15; }
 @media (prefers-reduced-motion: reduce) { .tour-screens .ps-tbub, .ps-hr circle.f, .ps-pd, .ps-peb, .ps-ptabs > b { transition: none; } .tour-screens .ps-tbub.mv { animation: none; } }
+
+/* Tour: telemóvel na sua própria camada para não tremer no scroll do iPhone */
+.tour-phone-box { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }

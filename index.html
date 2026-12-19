@@ -39,7 +39,7 @@ try{if(localStorage.getItem('spf_cookies')==='accepted')window.spfLoadPixel();}c
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=14">
 <style>
 #spf-mail{display:none;margin:22px 0 0;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#0c0c0c;text-align:center}
 #spf-mail .spf-mail-ico{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(255,0,0,.12);color:#ff3b3b}
@@ -1002,6 +1002,23 @@ document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = n
   // ── Scroll → passo ──
   function fit() {
     var col = window.getComputedStyle(pin).flexDirection === 'column';
+    // no telemóvel só se vê o passo ativo: reserva a altura do texto mais comprido,
+    // para o telemóvel não subir e descer quando o texto muda de 2 para 3 linhas
+    if (stepsEl) {
+      stepsEl.style.minHeight = '';
+      if (col) {
+        var lis = stepsEl.querySelectorAll('li'), mh = 0;
+        [].forEach.call(lis, function (li) {
+          var was = li.className;
+          li.classList.add('active'); li.style.animation = 'none'; li.style.transition = 'none';
+          li.querySelectorAll('*').forEach(function (x) { x.style.transition = 'none'; });
+          mh = Math.max(mh, li.offsetHeight);
+          li.className = was; li.style.animation = ''; li.style.transition = '';
+          li.querySelectorAll('*').forEach(function (x) { x.style.transition = ''; });
+        });
+        stepsEl.style.minHeight = mh + 'px';
+      }
+    }
     var extra = col && stepsEl ? stepsEl.offsetHeight + 12 : 0;
     var s = Math.min(1, Math.max(.4, (pin.clientHeight - 84 - 18 - 36 - extra) / 633));
     tour.style.setProperty('--s', s.toFixed(3));
