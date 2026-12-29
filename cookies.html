@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://stayperfit.pt/cookies">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cookies — StayPerfit</title>
+<meta name="description" content="Que cookies e armazenamento usa a StayPerfit e como mudar a tua escolha.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css?v=17">
+<style>
+.legal { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
+.legal .back { display: inline-flex; align-items: center; gap: 8px; color: var(--sub); text-decoration: none; font-size: 14.5px; margin-bottom: 28px; }
+.legal .back:hover { color: var(--text); }
+.legal h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 10px; }
+.legal .upd { color: var(--muted); font-size: 14px; margin-bottom: 36px; }
+.legal h2 { font-size: 21px; margin: 38px 0 10px; letter-spacing: -.01em; }
+.legal p, .legal li { color: #cfcfcf; font-size: 16px; line-height: 1.7; }
+.legal p { margin: 0 0 12px; }
+.legal ul { margin: 0 0 12px 20px; }
+.legal li { margin-bottom: 6px; }
+.legal a { color: var(--red); }
+.legal table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 14.5px; }
+.legal th, .legal td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line-2); color: #cfcfcf; vertical-align: top; }
+.legal th { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="legal">
+  <a class="back" href="/">&larr; Voltar ao site</a>
+  <h1>Cookies</h1>
+  <p class="upd">Última atualização: 29 de dezembro de 2026</p>
+
+  <h2>A tua escolha</h2>
+  <p id="ckEstado" role="status"></p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-outline btn-sm" type="button" onclick="rejectCookies()">Recusar</button><button class="btn btn-outline btn-sm" type="button" onclick="acceptCookies()">Aceitar</button></p>
+
+  <h2>O que usamos no site</h2>
+  <table>
+    <tr><th>Nome</th><th>Para que serve</th><th>Duração</th></tr>
+    <tr><td>_fbp, _fbc (Meta)</td><td>Medir anúncios. <b>Só se aceitares.</b></td><td>Até 3 meses</td></tr>
+    <tr><td>spf_cookies</td><td>Lembrar a tua escolha de cookies</td><td>Até a apagares</td></tr>
+    <tr><td>spf_lead_shown spGo</td><td>Não repetir o convite para a chamada e levar-te à secção certa da página</td><td>Até fechares o separador</td></tr>
+  </table>
+  <p>Contamos também as visitas com dados técnicos simples (página, tipo de aparelho, origem), sem cookies, sem nome e sem email.</p>
+
+  <h2>O que usamos na app</h2>
+  <p>A app guarda no teu aparelho apenas o necessário para funcionar: a sessão iniciada, o tema da marca, os treinos em curso, os avisos e as tuas preferências. Não tem cookies de publicidade. Ao terminares sessão ou apagares os dados do navegador, a sessão é removida.</p>
+  <p style="margin-top:36px"><a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a> · <a href="/reembolsos">Cancelamento e reembolsos</a> · <a href="/cookies">Cookies</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></p>
+</main>
+<script src="cookies.js?v=1"></script>
+</body>
+</html>

@@ -4,4 +4,6 @@
   <url><loc>https://stayperfit.pt/faqs</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://stayperfit.pt/privacidade</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://stayperfit.pt/termos</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://stayperfit.pt/reembolsos</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://stayperfit.pt/cookies</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
