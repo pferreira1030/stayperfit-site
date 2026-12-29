@@ -15,7 +15,7 @@
   --red-soft: rgba(255,0,0,.12);
   --text: #efefef;
   --sub: #9a9a9a;
-  --muted: #5c5c5c;
+  --muted: #8a8a8a;
   --green: #22c55e;
   --radius: 20px;
   --radius-sm: 14px;
@@ -1279,3 +1279,14 @@ html, body { overflow-x: clip; max-width: 100%; }
 
 /* ---------- Hero: foto nova (retrato) ---------- */
 .hero-photo img { --hz: 1.04; object-position: 50% 22%; transform-origin: 50% 30%; }
+
+/* ---------- Acessibilidade e textos legais ---------- */
+:is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.form-note a, .spf-mail-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lk { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
+.lk:hover { color: var(--text); }
+.legal .btn { color: var(--text); }
+.legal { overflow-wrap: break-word; }
+@media (max-width: 480px) { .legal th, .legal td { padding: 9px 7px 9px 0; font-size: 13.5px; } }
+#cookieBanner .row .btn { flex: 1; justify-content: center; }
+.footer-bottom span { line-height: 1.9; }

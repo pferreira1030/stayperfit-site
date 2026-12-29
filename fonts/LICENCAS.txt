@@ -1,0 +1,6 @@
+Fontes usadas no site StayPerfit
+
+- Geist e Geist Mono: Copyright The Geist Project Authors (Vercel)
+
+Todas distribuídas com a SIL Open Font License 1.1, que permite uso comercial
+e alojamento próprio. Texto da licença: https://openfontlicense.org
